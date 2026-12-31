@@ -59,6 +59,11 @@ PL's volatile SRAM (`Load SRAM: 100.00%`, `Done`,
 `isc_done 1 isc_ena 0 init 1 done 1`) and must be reloaded after every power
 cycle because a Zynq-7000's QSPI flash is not writable from the JTAG side.
 
+The board photo is ALINX's official AX7010 image:
+<https://www.en.alinx.com/public/upload/image/20241128/AX7010-9.jpg>
+(product page:
+<https://www.en.alinx.com/Product/SoC-development-Boards/Zynq-7000-SoC/AX7010.html>).
+
 The design is clocked by the board's 50 MHz oscillator on `PL_REFCLK` ball U18.
 The first hardware test passed **82/82** vectors only after three real defects
 were found and fixed. Each of them is more interesting than a green LED.

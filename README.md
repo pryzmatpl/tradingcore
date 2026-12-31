@@ -74,7 +74,9 @@ The raw captures, logs, formal/simulation logs, bitstream and hash manifest
 are in [`fpga/evidence/README.md`](fpga/evidence/README.md) and
 [`fpga/evidence/MANIFEST.json`](fpga/evidence/MANIFEST.json).
 
-![The ALINX AX7010 board used for physical validation](docs/img/ax7010-board.png)
+![ALINX AX7010 board: annotated top view showing the Zynq-7000 XC7Z010, USB UART, USB host/slave, Gigabit Ethernet, HDMI, JTAG, 512 DDR3 and 40-pin expansion ports](docs/img/ax7010-board.jpg)
+
+*Board photo: [ALINX AX7010 official board image](https://www.en.alinx.com/public/upload/image/20241128/AX7010-9.jpg) — product page: [en.alinx.com AX7010](https://www.en.alinx.com/Product/SoC-development-Boards/Zynq-7000-SoC/AX7010.html).*
 
 ### Formal and simulation — PASS
 
