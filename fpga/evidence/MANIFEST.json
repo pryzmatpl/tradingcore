@@ -1,6 +1,6 @@
 {
   "schema": "tradingcore.ax7010-hardware-evidence/v1",
-  "generatedAtIso": "2026-12-31T13:34:41.806304Z",
+  "generatedAtIso": "2026-12-31T13:40:07.187669Z",
   "classification": "PHYSICAL_FPGA_VALIDATED_ON_ALINX_AX7010_XC7Z010_FOR_FOUR_TRADINGCORE_KERNELS_VIA_JTAG_TOP",
   "target": {
     "board": "ALINX AX7010 (Zynq-7000)",
@@ -177,8 +177,8 @@
       "sizeBytes": 5444
     },
     "formal/math-proofs.json": {
-      "sha256": "82864b09d2e894676a725e67829866314a00b20fa86840abde71b178533d5b2b",
-      "sizeBytes": 3386
+      "sha256": "8f0684290d6f0550946c7196f31e48f22caccea730489bc5f77f2ff417a5e7a4",
+      "sizeBytes": 3383
     },
     "logs/build.log": {
       "sha256": "b2bdcf7f669d680b7c3e68ffdc1012e42156e3ab04f21c0bde2f091b3621e3c1",

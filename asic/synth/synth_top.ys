@@ -1,5 +1,5 @@
 # TradingCore ASIC lane — generic top-level synthesis evidence (pre-silicon).
-read_verilog -sv rtl/tc_ofi.sv rtl/tc_microprice.sv rtl/tc_risk_gate.sv rtl/tc_fixed_mul.sv rtl/tc_top.sv
+read_verilog -sv src/tc_ofi.sv src/tc_microprice.sv src/tc_risk_gate.sv src/tc_fixed_mul.sv src/tc_top.sv
 hierarchy -check -top tc_top
 synth -top tc_top
 check

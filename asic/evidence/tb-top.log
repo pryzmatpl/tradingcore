@@ -1,4 +1,4 @@
 === tc_top integration testbench (iverilog/vvp, Docker capped) ===
 Icarus Verilog version 12.0 (stable) ()
 TB_TOP PASS checks=15 failures=0
-tb/tb_tc_top.sv:177: $finish called at 4015000 (1ps)
+asic/tb/tb_tc_top.sv:177: $finish called at 4015000 (1ps)

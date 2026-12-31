@@ -19,7 +19,7 @@
     "fpga:formal": "bash fpga/formal.sh",
     "fpga:math": "python3 fpga/math-proofs.py",
     "fpga:sim": "bash fpga/sim.sh",
-    "test": "node --test tests/evidence.node-test.mjs && tsx --test tests/spec.test.ts",
+    "test": "node --test test/evidence.node-test.mjs && tsx --test test/spec.test.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {

@@ -1,0 +1,159 @@
+# The verification approach
+
+## What has to be verified
+
+TradingCore makes one claim that matters more than all the others:
+
+> Four fixed-point kernels — OFI accumulation, microprice, pre-trade risk and
+> Q32.32 multiplication — compute the exact contract for the full 64-bit input
+> domain, and the same logic executes correctly on a real FPGA.
+
+Everything else — latency, handshakes, reject-code priority, timing closure,
+resource use — is in service of that. The verification is therefore built as a
+chain of independent checks from the mathematical contract up to the physical
+board, and each layer names what it does not prove.
+
+## The layers
+
+### 1. The machine-checkable specification
+
+`tools/spec/tradingcore-spec.ts`, `tools/spec/tradingcore-registers.ts` and
+`tools/spec/tiers.ts` pin the kernel identifiers, port contracts, latency
+bounds, risk reject codes (0–7) and claim tiers. `test/spec.test.ts` runs
+without a simulator and checks that every non-absent claim points at an
+artefact that exists in this repository.
+
+This is the layer that catches drift between prose, Sun/Spec tables and the RTL
+it describes — for example, a stale latency number or a claim pointing at a
+deleted log.
+
+### 2. Deterministic RTL vectors
+
+`evidence/rtl/rtl-iverilog-sim.log` is the output of iverilog/vvp running all
+four kernels against the shared vector corpus (`evidence/rtl/rtl-vectors.txt`):
+63 checks, 0 failures. It covers the arithmetic edge cases:
+signed multiplication min/max/rounding/overflow, microprice zero denominator
+and half-up rounding, risk-gate accept and reject codes, and first-event OFI.
+
+### 3. Randomized RTL regression
+
+`evidence/rtl/rtl-random-iverilog-sim.log` adds 416 deterministic
+pseudo-random checks, with coverage recorded in
+`evidence/rtl/rtl-random-coverage.json` (64 fixed_mul cases, 80 OFI cases, 80
+microprice cases, 80 risk-gate cases, and all eight risk reject codes). These
+are bounded generated vectors, not a proof of every input.
+
+### 4. Bounded formal jobs and full-width transition proofs
+
+The SymbiYosys + bitwuzla suite (`evidence/rtl/rtl-formal.log`) combines two
+different kinds of proof:
+
+- **Bounded control/latency BMC** for reset, handshake, backpressure, fixed
+  latency and reject priority — explicitly labelled bounded, with depths
+  recorded in `evidence/formal/proof-manifest.json`.
+- **No-assumption local transition proofs** (`g4_tc_*_step`) that check every
+  arbitrary previous register state and every input combination against the
+  explicit operational contract.
+- **Z3 full-width integer lemmas** (`evidence/formal/math-proofs.json`) that
+  prove the canonical contract arithmetic over the full 64-bit domain, plus
+  the AX7010-specific transformation proofs in
+  `fpga/evidence/formal/math-proofs.json` (9/9 proved) described below.
+
+The claim is compositional: bounded control + full-width arithmetic lemmas, not
+a single unbounded monolithic RTL-vs-TypeScript proof. The manifest says so.
+
+### 5. FPGA-specific cores: equivalence before build
+
+Two kernels use AX7010-specific implementations (`fpga/rtl/`), because the
+canonical 128-bit `tc_ofi` path and the post-multiply `tc_fixed_mul` chain did
+not close 50 MHz timing on the FPGA fabric.
+
+They are not unchecked rewrites:
+
+- `ax7010_tc_fixed_mul_step` and `ax7010_tc_ofi_step` are no-assumption SBY +
+  bitwuzla transition proofs comparing every transition of the FPGA cores to
+  the explicit canonical contracts (`fpga/evidence/formal/ax7010-formal.log`:
+  both `FORMAL_PROVED`).
+- `fpga/math-proofs.py` proves the arithmetic transformations in Z3
+  (`fpga/evidence/formal/math-proofs.json`: 9/9 proved) — folded-offset
+  rounding identity and clamp/overflow equivalence for `tc_fixed_mul`;
+  signed 66/67-bit intermediate bounds and saturation equivalence for
+  `tc_ofi`.
+- `test` simulation `AX7010_CORE_EQUIV_PASS checks=31489 failures=0` compares
+  the FPGA cores cycle-by-cycle against canonical RTL over 216 fixed_mul
+  operations and 761 OFI events with backpressure
+  (`fpga/evidence/sim/ax7010-sim.log`).
+- Verilator lint passes for both cores; the host BSCAN top testbench passes
+  7/7 checks.
+
+### 6. Physical FPGA execution on an ALINX AX7010
+
+This is the layer that turns simulation into a hardware measurement.
+
+`fpga/test.py` drives a BSCANE2 chain-1 JTAG scan master (39-bit frames:
+4-bit register address + 32-bit data) and recomputes every expected value in
+Python arbitrary precision — no TypeScript import, no RTL import. It tests:
+
+| Group | Checks | Coverage |
+| --- | ---: | --- |
+| Identity + clock | 3 | ID `0x54434734`, version `0x00040000`, cycle counter vs wall clock |
+| `tc_fixed_mul` | 12 | zero, signed extremes, rounding, saturation/overflow, random |
+| `tc_ofi` | 37 | first event, zeros, asymmetric, repeated, random, all-max saturation |
+| `tc_microprice` | 17 | all-max exact numerator, zero denominator, half-up, random |
+| `tc_risk_gate` | 13 | accept + reject codes 1–7 precedence |
+
+Result on the board: **82 / 82 checks, 0 failures**, measured fabric clock
+**50.0548 MHz** (100,396,570 cycles / 2.005733 s), bitstream SHA-256
+`a49ec23b1d1714c97a10084d869e11015350a987718e14eac4b3a6dff3043b80`.
+Raw captures and the complete evidence manifest are under `fpga/evidence/`.
+
+### 7. Pre-silicon ASIC lane
+
+`src/tc_top.sv` wires the four canonical kernels to independent valid/ready
+channels. `asic/tb/tb_tc_top.sv` passes 15 integration checks
+(`asic/evidence/tb-top.log`), and generic Yosys synthesis maps the tile to
+23,745 generic cells with 204 MB peak memory (`asic/evidence/synth-top.log`).
+OpenLane configuration templates are included, but this repository does not
+claim physical block closure, a routed top-level die, foundry sign-off or
+silicon.
+
+## What the hardware found that the simulator did not
+
+1. **`tc_ofi` 128-bit arithmetic missed 50 MHz.** The canonical 128-bit
+   intermediate path routed at **46.55 MHz** against the 50 MHz constraint on
+   the first build. The exact signed 66/67-bit FPGA core closes timing; its
+   equivalence is the subject of the formal and Z3 proofs above.
+2. **The JTAG scan bridge dropped writes.** Approximately **1 in 30** argument
+   writes was lost because asynchronous TAP `CAPTURE`/`UPDATE` edges crossed
+   into the 50 MHz fabric domain. Adding two-flop synchronizers before edge
+   detection fixed it; all 82 checks passed afterwards.
+3. **`tc_fixed_mul` became the worst path.** Folding the rounding offset into
+   the initial accumulator removed the post-multiply 128-bit negate+add chain;
+   routed timing rose to **52.96 MHz** at the 50 MHz constraint.
+
+Each finding has a before/after number and an artefact in
+`fpga/evidence/README.md`.
+
+## What is not verified
+
+Stated plainly, because a write-up that overclaims is worse than one that does
+not:
+
+- **Power and thermal are not measured.** There is no current probe, rail
+  instrumentation or temperature chamber; power is **NOT MEASURED**.
+- **No sustained hardware throughput or long-duration soak.** Vectors are
+  launched individually over JTAG; host JTAG transfer overhead is not kernel
+  latency or throughput.
+- **One board sample.** No PVT corners, aging or batch yield characterization.
+- **Kernel-scoped JTAG top.** Not a full SoC/AXI/DMA/PCIe/Ethernet/PTP or
+  dual-clock fabric validation.
+- **No silicon and no foundry sign-off.** The ASIC lane is pre-silicon
+  simulation and generic synthesis; no tapeout, mask set, padframe, package or
+  foundry-qualified DRC/LVS/STA exists.
+- **Formal scope is compositional and bounded where noted.** Control proofs
+  are bounded BMC; arithmetic proofs are compositional full-width lemmas plus
+  local transition proofs.
+- **Bitstream provenance.** The archived bitstream was built from the same
+  optimized RTL logic before the target-specific module rename; the committed
+  scripts and repo-layout synthesis script are reproducible from this
+  repository.

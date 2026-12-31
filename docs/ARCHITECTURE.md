@@ -1,10 +1,10 @@
 # TradingCore — microarchitecture specification
 
-**PRIZM TradingCore** · normative companion: `src/tradingcore-spec.ts`,
-`src/tradingcore-registers.ts`, `src/tiers.ts`.
+**PRIZM TradingCore** · normative companion: `tools/spec/tradingcore-spec.ts`,
+`tools/spec/tradingcore-registers.ts`, `tools/spec/tiers.ts`.
 
 This document describes the four synthesizable TradingCore hardware kernels and
-the four-kernel top-level tile implemented in `asic/rtl/`. The AX7010 FPGA lane
+the four-kernel top-level tile implemented in `src/`. The AX7010 FPGA lane
 in `fpga/` instantiates the same kernel contracts behind a BSCANE2 JTAG register
 top. It does **not** claim a taped-out chip, foundry sign-off, or silicon
 measurements.
@@ -40,7 +40,7 @@ Rules:
 ## 2. Kernels
 
 All kernels use a `valid/ready` handshake and synchronous active-low reset
-(`rst_n`). Port names and widths are fixed by `src/tradingcore-registers.ts`.
+(`rst_n`). Port names and widths are fixed by `tools/spec/tradingcore-registers.ts`.
 
 ### 2.1 `tc_ofi` — streaming order-flow imbalance
 
@@ -95,11 +95,11 @@ Inputs: signed 64-bit `a`, `b`. Outputs: signed 64-bit `result`, `overflow`.
 64-cycle latency (65-cycle initiation interval); half-up rounding; saturating
 overflow flag.
 
-## 3. Top-level integration (`asic/rtl/tc_top.sv`)
+## 3. Top-level integration (`src/tc_top.sv`)
 
 `tc_top` instantiates the four kernels as a four-kernel tile with independent
 valid/ready channels and shared `clk`/`rst_n`. Port contract:
-`TC_TOP_PORTS` in `src/tradingcore-registers.ts` (verified by
+`TC_TOP_PORTS` in `tools/spec/tradingcore-registers.ts` (verified by
 `asic/evidence/tb-top.log` and generic synthesis `asic/evidence/synth-top.log`).
 
 This is **block-level integration only**. It has no padframe, IO ring, ESD,

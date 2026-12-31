@@ -21,11 +21,11 @@ test("pinned AX7010 hardware/evidence chain verifies", () => {
 
 test("FPGA and ASIC source/contract files exist", () => {
   for (const rel of [
-    "asic/rtl/tc_fixed_mul.sv",
-    "asic/rtl/tc_microprice.sv",
-    "asic/rtl/tc_ofi.sv",
-    "asic/rtl/tc_risk_gate.sv",
-    "asic/rtl/tc_top.sv",
+    "src/tc_fixed_mul.sv",
+    "src/tc_microprice.sv",
+    "src/tc_ofi.sv",
+    "src/tc_risk_gate.sv",
+    "src/tc_top.sv",
     "asic/openlane/tc_ofi.config.json",
     "fpga/rtl/tc_fixed_mul_ax7010_core.sv",
     "fpga/rtl/tc_ofi_ax7010_core.sv",
@@ -34,9 +34,11 @@ test("FPGA and ASIC source/contract files exist", () => {
     "fpga/constraints/tradingcore_ax7010.xdc",
     "fpga/formal/ax7010_tc_fixed_mul_step.sby",
     "fpga/formal/ax7010_tc_ofi_step.sby",
-    "spec/tradingcore-microarchitecture-spec.md",
-    "spec/tradingcore-fpga-path.md",
-    "spec/tradingcore-asic-lane.md",
+    "docs/ARCHITECTURE.md",
+    "docs/VERIFICATION.md",
+    "docs/ASIC.md",
+    "docs/BLOG.md",
+    "docs/fpga-validation/README.md",
   ]) {
     assert.ok(existsSync(path.join(ROOT, rel)), rel);
   }
@@ -48,11 +50,18 @@ test("docs state measured results and honest boundaries", () => {
   assert.match(rootReadme, /50\.0548/);
   assert.match(rootReadme, /NOT MEASURED/);
   assert.match(rootReadme, /https:\/\/github\.com\/pryzmatpl\/tradingcore/);
-  const fpgaDoc = readFileSync(path.join(ROOT, "spec/tradingcore-fpga-path.md"), "utf8");
-  assert.match(fpgaDoc, /82\/82 checks/);
+  const fpgaDoc = readFileSync(path.join(ROOT, "fpga/README.md"), "utf8");
+  assert.match(fpgaDoc, /82\s*\/\s*82 checks/);
   assert.match(fpgaDoc, /52\.96 MHz/);
   assert.match(fpgaDoc, /NOT MEASURED/);
-  const asicDoc = readFileSync(path.join(ROOT, "spec/tradingcore-asic-lane.md"), "utf8");
+  const asicDoc = readFileSync(path.join(ROOT, "docs/ASIC.md"), "utf8");
   assert.match(asicDoc, /NOT taped out/i);
   assert.match(asicDoc, /NOT foundry signed\s+off/i);
+  const verificationDoc = readFileSync(path.join(ROOT, "docs/VERIFICATION.md"), "utf8");
+  assert.match(verificationDoc, /82 \/ 82 checks, 0 failures/);
+  assert.match(verificationDoc, /NOT MEASURED/);
+  const blogDoc = readFileSync(path.join(ROOT, "docs/BLOG.md"), "utf8");
+  assert.match(blogDoc, /a49ec23b/);
+  assert.match(blogDoc, /31,489/);
+  assert.match(blogDoc, /How AI was used/);
 });

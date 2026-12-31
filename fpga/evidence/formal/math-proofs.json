@@ -1,12 +1,12 @@
 {
   "schema": "tradingcore.ax7010-math-proofs/v1",
-  "generatedAtIso": "2026-12-31T13:31:35.575500Z",
+  "generatedAtIso": "2026-12-31T13:40:07.117269Z",
   "tool": {
     "name": "z3",
     "version": "5.5.0",
     "python": "3.14.10"
   },
-  "scope": "AX7010 FPGA-specific implementation transformations vs canonical TradingCore arithmetic contracts (full-width integer domain); complements the no-assumption SBY/Bitwuzla transition proofs and existing canonical G4 math proofs.",
+  "scope": "AX7010 FPGA-specific implementation transformations vs canonical TradingCore arithmetic contracts (full-width integer domain); complements the no-assumption SBY/Bitwuzla transition proofs and existing canonical math proofs.",
   "results": [
     {
       "name": "fixed.folded_round_identity",

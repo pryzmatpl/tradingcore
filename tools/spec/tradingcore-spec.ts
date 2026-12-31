@@ -76,7 +76,7 @@ export const TRADINGCORE_KERNEL_SPECS: readonly KernelSpec[] = [
       "askTerm = (askP <= prevAskP ? askQ : 0) - (askP >= prevAskP ? prevAskQ : 0)",
       "delta = bidTerm - askTerm; accumulator = saturating_signed64(accumulator + delta)",
     ],
-    source: "asic/rtl/tc_ofi.sv",
+    source: "src/tc_ofi.sv",
   },
   {
     module: "tc_microprice",
@@ -94,7 +94,7 @@ export const TRADINGCORE_KERNEL_SPECS: readonly KernelSpec[] = [
       "denom == 0: microprice = 0, div_by_zero = 1",
       "otherwise microprice = round_half_up((bidP*askQ + askP*bidQ) / denom)",
     ],
-    source: "asic/rtl/tc_microprice.sv",
+    source: "src/tc_microprice.sv",
   },
   {
     module: "tc_risk_gate",
@@ -125,7 +125,7 @@ export const TRADINGCORE_KERNEL_SPECS: readonly KernelSpec[] = [
       "priority: kill_switch (1) -> stale_feed (2) -> invalid/zero/off-tick/off-lot (7) -> max_order_qty (3) -> max_order_notional (4) -> max_position (5) -> max_exposure (6) -> OK (0)",
       "notional/exposure compare cross-multiplied by 1e8: price*qty > limit*1e8",
     ],
-    source: "asic/rtl/tc_risk_gate.sv",
+    source: "src/tc_risk_gate.sv",
   },
   {
     module: "tc_fixed_mul",
@@ -139,7 +139,7 @@ export const TRADINGCORE_KERNEL_SPECS: readonly KernelSpec[] = [
       "rounded = (product + 2^31) >>> 32",
       "saturate to INT64_MAX/MIN and set overflow when out of signed 64-bit range",
     ],
-    source: "asic/rtl/tc_fixed_mul.sv",
+    source: "src/tc_fixed_mul.sv",
   },
 ];
 

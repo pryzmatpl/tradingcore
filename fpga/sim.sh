@@ -14,7 +14,7 @@ docker run --rm --memory 2g --memory-swap 2g --cpus 2 \
   -v "$ROOT:/work:ro" -w /work --entrypoint bash "$IMAGE" -c '
 set -euo pipefail
 F=fpga/rtl
-R=asic/rtl
+R=src
 T=fpga/tb
 echo "=== AX7010 host BSCAN testbench ==="
 iverilog -g2012 -o /tmp/tb_host.vvp \

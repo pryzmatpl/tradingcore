@@ -11,7 +11,7 @@ import {
   isGateOutcome,
   validateClaimRecord,
   type ClaimRecord,
-} from "../src/tiers.js";
+} from "../tools/spec/tiers.js";
 import {
   RISK_REJECT_CODES,
   TC_TOP_PORTS,
@@ -23,7 +23,7 @@ import {
   kernelSpec,
   rejectCodeName,
   specSummary,
-} from "../src/tradingcore-spec.js";
+} from "../tools/spec/tradingcore-spec.js";
 
 const TRADINGCORE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 

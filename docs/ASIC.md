@@ -5,9 +5,9 @@ off, NO top-level routed die, NO padframe/package, NO silicon.**
 
 ## What exists in this repository
 
-- Four synthesizable kernels in `asic/rtl/`: `tc_fixed_mul`,
+- Four synthesizable kernels in `src/`: `tc_fixed_mul`,
   `tc_microprice`, `tc_ofi`, `tc_risk_gate`.
-- Four-kernel top-level integration tile `asic/rtl/tc_top.sv`.
+- Four-kernel top-level integration tile `src/tc_top.sv`.
 - Integration testbench `asic/tb/tb_tc_top.sv` with measured simulation
   evidence in `asic/evidence/tb-top.log` (15 checks, 0 failures).
 - Generic Yosys synthesis of `tc_top` in `asic/evidence/synth-top.log`

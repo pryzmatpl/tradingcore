@@ -32,8 +32,8 @@ rm -f "$WORK/build/tc4.json" "$WORK/build/tc4_synth.v" "$WORK/build/tc4.fasm" \
 
 cp "$HERE/rtl/tc_fixed_mul_ax7010_core.sv" "$WORK/rtl/"
 cp "$HERE/rtl/tc_ofi_ax7010_core.sv" "$WORK/rtl/"
-cp "$ROOT/asic/rtl/tc_microprice.sv" "$WORK/rtl/"
-cp "$ROOT/asic/rtl/tc_risk_gate.sv" "$WORK/rtl/"
+cp "$ROOT/src/tc_microprice.sv" "$WORK/rtl/"
+cp "$ROOT/src/tc_risk_gate.sv" "$WORK/rtl/"
 cp "$HERE/rtl/tc_scan_x.sv" "$WORK/rtl/"
 cp "$HERE/rtl/tradingcore_top_jtag_x.sv" "$WORK/rtl/"
 cp "$HERE/constraints/tradingcore_ax7010.xdc" "$WORK/synth/tradingcore.xdc"
