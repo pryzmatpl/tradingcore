@@ -219,6 +219,42 @@ RAMB18E1:         0 /   120    0%
 
 ---
 
+## The ASIC blocks and their GDSII — IHP, not SKY130
+
+The board is not the only artefact. The four kernels also have **block-level
+GDSII** committed in the public repository under `asic/gds/`, built with
+OpenLane on the **IHP SG13G2 130 nm open PDK** at a 50 MHz target:
+
+| Block | Die (µm) | Std cells | Util | Setup slack | DRC / LVS / antenna |
+| --- | --- | ---: | ---: | ---: | --- |
+| `tc_fixed_mul` | 370.5 × 389.3 | 5,109 | 54.2% | +0.933 ns | 0 / 0 / 0 |
+| `tc_ofi` | 363.8 × 382.6 | 5,116 | 51.5% | +2.851 ns | 0 / 0 / 0 |
+| `tc_microprice` | 564.6 × 583.3 | 10,553 | 48.6% | +5.904 ns | 0 / 0 / 0 |
+| `tc_risk_gate` | 781.4 × 800.1 | 18,813 | 41.9% | +6.305 ns | 0 / 0 / 0 |
+
+`tc_microprice` is the G4 rerun matching the 129-bit canonical RTL; the other
+three are the clean baseline block runs. Hashes and provenance are in
+`asic/gds/MANIFEST.json`, and the screenshots below were rendered from the
+shipped GDS files with KLayout 0.29.10.
+
+![TradingCore block GDSII layouts on IHP SG13G2](img/asic-gds-layouts.jpg)
+
+*The four block-level GDSII layouts: `tc_fixed_mul`, `tc_ofi`,
+`tc_microprice`, `tc_risk_gate` — not a top-level die.*
+
+![Detail of the tc_ofi GDSII layout](img/asic-gds-tc_ofi-detail.jpg)
+
+*`tc_ofi` detail: standard-cell rows, power straps and routing.*
+
+These are **block-level pre-silicon layouts on an open PDK**, not a full chip.
+There is no top-level routed die, padframe/IO ring/ESD/DFT/seal ring, package,
+mask set, foundry sign-off or silicon. And they are on **IHP SG13G2, not
+SKY130**: the flow's OpenLane configs, libraries and evidence are all IHP; no
+SKY130 PDK, config or run exists in the repository. A SKY130 port would be a
+new physical target, not a relabelling.
+
+---
+
 ## What is not proven
 
 Stated plainly, because an FPGA board is exactly the kind of result that gets
@@ -240,11 +276,12 @@ over-read:
   and `tc_risk_gate` are the canonical RTL verbatim; `tc_ofi` and
   `tc_fixed_mul` are the timing-hardened equivalents above, proved bit-exact
   by transition proofs, Z3 lemmas and a 31,489-check equivalence simulation.
-- **No silicon, no foundry sign-off.** The ASIC lane is pre-silicon RTL
-  integration and generic synthesis only (`src/tc_top.sv`: 15 simulation
-  checks, 23,745 generic Yosys cells). OpenLane templates are included but no
-  routed top-level die, padframe, package, mask set or foundry-qualified
-  DRC/LVS/STA exists.
+- **No top-level ASIC, foundry sign-off or silicon.** The ASIC lane has
+  block-level pre-silicon GDSII on IHP SG13G2 (clean block DRC/LVS/antenna at
+  50 MHz) plus `src/tc_top.sv` integration simulation (15 checks) and generic
+  Yosys synthesis (23,745 cells). No top-level routed die, padframe, package,
+  mask set, foundry-qualified DRC/LVS/STA, fabricated silicon or SKY130 run
+  exists.
 - **Bitstream provenance.** The archived bitstream was built from the same
   optimized RTL logic before the target-specific module rename; the committed
   scripts and repo-layout synthesis script are reproducible from the

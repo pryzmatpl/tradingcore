@@ -28,9 +28,10 @@ Done, each with a number and an artefact:
 - [x] **Public evidence integrity** — `npm run boundary`, `npm run evidence`,
       `npm test`, `npm run typecheck` pass; evidence hashes are regenerated
       and checked.
-- [x] **ASIC pre-silicon lane** — `tc_top` 15/15 integration checks and
-      generic Yosys synthesis (23,745 cells); OpenLane config templates
-      included without claiming closure.
+- [x] **ASIC pre-silicon lane** — `tc_top` 15/15 integration checks, generic
+      Yosys synthesis (23,745 cells), OpenLane templates and block-level GDSII
+      for all four kernels on IHP SG13G2 (clean block DRC/LVS/antenna, positive
+      setup slack at 50 MHz, SHA-256 manifest + KLayout screenshots).
 - [x] **Write-up** — `docs/BLOG.md` documents the architecture, the three
       hardware failures, the fixes and the limits.
 
@@ -42,9 +43,10 @@ Still open, explicitly not claimed:
       individually over JTAG; no streaming throughput benchmark or long soak.
 - [ ] **Full SoC/AXI/DMA/PCIe integration on hardware** — this validation is
       kernel-scoped behind a BSCANE2 JTAG top.
-- [ ] **ASIC physical closure / tapeout / foundry sign-off / silicon** —
-      pre-silicon simulation and generic synthesis only; no top-level routed
-      die, padframe, package, mask set or foundry-qualified PDK sign-off.
+- [ ] **ASIC top-level closure / tapeout / foundry sign-off / silicon** —
+      block-level pre-silicon GDSII exists on IHP SG13G2, but there is no
+      top-level routed die, padframe, package, mask set, foundry-qualified
+      sign-off or fabricated silicon; no SKY130 run exists.
 
 ## Non-negotiables
 

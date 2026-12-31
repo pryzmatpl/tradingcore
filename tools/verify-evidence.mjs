@@ -81,6 +81,30 @@ export function verifyEvidence(root = ROOT) {
   ok("ASIC top integration sim PASS", read("asic/evidence/tb-top.log", root).includes("TB_TOP PASS checks=15 failures=0"));
   ok("ASIC top generic synthesis log complete", read("asic/evidence/synth-top.log", root).includes("End of script"));
 
+  ok("ASIC GDS manifest exists", existsSync(path.join(root, "asic/gds/MANIFEST.json")));
+  if (existsSync(path.join(root, "asic/gds/MANIFEST.json"))) {
+    const gds = readJson("asic/gds/MANIFEST.json", root);
+    ok("GDS manifest schema", gds.schema === "tradingcore.gds-blocks/v1");
+    ok("GDS manifest has four blocks", Array.isArray(gds.blocks) && gds.blocks.length === 4);
+    ok("GDS manifest PDK is ihp-sg13g2", gds.pdk?.name === "ihp-sg13g2");
+    ok("GDS manifest states no SKY130", /No SKY130 run/.test(gds.scope || ""));
+    const sums = read("asic/gds/SHA256SUMS", root);
+    for (const b of gds.blocks || []) {
+      const gdsPath = b.gds;
+      ok(`GDS exists ${b.block}`, existsSync(path.join(root, gdsPath)));
+      if (existsSync(path.join(root, gdsPath))) {
+        ok(`GDS hash ${b.block}`, shaFile(gdsPath, root) === b.sha256);
+        ok(`GDS bytes ${b.block}`, readFileSync(path.join(root, gdsPath)).length === b.bytes);
+      }
+      ok(`GDS block clean ${b.block}`, b.magic_drc_errors === 0 && b.klayout_drc_errors === 0 && b.lvs_errors === 0 && b.antenna_violating_nets === 0 && b.antenna_violating_pins === 0 && b.xor_difference_count === 0 && b.checks_clean === true);
+      ok(`GDS block positive setup slack ${b.block}`, b.setup_slack_ns > 0);
+      ok(`GDS screenshot exists ${b.block}`, existsSync(path.join(root, b.screenshot)));
+      ok(`SHA256SUMS lists ${b.block}`, sums.includes(`${b.sha256}  ${b.block}.gds`));
+    }
+  }
+  ok("GDS layout montage exists", existsSync(path.join(root, "docs/img/asic-gds-layouts.jpg")));
+  ok("GDS tc_ofi detail screenshot exists", existsSync(path.join(root, "docs/img/asic-gds-tc_ofi-detail.jpg")));
+
   for (const [rel, rec] of Object.entries(manifest.files ?? {})) {
     const abs = path.join(root, EV, rel);
     if (!existsSync(abs)) {

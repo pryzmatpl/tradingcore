@@ -92,15 +92,34 @@ are in [`fpga/evidence/README.md`](fpga/evidence/README.md) and
 | Host BSCAN simulation | `TC_FPGA_SIM_PASS checks=7 failures=0` | `fpga/evidence/sim/ax7010-sim.log` |
 | FPGA core vs canonical equivalence simulation | `AX7010_CORE_EQUIV_PASS checks=31489 failures=0` (216 fixed_mul ops, 761 OFI events) | `fpga/evidence/sim/ax7010-sim.log` |
 
-### Pre-silicon ASIC lane — integration only
+### Pre-silicon ASIC lane — block GDSII included (IHP SG13G2)
 
 | Check | Measured | Boundary |
 | --- | --- | --- |
 | `tc_top` integration simulation | `TB_TOP PASS checks=15 failures=0` | `asic/evidence/tb-top.log` |
 | Generic Yosys synthesis of `tc_top` | 23,745 generic cells, 204 MB peak | `asic/evidence/synth-top.log` |
-| OpenLane configuration templates | included in `asic/openlane/` | templates only — **no physical closure claimed** |
-| Top-level routed die / padframe / package | **absent** | no GDS/DEF/package in this repository |
+| Block-level GDSII (4 blocks) | `asic/gds/tc_*.gds` — 4.6 + 4.8 + 9.8 + 17.1 MB, SHA-256 pinned | **pre-silicon block layouts**, not a top-level die |
+| Block-level physical checks | 0 Magic/KLayout DRC, 0 LVS, 0 antenna, 0 XOR; setup slack +0.93 / +2.85 / +5.90 / +6.31 ns @ 50 MHz | `asic/gds/MANIFEST.json`; open IHP SG13G2 PDK, **not foundry sign-off** |
+| OpenLane configuration templates | included in `asic/openlane/` | IHP SG13G2 templates; no SKY130 run |
+| Top-level routed die / padframe / package | **absent** | no top-level GDS/DEF/package in this repository |
 | Foundry sign-off / silicon | **absent** | no tapeout, no mask set, no foundry-qualified PDK |
+
+![TradingCore block GDSII layouts on IHP SG13G2](docs/img/asic-gds-layouts.jpg)
+
+*Block-level GDSII layouts of `tc_fixed_mul`, `tc_ofi`, `tc_microprice` and
+`tc_risk_gate` rendered with KLayout from `asic/gds/` — pre-silicon IHP
+SG13G2 blocks, not a full chip and not SKY130.*
+
+![Detail of the tc_ofi GDSII layout](docs/img/asic-gds-tc_ofi-detail.jpg)
+
+*`tc_ofi` GDSII detail: standard-cell rows, power straps and routing from the
+shipped block layout.*
+
+The GDSII files and per-block hashes/provenance are in
+[`asic/gds/`](asic/gds/README.md) and
+[`asic/gds/MANIFEST.json`](asic/gds/MANIFEST.json). The ASIC lane targets
+**IHP SG13G2**, not SKY130; no SKY130 PDK, config or result exists in this
+repository. See [`docs/ASIC.md`](docs/ASIC.md).
 
 ### What the board found that simulation did not
 
@@ -164,10 +183,10 @@ Stated plainly, because an FPGA result invites over-reading:
   proofs are bounded BMC; arithmetic proofs are full-width Z3 lemmas plus
   no-assumption local transition proofs, not a single unbounded monolithic
   RTL-vs-software proof.
-- **No silicon or foundry sign-off.** The ASIC lane is pre-silicon RTL
-  integration and generic synthesis. No top-level routed die, padframe,
-  package, mask set, foundry-qualified DRC/LVS/STA or fabricated silicon
-  exists.
+- **No top-level ASIC or silicon.** The ASIC lane includes pre-silicon block
+  GDSII on IHP SG13G2 and generic synthesis; no top-level routed die, padframe,
+  package, mask set, foundry-qualified sign-off or fabricated silicon exists.
+  No SKY130 run exists.
 - **Bitstream provenance.** The archived bitstream was built from the same
   optimized RTL logic before the target-specific module rename; the committed
   scripts and repo-layout synthesis script are reproducible from this
@@ -203,9 +222,10 @@ fpga/           VALIDATED ALINX AX7010 port
   tb/             host BSCAN and core-equivalence testbenches
   evidence/       raw hardware captures, bitstream, logs, MANIFEST.json
   build.sh / run.sh / sim.sh / formal.sh / math-proofs.py
-asic/           pre-silicon ASIC lane
+asic/           pre-silicon ASIC lane (IHP SG13G2)
+  gds/            block-level GDSII (4 blocks), SHA-256 manifest, KLayout screenshots
   tb/             tc_top integration testbench
-  openlane/       OpenLane configuration templates (templates only)
+  openlane/       OpenLane configuration templates (IHP SG13G2)
   evidence/       tc_top simulation + generic synthesis logs
   sim.sh / synth.sh
 docs/           ARCHITECTURE.md, VERIFICATION.md, ASIC.md, BLOG.md,

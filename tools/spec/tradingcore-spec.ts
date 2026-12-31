@@ -218,11 +218,11 @@ export const TRADINGCORE_CLAIMS: readonly TradingCoreClaim[] = [
   },
   {
     id: "asic.block_physical",
-    subject: "OpenLane pre-silicon physical flow for all four blocks",
-    tier: "absent",
-    artefact: null,
-    tool: null,
-    note: "OpenLane configuration templates are included in asic/openlane/; physical block closure (GDS/DEF/SPEF/SDF) is not shipped or claimed in this standalone repository. No foundry sign-off.",
+    subject: "OpenLane pre-silicon block GDSII for all four kernels on IHP SG13G2",
+    tier: "measured",
+    artefact: "asic/gds/MANIFEST.json",
+    tool: "OpenLane 3 Classic + IHP SG13G2 open PDK (pre-silicon, pinned openlane2 image)",
+    note: "Block-level GDSII in asic/gds/: 0 Magic/KLayout DRC, 0 LVS, 0 antenna, 0 XOR, positive setup slack at 50 MHz. Pre-silicon open PDK only; no top-level routed die, foundry sign-off or silicon. No SKY130 run.",
   },
   {
     id: "asic.top_level",

@@ -107,15 +107,24 @@ Result on the board: **82 / 82 checks, 0 failures**, measured fabric clock
 `a49ec23b1d1714c97a10084d869e11015350a987718e14eac4b3a6dff3043b80`.
 Raw captures and the complete evidence manifest are under `fpga/evidence/`.
 
-### 7. Pre-silicon ASIC lane
+### 7. Pre-silicon ASIC lane — block GDSII on IHP SG13G2
 
 `src/tc_top.sv` wires the four canonical kernels to independent valid/ready
 channels. `asic/tb/tb_tc_top.sv` passes 15 integration checks
 (`asic/evidence/tb-top.log`), and generic Yosys synthesis maps the tile to
 23,745 generic cells with 204 MB peak memory (`asic/evidence/synth-top.log`).
-OpenLane configuration templates are included, but this repository does not
-claim physical block closure, a routed top-level die, foundry sign-off or
-silicon.
+
+Block-level GDSII for all four kernels is committed under `asic/gds/` with
+hashes and provenance in `asic/gds/MANIFEST.json`: IHP SG13G2 130 nm open PDK,
+OpenLane2 image, 50 MHz target, 0 Magic/KLayout DRC errors, 0 LVS errors, 0
+antenna violations, 0 XOR differences, and positive setup/hold slack
+(`tc_fixed_mul` +0.933 ns, `tc_ofi` +2.851 ns, `tc_microprice` +5.904 ns G4
+rerun, `tc_risk_gate` +6.305 ns). Screenshots are in `asic/gds/screenshots/`
+and `docs/img/asic-gds-*.jpg`.
+
+This is block-level pre-silicon closure on an **open PDK** — not a top-level
+routed die, padframe/IO ring/ESD/DFT/seal ring/package, foundry sign-off or
+silicon. No SKY130 target/config/run exists; the flow is IHP SG13G2 only.
 
 ## What the hardware found that the simulator did not
 
@@ -147,9 +156,10 @@ not:
 - **One board sample.** No PVT corners, aging or batch yield characterization.
 - **Kernel-scoped JTAG top.** Not a full SoC/AXI/DMA/PCIe/Ethernet/PTP or
   dual-clock fabric validation.
-- **No silicon and no foundry sign-off.** The ASIC lane is pre-silicon
-  simulation and generic synthesis; no tapeout, mask set, padframe, package or
-  foundry-qualified DRC/LVS/STA exists.
+- **No top-level ASIC, foundry sign-off or silicon.** Block-level GDSII on the
+  open IHP SG13G2 PDK is included and clean at block level; no top-level routed
+  die, padframe, package, mask set, foundry-qualified sign-off, fabricated
+  silicon or SKY130 run exists.
 - **Formal scope is compositional and bounded where noted.** Control proofs
   are bounded BMC; arithmetic proofs are compositional full-width lemmas plus
   local transition proofs.

@@ -27,6 +27,15 @@ test("FPGA and ASIC source/contract files exist", () => {
     "src/tc_risk_gate.sv",
     "src/tc_top.sv",
     "asic/openlane/tc_ofi.config.json",
+    "asic/gds/MANIFEST.json",
+    "asic/gds/SHA256SUMS",
+    "asic/gds/tc_fixed_mul.gds",
+    "asic/gds/tc_ofi.gds",
+    "asic/gds/tc_microprice.gds",
+    "asic/gds/tc_risk_gate.gds",
+    "asic/gds/screenshots/tc_ofi.png",
+    "docs/img/asic-gds-layouts.jpg",
+    "docs/img/asic-gds-tc_ofi-detail.jpg",
     "fpga/rtl/tc_fixed_mul_ax7010_core.sv",
     "fpga/rtl/tc_ofi_ax7010_core.sv",
     "fpga/rtl/tc_scan_x.sv",
@@ -57,6 +66,9 @@ test("docs state measured results and honest boundaries", () => {
   const asicDoc = readFileSync(path.join(ROOT, "docs/ASIC.md"), "utf8");
   assert.match(asicDoc, /NOT taped out/i);
   assert.match(asicDoc, /NOT foundry signed\s+off/i);
+  assert.match(asicDoc, /IHP SG13G2/);
+  assert.match(asicDoc, /not SKY130/i);
+  assert.match(asicDoc, /asic-gds-layouts\.jpg/);
   const verificationDoc = readFileSync(path.join(ROOT, "docs/VERIFICATION.md"), "utf8");
   assert.match(verificationDoc, /82 \/ 82 checks, 0 failures/);
   assert.match(verificationDoc, /NOT MEASURED/);
