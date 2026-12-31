@@ -1,0 +1,224 @@
+{
+  "schema": "tradingcore.ax7010-hardware-evidence/v1",
+  "generatedAtIso": "2026-12-31T13:34:41.806304Z",
+  "classification": "PHYSICAL_FPGA_VALIDATED_ON_ALINX_AX7010_XC7Z010_FOR_FOUR_TRADINGCORE_KERNELS_VIA_JTAG_TOP",
+  "target": {
+    "board": "ALINX AX7010 (Zynq-7000)",
+    "part": "xc7z010clg400-1",
+    "fabricClockSource": "50 MHz board oscillator on PL_REFCLK ball U18 (XDC 20.000 ns constraint)",
+    "programmer": "Digilent JTAG-HS2 (FT232H)",
+    "jtagChain": [
+      "ARM DAP 0x4ba00477",
+      "PL 0x3722093"
+    ],
+    "interface": "BSCANE2 chain 1, 39-bit scan frames (4-bit address + 32-bit data), indirect 32x32-bit argument mailbox, result/flag/cycle/latency registers"
+  },
+  "result": {
+    "status": "PASS",
+    "checks": 82,
+    "failed": 0,
+    "hardwareTestCaseCounts": {
+      "fixed_mul": 12,
+      "ofi": 37,
+      "microprice": 17,
+      "risk_gate": 13,
+      "identity_and_clock": 3
+    },
+    "measuredFabricClockMHz": 50.05480814821162,
+    "clockMeasurement": {
+      "cycles": 100396570,
+      "elapsedSeconds": 2.005732789999456,
+      "measuredFabricMHz": 50.05480814821162,
+      "method": "free-running fabric cycle counter read over JTAG before/after 2 s sleep; host read timestamps averaged"
+    },
+    "rawWrapperLatencyCycles": {
+      "fixed_mul": 65,
+      "ofi": 1,
+      "microprice": 194,
+      "risk_gate": 65
+    },
+    "rtlContractLatencyCycles": {
+      "fixed_mul": 64,
+      "ofi": 1,
+      "microprice": 193,
+      "risk_gate": 64
+    },
+    "latencyNote": "raw cycles from argument launch edge to controller out_valid capture; OFI=1; multicycle modules include one synchronous observation edge over RTL contract cycles (fixed_mul/microprice/risk_gate).",
+    "resultsTimestamp": "2026-12-31T11:44:03Z",
+    "hardwareRunHost": "prizm"
+  },
+  "timingAndResources": {
+    "constraintMHz": 50,
+    "routedFmaxMHz": {
+      "u_fixed_mul.clk": {
+        "achieved": 52.96049118041992,
+        "constraint": 50
+      },
+      "u_scan.bscan_drck": {
+        "achieved": 499.2511291503906,
+        "constraint": 50
+      }
+    },
+    "postPlacementFmaxMHz": {
+      "u_fixed_mul.clk": 62.86,
+      "u_scan.bscan_drck": 606.43
+    },
+    "criticalPath": "tc_ofi_ax7010_core narrow arithmetic (price compare + 66/67-bit term path); nextpnr auto-names the single fabric clock domain 'u_fixed_mul.clk'",
+    "nonZeroUtilization": {
+      "BSCAN": {
+        "available": 4,
+        "used": 1
+      },
+      "BUFGCTRL": {
+        "available": 32,
+        "used": 2
+      },
+      "CARRY4": {
+        "available": 4400,
+        "used": 531
+      },
+      "IOB33_INBUF_EN": {
+        "available": 100,
+        "used": 2
+      },
+      "IOB33_OUTBUF": {
+        "available": 100,
+        "used": 2
+      },
+      "PAD": {
+        "available": 100,
+        "used": 4
+      },
+      "SLICE_FFX": {
+        "available": 35200,
+        "used": 4583
+      },
+      "SLICE_LUTX": {
+        "available": 17600,
+        "used": 8679
+      }
+    },
+    "synthCells": {
+      "LUT2": 1568,
+      "LUT3": 448,
+      "LUT4": 578,
+      "LUT5": 1961,
+      "LUT6": 1068,
+      "CARRY4": 527,
+      "FDCE": 1439,
+      "FDRE": 3144
+    }
+  },
+  "bitstream": {
+    "path": "bitstream/tc4.bit",
+    "sha256": "a49ec23b1d1714c97a10084d869e11015350a987718e14eac4b3a6dff3043b80",
+    "sizeBytes": 2083877
+  },
+  "verification": {
+    "hostBscanSimulation": "TC_FPGA_SIM_PASS checks=7 failures=0",
+    "coreEquivalenceSimulation": "AX7010_CORE_EQUIV_PASS checks=31489 failures=0 (216 fixed_mul ops, 761 ofi events)",
+    "verilatorLint": "PASS tc_fixed_mul_ax7010_core, tc_ofi_ax7010_core",
+    "sbyTransitionProofs": {
+      "ax7010_tc_fixed_mul_step": "PROVED",
+      "ax7010_tc_ofi_step": "PROVED"
+    },
+    "z3MathProofs": {
+      "total": 9,
+      "proved": 9,
+      "failed": 0
+    },
+    "checks": {
+      "hardware82NoFailures": true,
+      "hardwareTestLogPass": true,
+      "programmedAndDone": true,
+      "timingConstraintMet": true,
+      "bitstreamShaPinned": true,
+      "simPass": true,
+      "formalTransitionProofs": true,
+      "mathProofs": true
+    }
+  },
+  "toolVersions": {
+    "yosys": "Yosys 0.71+220 (git sha1 0717fcbab) for bitstream build; Yosys 0.46 for repo-layout syntax check",
+    "nextpnrXilinx": "Version 15176c33 (openXC7)",
+    "prjxray": "fasm2frames + xc7frames2bit from openXC7 toolchain (zynq7 database)",
+    "openFPGALoader": "ofl:local, -c digilent_hs2 -b zybo_z7_10, JTAG 6.00 MHz",
+    "rtlSimFormalImage": "ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23",
+    "formal": "SymbiYosys 0.46 + bitwuzla unstable-2022-10-03",
+    "z3": {
+      "name": "z3",
+      "version": "5.5.0",
+      "python": "3.14.10"
+    }
+  },
+  "scopeAndLimitations": [
+    "Physical validation covers the four TradingCore kernels (tc_fixed_mul, tc_ofi, tc_microprice, tc_risk_gate) behind the BSCANE2 JTAG register top on one ALINX AX7010 board; it is not a full SoC/AXI/DMA/PCIe/Ethernet/PTP hardware validation.",
+    "No power, current, thermal or PVT-corner measurement; no external probe instrumentation.",
+    "No sustained hardware throughput or long-duration soak measurement; host JTAG serial overhead is not kernel latency or throughput.",
+    "Multicycle raw wrapper latency includes one synchronous controller observation edge over RTL contract cycle counts (fixed_mul 65 vs 64, microprice 194 vs 193, risk_gate 65 vs 64); OFI is 1 vs 1.",
+    "Physical validation is scoped to the four TradingCore kernels behind the AX7010 BSCANE2 JTAG top on one board; it is not full SoC, AXI/DMA, PCIe, Ethernet, PTP, power, throughput-soak or PVT validation.",
+    "The archived bitstream was built on the FPGA host from the optimized FPGA cores before the target-specific module rename (tc_ofi_ax7010_core / tc_fixed_mul_ax7010_core); the committed files differ only by module name and header comment and are the same logic. Repo-layout Yosys synthesis script was re-checked locally with Yosys 0.46."
+  ],
+  "files": {
+    "README.md": {
+      "sha256": "a4e9e958f02b3ba831af81c8eb63e60db26e545f01b8a62e43ec73991e76d4b8",
+      "sizeBytes": 10710
+    },
+    "bitstream/SHA256SUMS": {
+      "sha256": "be728aadec8fef5b2304d45d759316af821bcfd8da7edbe5c5999ff6961cd93a",
+      "sizeBytes": 74
+    },
+    "bitstream/tc4.bit": {
+      "sha256": "a49ec23b1d1714c97a10084d869e11015350a987718e14eac4b3a6dff3043b80",
+      "sizeBytes": 2083877
+    },
+    "formal/ax7010-formal.log": {
+      "sha256": "819e06e2c2017d35b19544d1e3110296ab904a70a24a829fd001f30b0977e959",
+      "sizeBytes": 5444
+    },
+    "formal/math-proofs.json": {
+      "sha256": "82864b09d2e894676a725e67829866314a00b20fa86840abde71b178533d5b2b",
+      "sizeBytes": 3386
+    },
+    "logs/build.log": {
+      "sha256": "b2bdcf7f669d680b7c3e68ffdc1012e42156e3ab04f21c0bde2f091b3621e3c1",
+      "sizeBytes": 559031
+    },
+    "logs/nextpnr.log": {
+      "sha256": "c2dd31eec770c8c712cec45d6485ef6794305709755c8e36a7cf48f2cca0e365",
+      "sizeBytes": 150197
+    },
+    "logs/program.log": {
+      "sha256": "ccc5b2c342dda5b401ec2cae9836d1429036eeb2cef8533abdd2aa7f5177fe66",
+      "sizeBytes": 468
+    },
+    "logs/report.json": {
+      "sha256": "5f67e7499159b0c3bd542b130ef4f7c3a9583031c4246ee4398fe483c6cebf01",
+      "sizeBytes": 31175
+    },
+    "logs/run-status.txt": {
+      "sha256": "52987cfdc8962b2c4fd7418244e97a69b7b5508a075e059059b7d00221c38d2e",
+      "sizeBytes": 58
+    },
+    "logs/synth.log": {
+      "sha256": "eabbe057a8cdbee7440bd691dc7f5c431df8831c242f7b0b6378b35934990125",
+      "sizeBytes": 557276
+    },
+    "logs/test.log": {
+      "sha256": "359c7a3ae03b0971d4c4cd31ad8f406376a28200f171c547dc22425321748e00",
+      "sizeBytes": 6172
+    },
+    "logs/tool-versions.log": {
+      "sha256": "563cb5bd1834c0d1e9d398efa01cc8c069ac000eca2a9707c5f321bdca1de227",
+      "sizeBytes": 1331
+    },
+    "results.json": {
+      "sha256": "1ed84bdb295ad88116148fe83fecb065572ef5588237bdacec8f29fc81db0878",
+      "sizeBytes": 11939
+    },
+    "sim/ax7010-sim.log": {
+      "sha256": "4e28ec45eb63aadcd27ae3890bae0a2aae272c53926ff2fda09f3c2fe21ea88c",
+      "sizeBytes": 692
+    }
+  }
+}

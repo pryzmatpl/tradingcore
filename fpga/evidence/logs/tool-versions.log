@@ -1,0 +1,20 @@
+Measured hardware host: prizm (Arch Linux, Linux 7.3.9-arch1-1 x86_64)
+Board: ALINX AX7010 (Zynq-7000), part xc7z010clg400-1, PL JTAG IDCODE 0x3722093
+Cable/programmer: Digilent JTAG-HS2 (FT232H), openFPGALoader requested JTAG 6.00 MHz -> real 6.00 MHz
+Device jtag chain: ARM DAP 0x4ba00477 + PL 0x3722093
+
+Open-source FPGA build tools (remote build host):
+  Yosys: Yosys 0.71+220 (git sha1 0717fcbab, Release, Clang /usr/bin/clang++ 21.1.8)
+  nextpnr-xilinx: Version 15176c33 (openXC7 toolchain)
+  fasm2frames/xc7frames2bit: openXC7 toolchain (prjxray zynq7 database)
+  openFPGALoader: ofl:local image, openFPGALoader -c digilent_hs2 -b zybo_z7_10
+
+RTL simulation / formal image: ghcr.io/tinytapeout/openlane2:ihp-v3.0.0.dev23
+  Icarus Verilog 14.0 on remote host (hardware test script Python 3 arbitrary precision)
+  Formal: SymbiYosys 0.46 + bitwuzla (unstable-2022-10-03)
+  Verilator 5.055 devel on remote host / Verilator 5.018 in pinned image for lint/formal package sims
+  Z3: 5.5.0 (Python 3.14.10) for fpga-ax7010-math-proofs.py
+  Yosys 0.46 used locally for repo-layout syntax/synthesis re-check (not bitstream generation)
+
+Python hardware test: Python 3 stdlib only; expected values recomputed in arbitrary precision
+Hardware run: 2026-12-31T11:39:36Z..2026-12-31T11:44:06Z (UTC); results timestamp 2026-12-31T11:44:03Z

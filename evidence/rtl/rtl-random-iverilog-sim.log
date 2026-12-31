@@ -1,0 +1,6 @@
+SECTION FIXED count=64
+SECTION MICRO count=24
+SECTION OFI count=80
+SECTION RISK count=80
+RTL_SIM_PASS checks=416 failures=0
+tb/tb_tradingcore.sv:211: $finish called at 141546000 (1ps)

@@ -1,0 +1,18 @@
+{
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "SYNTH_STRATEGY": "AREA 0",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "DRT_ANTENNA_REPAIR_ITERS": 6,
+  "KLAYOUT_XOR_IGNORE_LAYERS": [
+    "189/4"
+  ],
+  "DESIGN_NAME": "tc_fixed_mul",
+  "VERILOG_FILES": [
+    "dir::rtl/tc_fixed_mul.sv"
+  ],
+  "DRT_ANTENNA_MARGIN": 50
+}

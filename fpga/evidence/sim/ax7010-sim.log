@@ -1,0 +1,16 @@
+=== AX7010 host BSCAN testbench ===
+PASS ID = 0x54434734
+PASS VERSION = 0x00040000
+PASS fixed result = 0x0000000360000000 latency=65
+PASS ofi first acc=0 latency=1
+PASS ofi second acc=300000000
+PASS micro result=10050000000 latency=194
+PASS risk accept code=0 latency=65
+TC_FPGA_SIM_PASS checks=7 failures=0
+fpga/tb/tb_tc_host.v:143: $finish called at 1132880000 (1ps)
+=== AX7010 core equivalence testbench ===
+AX7010_CORE_EQUIV_PASS checks=31489 failures=0 fix_events=216 ofi_events=761
+fpga/tb/tb_ax7010_core_equiv.sv:252: $finish called at 157540000 (1ps)
+=== AX7010 core Verilator lint ===
+VERILATOR_AX7010_LINT_PASS tc_fixed_mul_ax7010_core
+VERILATOR_AX7010_LINT_PASS tc_ofi_ax7010_core

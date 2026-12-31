@@ -1,0 +1,13 @@
+{
+  "DESIGN_NAME": "tc_ofi",
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "VERILOG_FILES": ["dir::rtl/tc_ofi.sv"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "SYNTH_STRATEGY": "AREA 0",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50,
+  "DRT_ANTENNA_REPAIR_ITERS": 2,
+  "KLAYOUT_XOR_IGNORE_LAYERS": ["189/4"]
+}

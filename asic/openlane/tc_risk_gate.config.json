@@ -1,0 +1,21 @@
+{
+  "PDK": "ihp-sg13g2",
+  "STD_CELL_LIBRARY": "sg13g2_stdcell",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "SYNTH_STRATEGY": "AREA 0",
+  "FP_CORE_UTIL": 30,
+  "PL_TARGET_DENSITY_PCT": 40,
+  "DRT_ANTENNA_REPAIR_ITERS": 8,
+  "KLAYOUT_XOR_IGNORE_LAYERS": [
+    "189/4"
+  ],
+  "DESIGN_NAME": "tc_risk_gate",
+  "VERILOG_FILES": [
+    "dir::rtl/tc_risk_gate.sv"
+  ],
+  "DRT_ANTENNA_MARGIN": 20,
+  "FP_PPL_MODE": "annealing",
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH": 100,
+  "GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH": 100
+}

@@ -1,0 +1,2252 @@
+=== Yosys generic synthesis: tc_top (four kernels) ===
+Loaded SDC plugin
+
+-- Running command `script synth/synth_top.ys' --
+
+-- Executing script file `synth/synth_top.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/tc_ofi.sv
+Parsing SystemVerilog input from `rtl/tc_ofi.sv' to AST representation.
+Generating RTLIL representation for module `\tc_ofi'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/tc_microprice.sv
+Parsing SystemVerilog input from `rtl/tc_microprice.sv' to AST representation.
+Generating RTLIL representation for module `\tc_microprice'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/tc_risk_gate.sv
+Parsing SystemVerilog input from `rtl/tc_risk_gate.sv' to AST representation.
+Generating RTLIL representation for module `\tc_risk_gate'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/tc_fixed_mul.sv
+Parsing SystemVerilog input from `rtl/tc_fixed_mul.sv' to AST representation.
+Generating RTLIL representation for module `\tc_fixed_mul'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/tc_top.sv
+Parsing SystemVerilog input from `rtl/tc_top.sv' to AST representation.
+Generating RTLIL representation for module `\tc_top'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \tc_top
+Used module:     \tc_fixed_mul
+Used module:     \tc_risk_gate
+Used module:     \tc_microprice
+Used module:     \tc_ofi
+
+6.2. Analyzing design hierarchy..
+Top module:  \tc_top
+Used module:     \tc_fixed_mul
+Used module:     \tc_risk_gate
+Used module:     \tc_microprice
+Used module:     \tc_ofi
+Removed 0 unused modules.
+
+7. Executing SYNTH pass.
+
+7.1. Executing HIERARCHY pass (managing design hierarchy).
+
+7.1.1. Analyzing design hierarchy..
+Top module:  \tc_top
+Used module:     \tc_fixed_mul
+Used module:     \tc_risk_gate
+Used module:     \tc_microprice
+Used module:     \tc_ofi
+
+7.1.2. Analyzing design hierarchy..
+Top module:  \tc_top
+Used module:     \tc_fixed_mul
+Used module:     \tc_risk_gate
+Used module:     \tc_microprice
+Used module:     \tc_ofi
+Removed 0 unused modules.
+
+7.2. Executing PROC pass (convert processes to netlists).
+
+7.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 5 switch rules as full_case in process $proc$rtl/tc_fixed_mul.sv:56$133 in module tc_fixed_mul.
+Marked 3 switch rules as full_case in process $proc$rtl/tc_risk_gate.sv:170$109 in module tc_risk_gate.
+Marked 9 switch rules as full_case in process $proc$rtl/tc_risk_gate.sv:141$89 in module tc_risk_gate.
+Marked 6 switch rules as full_case in process $proc$rtl/tc_microprice.sv:94$43 in module tc_microprice.
+Marked 1 switch rules as full_case in process $proc$rtl/tc_ofi.sv:57$23 in module tc_ofi.
+Removed a total of 0 dead cases.
+
+7.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 2 assignments to connections.
+
+7.2.4. Executing PROC_INIT pass (extract init attributes).
+
+7.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+7.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~33 debug messages>
+
+7.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+     1/9: $0\mcand[127:0]
+     2/9: $0\mult[63:0]
+     3/9: $0\neg[0:0]
+     4/9: $0\overflow[0:0]
+     5/9: $0\result[63:0]
+     6/9: $0\step[5:0]
+     7/9: $0\acc[127:0]
+     8/9: $0\busy[0:0]
+     9/9: $0\out_valid[0:0]
+Creating decoders for process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+     1/28: $0\exposure_scale_shift[91:0]
+     2/28: $0\exposure_scale_acc[91:0]
+     3/28: $0\notional_scale_shift[91:0]
+     4/28: $0\notional_scale_acc[91:0]
+     5/28: $0\prod[127:0]
+     6/28: $0\mul_b[127:0]
+     7/28: $0\mul_a[63:0]
+     8/28: $0\rem_q[63:0]
+     9/28: $0\rem_p[63:0]
+    10/28: $0\quantity_dividend[63:0]
+    11/28: $0\price_dividend[63:0]
+    12/28: $0\quantity_lot_r[63:0]
+    13/28: $0\price_tick_r[63:0]
+    14/28: $0\stale_feed_r[0:0]
+    15/28: $0\kill_switch_r[0:0]
+    16/28: $0\max_exposure_r[63:0]
+    17/28: $0\exposure_r[63:0]
+    18/28: $0\max_position_r[63:0]
+    19/28: $0\position_r[63:0]
+    20/28: $0\max_order_qty_r[63:0]
+    21/28: $0\price_r[63:0]
+    22/28: $0\quantity_r[63:0]
+    23/28: $0\side_buy_r[0:0]
+    24/28: $0\step[5:0]
+    25/28: $0\reject_code[7:0]
+    26/28: $0\accept[0:0]
+    27/28: $0\busy[0:0]
+    28/28: $0\out_valid[0:0]
+Creating decoders for process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:141$89'.
+     1/18: $9\decision_code[7:0]
+     2/18: $9\decision_accept[0:0]
+     3/18: $8\decision_code[7:0]
+     4/18: $8\decision_accept[0:0]
+     5/18: $7\decision_code[7:0]
+     6/18: $7\decision_accept[0:0]
+     7/18: $6\decision_code[7:0]
+     8/18: $6\decision_accept[0:0]
+     9/18: $5\decision_code[7:0]
+    10/18: $5\decision_accept[0:0]
+    11/18: $4\decision_code[7:0]
+    12/18: $4\decision_accept[0:0]
+    13/18: $3\decision_code[7:0]
+    14/18: $3\decision_accept[0:0]
+    15/18: $2\decision_code[7:0]
+    16/18: $2\decision_accept[0:0]
+    17/18: $1\decision_code[7:0]
+    18/18: $1\decision_accept[0:0]
+Creating decoders for process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+     1/16: $0\rem[64:0]
+     2/16: $0\den[64:0]
+     3/16: $0\quotient[63:0]
+     4/16: $0\dividend[128:0]
+     5/16: $0\acc[128:0]
+     6/16: $0\q2[63:0]
+     7/16: $0\q1[63:0]
+     8/16: $0\m2[127:0]
+     9/16: $0\m1[127:0]
+    10/16: $0\div_step[7:0]
+    11/16: $0\mul_step[5:0]
+    12/16: $0\phase[0:0]
+    13/16: $0\busy[0:0]
+    14/16: $0\div_by_zero[0:0]
+    15/16: $0\microprice[63:0]
+    16/16: $0\out_valid[0:0]
+Creating decoders for process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+     1/7: $0\has_prev[0:0]
+     2/7: $0\prev_ask_qty[63:0]
+     3/7: $0\prev_ask_price[63:0]
+     4/7: $0\prev_bid_qty[63:0]
+     5/7: $0\prev_bid_price[63:0]
+     6/7: $0\accumulator[63:0]
+     7/7: $0\out_valid[0:0]
+
+7.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\tc_risk_gate.\decision_accept' from process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:141$89'.
+No latch inferred for signal `\tc_risk_gate.\decision_code' from process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:141$89'.
+
+7.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\tc_fixed_mul.\out_valid' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1043' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\busy' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1044' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\acc' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1045' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\step' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1046' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\result' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1047' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\overflow' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1048' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\neg' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1049' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\mult' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1050' with positive edge clock.
+Creating register for signal `\tc_fixed_mul.\mcand' using process `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+  created $dff cell `$procdff$1051' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\out_valid' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1052' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\busy' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1053' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\accept' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1054' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\reject_code' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1055' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\step' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1056' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\side_buy_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1057' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\quantity_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1058' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\price_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1059' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\max_order_qty_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1060' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\position_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1061' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\max_position_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1062' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\exposure_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1063' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\max_exposure_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1064' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\kill_switch_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1065' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\stale_feed_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1066' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\price_tick_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1067' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\quantity_lot_r' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1068' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\price_dividend' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1069' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\quantity_dividend' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1070' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\rem_p' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1071' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\rem_q' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1072' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\mul_a' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1073' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\mul_b' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1074' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\prod' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1075' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\notional_scale_acc' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1076' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\notional_scale_shift' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1077' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\exposure_scale_acc' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1078' with positive edge clock.
+Creating register for signal `\tc_risk_gate.\exposure_scale_shift' using process `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+  created $dff cell `$procdff$1079' with positive edge clock.
+Creating register for signal `\tc_microprice.\out_valid' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1080' with positive edge clock.
+Creating register for signal `\tc_microprice.\microprice' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1081' with positive edge clock.
+Creating register for signal `\tc_microprice.\div_by_zero' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1082' with positive edge clock.
+Creating register for signal `\tc_microprice.\busy' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1083' with positive edge clock.
+Creating register for signal `\tc_microprice.\phase' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1084' with positive edge clock.
+Creating register for signal `\tc_microprice.\mul_step' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1085' with positive edge clock.
+Creating register for signal `\tc_microprice.\div_step' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1086' with positive edge clock.
+Creating register for signal `\tc_microprice.\m1' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1087' with positive edge clock.
+Creating register for signal `\tc_microprice.\m2' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1088' with positive edge clock.
+Creating register for signal `\tc_microprice.\q1' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1089' with positive edge clock.
+Creating register for signal `\tc_microprice.\q2' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1090' with positive edge clock.
+Creating register for signal `\tc_microprice.\acc' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1091' with positive edge clock.
+Creating register for signal `\tc_microprice.\dividend' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1092' with positive edge clock.
+Creating register for signal `\tc_microprice.\quotient' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1093' with positive edge clock.
+Creating register for signal `\tc_microprice.\den' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1094' with positive edge clock.
+Creating register for signal `\tc_microprice.\rem' using process `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+  created $dff cell `$procdff$1095' with positive edge clock.
+Creating register for signal `\tc_ofi.\out_valid' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1096' with positive edge clock.
+Creating register for signal `\tc_ofi.\accumulator' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1097' with positive edge clock.
+Creating register for signal `\tc_ofi.\prev_bid_price' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1098' with positive edge clock.
+Creating register for signal `\tc_ofi.\prev_bid_qty' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1099' with positive edge clock.
+Creating register for signal `\tc_ofi.\prev_ask_price' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1100' with positive edge clock.
+Creating register for signal `\tc_ofi.\prev_ask_qty' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1101' with positive edge clock.
+Creating register for signal `\tc_ofi.\has_prev' using process `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+  created $dff cell `$procdff$1102' with positive edge clock.
+
+7.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+7.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+Removing empty process `tc_fixed_mul.$proc$rtl/tc_fixed_mul.sv:56$133'.
+Found and cleaned up 6 empty switches in `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+Removing empty process `tc_risk_gate.$proc$rtl/tc_risk_gate.sv:170$109'.
+Found and cleaned up 9 empty switches in `\tc_risk_gate.$proc$rtl/tc_risk_gate.sv:141$89'.
+Removing empty process `tc_risk_gate.$proc$rtl/tc_risk_gate.sv:141$89'.
+Found and cleaned up 8 empty switches in `\tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+Removing empty process `tc_microprice.$proc$rtl/tc_microprice.sv:94$43'.
+Found and cleaned up 3 empty switches in `\tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+Removing empty process `tc_ofi.$proc$rtl/tc_ofi.sv:57$23'.
+Cleaned up 33 empty switches.
+
+7.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_top.
+Optimizing module tc_fixed_mul.
+<suppressed ~12 debug messages>
+Optimizing module tc_risk_gate.
+<suppressed ~42 debug messages>
+Optimizing module tc_microprice.
+<suppressed ~38 debug messages>
+Optimizing module tc_ofi.
+<suppressed ~9 debug messages>
+
+7.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_top.
+Optimizing module tc_fixed_mul.
+Optimizing module tc_risk_gate.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+
+7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_top..
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Removed 7 unused cells and 448 unused wires.
+<suppressed ~11 debug messages>
+
+7.5. Executing CHECK pass (checking for obvious problems).
+Checking module tc_fixed_mul...
+Checking module tc_microprice...
+Checking module tc_ofi...
+Checking module tc_risk_gate...
+Checking module tc_top...
+Found and reported 0 problems.
+
+7.6. Executing OPT pass (performing simple optimizations).
+
+7.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\tc_top'.
+Removed a total of 8 cells.
+
+7.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $ternary$rtl/tc_fixed_mul.sv:74$143: \a -> { 1'0 \a [62:0] }
+      Replacing known input bits on port A of cell $ternary$rtl/tc_fixed_mul.sv:73$140: \b -> { 1'0 \b [62:0] }
+      Replacing known input bits on port A of cell $procmux$234: \busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$232: \busy -> 1'1
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$923: \phase -> 1'1
+      Replacing known input bits on port A of cell $procmux$921: \phase -> 1'0
+      Replacing known input bits on port A of cell $procmux$942: \busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$940: \busy -> 1'1
+      Replacing known input bits on port A of cell $procmux$937: \busy -> 1'1
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$455: \busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$453: \busy -> 1'1
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$480.
+    dead port 1/2 on $mux $procmux$483.
+    dead port 1/2 on $mux $procmux$486.
+    dead port 1/2 on $mux $procmux$489.
+    dead port 1/2 on $mux $procmux$492.
+    dead port 1/2 on $mux $procmux$495.
+    dead port 1/2 on $mux $procmux$498.
+    dead port 1/2 on $mux $procmux$501.
+    dead port 1/2 on $mux $procmux$507.
+    dead port 1/2 on $mux $procmux$510.
+    dead port 1/2 on $mux $procmux$513.
+    dead port 1/2 on $mux $procmux$516.
+    dead port 1/2 on $mux $procmux$519.
+    dead port 1/2 on $mux $procmux$522.
+    dead port 1/2 on $mux $procmux$525.
+    dead port 1/2 on $mux $procmux$528.
+    dead port 1/2 on $mux $procmux$534.
+    dead port 1/2 on $mux $procmux$537.
+    dead port 1/2 on $mux $procmux$540.
+    dead port 1/2 on $mux $procmux$543.
+    dead port 1/2 on $mux $procmux$546.
+    dead port 1/2 on $mux $procmux$549.
+    dead port 1/2 on $mux $procmux$552.
+    dead port 1/2 on $mux $procmux$558.
+    dead port 1/2 on $mux $procmux$561.
+    dead port 1/2 on $mux $procmux$564.
+    dead port 1/2 on $mux $procmux$567.
+    dead port 1/2 on $mux $procmux$570.
+    dead port 1/2 on $mux $procmux$573.
+    dead port 1/2 on $mux $procmux$576.
+    dead port 1/2 on $mux $procmux$582.
+    dead port 1/2 on $mux $procmux$585.
+    dead port 1/2 on $mux $procmux$588.
+    dead port 1/2 on $mux $procmux$591.
+    dead port 1/2 on $mux $procmux$594.
+    dead port 1/2 on $mux $procmux$597.
+    dead port 1/2 on $mux $procmux$603.
+    dead port 1/2 on $mux $procmux$606.
+    dead port 1/2 on $mux $procmux$609.
+    dead port 1/2 on $mux $procmux$612.
+    dead port 1/2 on $mux $procmux$615.
+    dead port 1/2 on $mux $procmux$618.
+    dead port 1/2 on $mux $procmux$624.
+    dead port 1/2 on $mux $procmux$627.
+    dead port 1/2 on $mux $procmux$630.
+    dead port 1/2 on $mux $procmux$633.
+    dead port 1/2 on $mux $procmux$636.
+    dead port 1/2 on $mux $procmux$642.
+    dead port 1/2 on $mux $procmux$645.
+    dead port 1/2 on $mux $procmux$648.
+    dead port 1/2 on $mux $procmux$651.
+    dead port 1/2 on $mux $procmux$654.
+    dead port 1/2 on $mux $procmux$660.
+    dead port 1/2 on $mux $procmux$663.
+    dead port 1/2 on $mux $procmux$666.
+    dead port 1/2 on $mux $procmux$669.
+    dead port 1/2 on $mux $procmux$675.
+    dead port 1/2 on $mux $procmux$678.
+    dead port 1/2 on $mux $procmux$681.
+    dead port 1/2 on $mux $procmux$684.
+    dead port 1/2 on $mux $procmux$690.
+    dead port 1/2 on $mux $procmux$693.
+    dead port 1/2 on $mux $procmux$696.
+    dead port 1/2 on $mux $procmux$702.
+    dead port 1/2 on $mux $procmux$705.
+    dead port 1/2 on $mux $procmux$708.
+    dead port 1/2 on $mux $procmux$714.
+    dead port 1/2 on $mux $procmux$717.
+    dead port 1/2 on $mux $procmux$723.
+    dead port 1/2 on $mux $procmux$726.
+    dead port 1/2 on $mux $procmux$732.
+    dead port 1/2 on $mux $procmux$738.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 72 multiplexer ports.
+<suppressed ~83 debug messages>
+
+7.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 0 unused cells and 80 unused wires.
+<suppressed ~1 debug messages>
+
+7.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+7.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.6.16. Finished OPT passes. (There is nothing left to do.)
+
+7.7. Executing FSM pass (extract and optimize FSM).
+
+7.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking tc_risk_gate.reject_code as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+7.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+7.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+7.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+7.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+7.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7.8. Executing OPT pass (performing simple optimizations).
+
+7.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~83 debug messages>
+
+7.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1051 ($dff) from module tc_fixed_mul (D = $procmux$156_Y [63:0], Q = \mcand [63:0], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$1051 ($dff) from module tc_fixed_mul (D = $procmux$153_Y [127:64], Q = \mcand [127:64], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1104 ($sdff) from module tc_fixed_mul (D = \mcand [126:63], Q = \mcand [127:64]).
+Adding EN signal on $auto$ff.cc:266:slice$1103 ($sdff) from module tc_fixed_mul (D = $procmux$156_Y [63:0], Q = \mcand [63:0]).
+Adding SRST signal on $procdff$1050 ($dff) from module tc_fixed_mul (D = $procmux$167_Y, Q = \mult, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1121 ($sdff) from module tc_fixed_mul (D = $procmux$167_Y, Q = \mult).
+Adding SRST signal on $procdff$1049 ($dff) from module tc_fixed_mul (D = $procmux$173_Y, Q = \neg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1129 ($sdff) from module tc_fixed_mul (D = $xor$rtl/tc_fixed_mul.sv:72$137_Y, Q = \neg).
+Adding SRST signal on $procdff$1048 ($dff) from module tc_fixed_mul (D = $procmux$190_Y, Q = \overflow, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1131 ($sdff) from module tc_fixed_mul (D = $procmux$183_Y, Q = \overflow).
+Adding SRST signal on $procdff$1047 ($dff) from module tc_fixed_mul (D = $procmux$207_Y, Q = \result, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1137 ($sdff) from module tc_fixed_mul (D = $procmux$200_Y, Q = \result).
+Adding SRST signal on $procdff$1046 ($dff) from module tc_fixed_mul (D = $procmux$215_Y, Q = \step, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$1143 ($sdff) from module tc_fixed_mul (D = $procmux$213_Y, Q = \step).
+Adding SRST signal on $procdff$1045 ($dff) from module tc_fixed_mul (D = $procmux$223_Y, Q = \acc, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1149 ($sdff) from module tc_fixed_mul (D = \acc_next, Q = \acc).
+Adding SRST signal on $procdff$1044 ($dff) from module tc_fixed_mul (D = $procmux$237_Y, Q = \busy, rval = 1'0).
+Adding SRST signal on $procdff$1043 ($dff) from module tc_fixed_mul (D = $procmux$250_Y, Q = \out_valid, rval = 1'0).
+Adding SRST signal on $procdff$1095 ($dff) from module tc_microprice (D = $procmux$755_Y, Q = \rem, rval = 65'00000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1157 ($sdff) from module tc_microprice (D = $procmux$750_Y, Q = \rem).
+Adding SRST signal on $procdff$1094 ($dff) from module tc_microprice (D = $procmux$764_Y, Q = \den, rval = 65'00000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1165 ($sdff) from module tc_microprice (D = \denom_in, Q = \den).
+Adding SRST signal on $procdff$1093 ($dff) from module tc_microprice (D = $procmux$778_Y, Q = \quotient, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1171 ($sdff) from module tc_microprice (D = $procmux$773_Y, Q = \quotient).
+Adding SRST signal on $procdff$1092 ($dff) from module tc_microprice (D = $procmux$792_Y, Q = \dividend, rval = 129'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1179 ($sdff) from module tc_microprice (D = $procmux$787_Y, Q = \dividend).
+Adding SRST signal on $procdff$1091 ($dff) from module tc_microprice (D = $procmux$809_Y, Q = \acc, rval = 129'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1187 ($sdff) from module tc_microprice (D = $procmux$809_Y, Q = \acc).
+Adding SRST signal on $procdff$1090 ($dff) from module tc_microprice (D = $procmux$826_Y, Q = \q2, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1199 ($sdff) from module tc_microprice (D = $procmux$826_Y, Q = \q2).
+Adding SRST signal on $procdff$1089 ($dff) from module tc_microprice (D = $procmux$843_Y, Q = \q1, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1211 ($sdff) from module tc_microprice (D = $procmux$843_Y, Q = \q1).
+Adding SRST signal on $procdff$1088 ($dff) from module tc_microprice (D = $procmux$860_Y, Q = \m2, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1223 ($sdff) from module tc_microprice (D = $procmux$860_Y, Q = \m2).
+Adding SRST signal on $procdff$1087 ($dff) from module tc_microprice (D = $procmux$877_Y, Q = \m1, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1235 ($sdff) from module tc_microprice (D = $procmux$877_Y, Q = \m1).
+Adding SRST signal on $procdff$1086 ($dff) from module tc_microprice (D = $procmux$897_Y, Q = \div_step, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1247 ($sdff) from module tc_microprice (D = $procmux$897_Y, Q = \div_step).
+Adding SRST signal on $procdff$1085 ($dff) from module tc_microprice (D = $procmux$914_Y, Q = \mul_step, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$1257 ($sdff) from module tc_microprice (D = $procmux$914_Y, Q = \mul_step).
+Adding SRST signal on $procdff$1084 ($dff) from module tc_microprice (D = $procmux$931_Y, Q = \phase, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1269 ($sdff) from module tc_microprice (D = $procmux$931_Y, Q = \phase).
+Adding SRST signal on $procdff$1083 ($dff) from module tc_microprice (D = $procmux$948_Y, Q = \busy, rval = 1'0).
+Adding SRST signal on $procdff$1082 ($dff) from module tc_microprice (D = $procmux$965_Y, Q = \div_by_zero, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1278 ($sdff) from module tc_microprice (D = $procmux$965_Y, Q = \div_by_zero).
+Adding SRST signal on $procdff$1081 ($dff) from module tc_microprice (D = $procmux$982_Y, Q = \microprice, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1288 ($sdff) from module tc_microprice (D = $procmux$982_Y, Q = \microprice).
+Adding SRST signal on $procdff$1080 ($dff) from module tc_microprice (D = $procmux$1001_Y, Q = \out_valid, rval = 1'0).
+Adding SRST signal on $procdff$1102 ($dff) from module tc_ofi (D = $procmux$1006_Y, Q = \has_prev, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1301 ($sdff) from module tc_ofi (D = 1'1, Q = \has_prev).
+Adding SRST signal on $procdff$1101 ($dff) from module tc_ofi (D = $procmux$1011_Y, Q = \prev_ask_qty, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1303 ($sdff) from module tc_ofi (D = \ask_qty, Q = \prev_ask_qty).
+Adding SRST signal on $procdff$1100 ($dff) from module tc_ofi (D = $procmux$1016_Y, Q = \prev_ask_price, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1305 ($sdff) from module tc_ofi (D = \ask_price, Q = \prev_ask_price).
+Adding SRST signal on $procdff$1099 ($dff) from module tc_ofi (D = $procmux$1021_Y, Q = \prev_bid_qty, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1307 ($sdff) from module tc_ofi (D = \bid_qty, Q = \prev_bid_qty).
+Adding SRST signal on $procdff$1098 ($dff) from module tc_ofi (D = $procmux$1026_Y, Q = \prev_bid_price, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1309 ($sdff) from module tc_ofi (D = \bid_price, Q = \prev_bid_price).
+Adding SRST signal on $procdff$1097 ($dff) from module tc_ofi (D = $procmux$1031_Y, Q = \accumulator, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1311 ($sdff) from module tc_ofi (D = \acc_next, Q = \accumulator).
+Adding SRST signal on $procdff$1096 ($dff) from module tc_ofi (D = $procmux$1038_Y, Q = \out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1313 ($sdff) from module tc_ofi (D = $procmux$1038_Y, Q = \out_valid).
+Adding SRST signal on $procdff$1079 ($dff) from module tc_risk_gate (D = $procmux$258_Y [63:0], Q = \exposure_scale_shift [63:0], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$1079 ($dff) from module tc_risk_gate (D = $procmux$255_Y [91:64], Q = \exposure_scale_shift [91:64], rval = 28'0000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1318 ($sdff) from module tc_risk_gate (D = \exposure_scale_shift [90:63], Q = \exposure_scale_shift [91:64]).
+Adding EN signal on $auto$ff.cc:266:slice$1317 ($sdff) from module tc_risk_gate (D = $procmux$258_Y [63:0], Q = \exposure_scale_shift [63:0]).
+Adding SRST signal on $procdff$1078 ($dff) from module tc_risk_gate (D = $procmux$265_Y, Q = \exposure_scale_acc, rval = 92'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1327 ($sdff) from module tc_risk_gate (D = \exposure_scale_next, Q = \exposure_scale_acc).
+Adding SRST signal on $procdff$1077 ($dff) from module tc_risk_gate (D = $procmux$276_Y [63:0], Q = \notional_scale_shift [63:0], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$1077 ($dff) from module tc_risk_gate (D = $procmux$273_Y [91:64], Q = \notional_scale_shift [91:64], rval = 28'0000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1336 ($sdff) from module tc_risk_gate (D = \notional_scale_shift [90:63], Q = \notional_scale_shift [91:64]).
+Adding EN signal on $auto$ff.cc:266:slice$1335 ($sdff) from module tc_risk_gate (D = $procmux$276_Y [63:0], Q = \notional_scale_shift [63:0]).
+Adding SRST signal on $procdff$1076 ($dff) from module tc_risk_gate (D = $procmux$283_Y, Q = \notional_scale_acc, rval = 92'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1345 ($sdff) from module tc_risk_gate (D = \notional_scale_next, Q = \notional_scale_acc).
+Adding SRST signal on $procdff$1075 ($dff) from module tc_risk_gate (D = $procmux$291_Y, Q = \prod, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1353 ($sdff) from module tc_risk_gate (D = \prod_next, Q = \prod).
+Adding SRST signal on $procdff$1074 ($dff) from module tc_risk_gate (D = $procmux$302_Y [63:0], Q = \mul_b [63:0], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$1074 ($dff) from module tc_risk_gate (D = $procmux$299_Y [127:64], Q = \mul_b [127:64], rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1360 ($sdff) from module tc_risk_gate (D = \mul_b [126:63], Q = \mul_b [127:64]).
+Adding EN signal on $auto$ff.cc:266:slice$1359 ($sdff) from module tc_risk_gate (D = $procmux$302_Y [63:0], Q = \mul_b [63:0]).
+Adding SRST signal on $procdff$1073 ($dff) from module tc_risk_gate (D = $procmux$310_Y, Q = \mul_a, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1369 ($sdff) from module tc_risk_gate (D = $procmux$310_Y, Q = \mul_a).
+Adding SRST signal on $procdff$1072 ($dff) from module tc_risk_gate (D = $procmux$315_Y, Q = \rem_q, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1373 ($sdff) from module tc_risk_gate (D = \rem_q_next [63:0], Q = \rem_q).
+Adding SRST signal on $procdff$1071 ($dff) from module tc_risk_gate (D = $procmux$323_Y, Q = \rem_p, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1379 ($sdff) from module tc_risk_gate (D = \rem_p_next [63:0], Q = \rem_p).
+Adding SRST signal on $procdff$1070 ($dff) from module tc_risk_gate (D = $procmux$334_Y, Q = \quantity_dividend, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1385 ($sdff) from module tc_risk_gate (D = $procmux$334_Y, Q = \quantity_dividend).
+Adding SRST signal on $procdff$1069 ($dff) from module tc_risk_gate (D = $procmux$342_Y, Q = \price_dividend, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1389 ($sdff) from module tc_risk_gate (D = $procmux$342_Y, Q = \price_dividend).
+Adding SRST signal on $procdff$1068 ($dff) from module tc_risk_gate (D = $procmux$348_Y, Q = \quantity_lot_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1393 ($sdff) from module tc_risk_gate (D = \quantity_lot, Q = \quantity_lot_r).
+Adding SRST signal on $procdff$1067 ($dff) from module tc_risk_gate (D = $procmux$354_Y, Q = \price_tick_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1395 ($sdff) from module tc_risk_gate (D = \price_tick, Q = \price_tick_r).
+Adding SRST signal on $procdff$1066 ($dff) from module tc_risk_gate (D = $procmux$360_Y, Q = \stale_feed_r, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1397 ($sdff) from module tc_risk_gate (D = \stale_feed, Q = \stale_feed_r).
+Adding SRST signal on $procdff$1065 ($dff) from module tc_risk_gate (D = $procmux$366_Y, Q = \kill_switch_r, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1399 ($sdff) from module tc_risk_gate (D = \kill_switch, Q = \kill_switch_r).
+Adding SRST signal on $procdff$1064 ($dff) from module tc_risk_gate (D = $procmux$372_Y, Q = \max_exposure_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1401 ($sdff) from module tc_risk_gate (D = \max_exposure, Q = \max_exposure_r).
+Adding SRST signal on $procdff$1063 ($dff) from module tc_risk_gate (D = $procmux$378_Y, Q = \exposure_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1403 ($sdff) from module tc_risk_gate (D = \exposure, Q = \exposure_r).
+Adding SRST signal on $procdff$1062 ($dff) from module tc_risk_gate (D = $procmux$384_Y, Q = \max_position_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1405 ($sdff) from module tc_risk_gate (D = \max_position, Q = \max_position_r).
+Adding SRST signal on $procdff$1061 ($dff) from module tc_risk_gate (D = $procmux$390_Y, Q = \position_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1407 ($sdff) from module tc_risk_gate (D = \position, Q = \position_r).
+Adding SRST signal on $procdff$1060 ($dff) from module tc_risk_gate (D = $procmux$396_Y, Q = \max_order_qty_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1409 ($sdff) from module tc_risk_gate (D = \max_order_qty, Q = \max_order_qty_r).
+Adding SRST signal on $procdff$1059 ($dff) from module tc_risk_gate (D = $procmux$402_Y, Q = \price_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1411 ($sdff) from module tc_risk_gate (D = \price, Q = \price_r).
+Adding SRST signal on $procdff$1058 ($dff) from module tc_risk_gate (D = $procmux$408_Y, Q = \quantity_r, rval = 64'0000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$1413 ($sdff) from module tc_risk_gate (D = \quantity, Q = \quantity_r).
+Adding SRST signal on $procdff$1057 ($dff) from module tc_risk_gate (D = $procmux$414_Y, Q = \side_buy_r, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1415 ($sdff) from module tc_risk_gate (D = \side_buy, Q = \side_buy_r).
+Adding SRST signal on $procdff$1056 ($dff) from module tc_risk_gate (D = $procmux$422_Y, Q = \step, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:266:slice$1417 ($sdff) from module tc_risk_gate (D = $procmux$420_Y, Q = \step).
+Adding SRST signal on $procdff$1055 ($dff) from module tc_risk_gate (D = $procmux$433_Y, Q = \reject_code, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:266:slice$1423 ($sdff) from module tc_risk_gate (D = \decision_code, Q = \reject_code).
+Adding SRST signal on $procdff$1054 ($dff) from module tc_risk_gate (D = $procmux$444_Y, Q = \accept, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1431 ($sdff) from module tc_risk_gate (D = \decision_accept, Q = \accept).
+Adding SRST signal on $procdff$1053 ($dff) from module tc_risk_gate (D = $procmux$458_Y, Q = \busy, rval = 1'0).
+Adding SRST signal on $procdff$1052 ($dff) from module tc_risk_gate (D = $procmux$471_Y, Q = \out_valid, rval = 1'0).
+
+7.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 117 unused cells and 117 unused wires.
+<suppressed ~121 debug messages>
+
+7.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+<suppressed ~2 debug messages>
+Optimizing module tc_microprice.
+<suppressed ~13 debug messages>
+Optimizing module tc_ofi.
+<suppressed ~1 debug messages>
+Optimizing module tc_risk_gate.
+<suppressed ~6 debug messages>
+Optimizing module tc_top.
+
+7.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\tc_microprice'.
+<suppressed ~117 debug messages>
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+<suppressed ~81 debug messages>
+Finding identical cells in module `\tc_top'.
+Removed a total of 75 cells.
+
+7.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 0 unused cells and 75 unused wires.
+<suppressed ~3 debug messages>
+
+7.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.8.23. Finished OPT passes. (There is nothing left to do.)
+
+7.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 129) from port A of cell tc_fixed_mul.$add$rtl/tc_fixed_mul.sv:52$127 ($add).
+Removed top 96 bits (of 129) from port B of cell tc_fixed_mul.$add$rtl/tc_fixed_mul.sv:52$127 ($add).
+Removed top 63 bits (of 64) from port B of cell tc_fixed_mul.$add$rtl/tc_fixed_mul.sv:73$139 ($add).
+Removed top 63 bits (of 64) from port B of cell tc_fixed_mul.$add$rtl/tc_fixed_mul.sv:74$142 ($add).
+Removed top 32 bits (of 129) from port A of cell tc_fixed_mul.$gt$rtl/tc_fixed_mul.sv:79$145 ($gt).
+Removed top 65 bits (of 129) from port B of cell tc_fixed_mul.$gt$rtl/tc_fixed_mul.sv:79$145 ($gt).
+Removed top 32 bits (of 129) from port A of cell tc_fixed_mul.$lt$rtl/tc_fixed_mul.sv:82$146 ($lt).
+Removed top 65 bits (of 129) from port B of cell tc_fixed_mul.$lt$rtl/tc_fixed_mul.sv:82$146 ($lt).
+Removed top 5 bits (of 6) from port B of cell tc_fixed_mul.$add$rtl/tc_fixed_mul.sv:95$149 ($add).
+Removed top 64 bits (of 128) from mux cell tc_fixed_mul.$procmux$156 ($mux).
+Removed top 64 bits (of 128) from mux cell tc_fixed_mul.$procmux$153 ($mux).
+Removed top 64 bits (of 128) from mux cell tc_fixed_mul.$procmux$151 ($mux).
+Removed top 64 bits (of 128) from wire tc_fixed_mul.$procmux$151_Y.
+Removed top 64 bits (of 128) from wire tc_fixed_mul.$procmux$153_Y.
+Removed top 64 bits (of 128) from wire tc_fixed_mul.$procmux$156_Y.
+Removed top 1 bits (of 65) from port A of cell tc_microprice.$add$rtl/tc_microprice.sv:60$27 ($add).
+Removed top 1 bits (of 65) from port B of cell tc_microprice.$add$rtl/tc_microprice.sv:60$27 ($add).
+Removed top 1 bits (of 129) from mux cell tc_microprice.$ternary$rtl/tc_microprice.sv:62$28 ($mux).
+Removed top 1 bits (of 129) from mux cell tc_microprice.$ternary$rtl/tc_microprice.sv:63$29 ($mux).
+Removed top 1 bits (of 129) from port B of cell tc_microprice.$add$rtl/tc_microprice.sv:64$30 ($add).
+Removed top 1 bits (of 129) from port B of cell tc_microprice.$add$rtl/tc_microprice.sv:64$31 ($add).
+Removed top 1 bits (of 66) from port B of cell tc_microprice.$ge$rtl/tc_microprice.sv:67$32 ($ge).
+Removed top 63 bits (of 64) from port B of cell tc_microprice.$or$rtl/tc_microprice.sv:71$36 ($or).
+Removed top 1 bits (of 66) from port B of cell tc_microprice.$ge$rtl/tc_microprice.sv:73$37 ($ge).
+Removed top 63 bits (of 64) from port B of cell tc_microprice.$add$rtl/tc_microprice.sv:74$38 ($add).
+Removed top 5 bits (of 6) from port B of cell tc_microprice.$add$rtl/tc_microprice.sv:148$54 ($add).
+Removed top 7 bits (of 8) from port B of cell tc_microprice.$add$rtl/tc_microprice.sv:161$56 ($add).
+Removed top 1 bits (of 2) from port B of cell tc_microprice.$auto$opt_dff.cc:195:make_patterns_logic$1297 ($ne).
+Removed top 2 bits (of 4) from port B of cell tc_microprice.$auto$opt_dff.cc:195:make_patterns_logic$1285 ($ne).
+Removed top 2 bits (of 3) from port B of cell tc_microprice.$auto$opt_dff.cc:195:make_patterns_logic$1283 ($ne).
+Removed top 3 bits (of 4) from port B of cell tc_microprice.$auto$opt_dff.cc:195:make_patterns_logic$1252 ($ne).
+Removed top 1 bits (of 3) from port B of cell tc_microprice.$auto$opt_dff.cc:195:make_patterns_logic$1194 ($ne).
+Removed top 1 bits (of 64) from FF cell tc_microprice.$auto$ff.cc:266:slice$1172 ($sdffe).
+Removed top 1 bits (of 64) from mux cell tc_microprice.$procmux$773 ($mux).
+Removed top 1 bits (of 64) from mux cell tc_microprice.$procmux$771 ($mux).
+Removed top 1 bits (of 64) from wire tc_microprice.$procmux$771_Y.
+Removed top 1 bits (of 64) from wire tc_microprice.$procmux$773_Y.
+Removed top 1 bits (of 129) from wire tc_microprice.addend1.
+Removed top 1 bits (of 129) from wire tc_microprice.addend2.
+Removed top 1 bits (of 64) from wire tc_microprice.quotient.
+Removed top 65 bits (of 66) from wire tc_microprice.shifted_rem.
+Removed top 64 bits (of 128) from mux cell tc_ofi.$ternary$rtl/tc_ofi.sv:43$3 ($mux).
+Removed top 64 bits (of 128) from mux cell tc_ofi.$ternary$rtl/tc_ofi.sv:44$5 ($mux).
+Removed top 63 bits (of 128) from port A of cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub).
+Removed top 63 bits (of 128) from port B of cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub).
+Converting cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub) from signed to unsigned.
+Removed top 62 bits (of 128) from port Y of cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub).
+Removed top 1 bits (of 65) from port A of cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub).
+Removed top 1 bits (of 65) from port B of cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub).
+Removed top 1 bits (of 66) from port Y of cell tc_ofi.$sub$rtl/tc_ofi.sv:43$6 ($sub).
+Removed top 64 bits (of 128) from mux cell tc_ofi.$ternary$rtl/tc_ofi.sv:47$10 ($mux).
+Removed top 64 bits (of 128) from mux cell tc_ofi.$ternary$rtl/tc_ofi.sv:48$12 ($mux).
+Removed top 63 bits (of 128) from port A of cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub).
+Removed top 63 bits (of 128) from port B of cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub).
+Converting cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub) from signed to unsigned.
+Removed top 62 bits (of 128) from port Y of cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub).
+Removed top 1 bits (of 65) from port A of cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub).
+Removed top 1 bits (of 65) from port B of cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub).
+Removed top 1 bits (of 66) from port Y of cell tc_ofi.$sub$rtl/tc_ofi.sv:47$13 ($sub).
+Removed top 64 bits (of 128) from port A of cell tc_ofi.$add$rtl/tc_ofi.sv:50$16 ($add).
+Removed top 64 bits (of 128) from port B of cell tc_ofi.$gt$rtl/tc_ofi.sv:52$17 ($gt).
+Removed top 64 bits (of 128) from port B of cell tc_ofi.$lt$rtl/tc_ofi.sv:53$18 ($lt).
+Removed top 64 bits (of 128) from wire tc_ofi.$ternary$rtl/tc_ofi.sv:43$3_Y.
+Removed top 64 bits (of 128) from wire tc_ofi.$ternary$rtl/tc_ofi.sv:44$5_Y.
+Removed top 64 bits (of 128) from wire tc_ofi.$ternary$rtl/tc_ofi.sv:47$10_Y.
+Removed top 64 bits (of 128) from wire tc_ofi.$ternary$rtl/tc_ofi.sv:48$12_Y.
+Removed top 1 bits (of 65) from port B of cell tc_risk_gate.$ge$rtl/tc_risk_gate.sv:119$62 ($ge).
+Removed top 1 bits (of 65) from port B of cell tc_risk_gate.$ge$rtl/tc_risk_gate.sv:120$65 ($ge).
+Removed top 1 bits (of 65) from port B of cell tc_risk_gate.$sub$rtl/tc_risk_gate.sv:121$67 ($sub).
+Removed top 1 bits (of 65) from port B of cell tc_risk_gate.$sub$rtl/tc_risk_gate.sv:122$69 ($sub).
+Removed top 1 bits (of 6) from port B of cell tc_risk_gate.$lt$rtl/tc_risk_gate.sv:126$73 ($lt).
+Removed top 64 bits (of 128) from port A of cell tc_risk_gate.$add$rtl/tc_risk_gate.sv:132$83 ($add).
+Removed top 63 bits (of 128) from port B of cell tc_risk_gate.$add$rtl/tc_risk_gate.sv:132$83 ($add).
+Removed top 62 bits (of 128) from port Y of cell tc_risk_gate.$add$rtl/tc_risk_gate.sv:132$83 ($add).
+Removed top 64 bits (of 128) from port A of cell tc_risk_gate.$sub$rtl/tc_risk_gate.sv:133$84 ($sub).
+Removed top 63 bits (of 128) from port B of cell tc_risk_gate.$sub$rtl/tc_risk_gate.sv:133$84 ($sub).
+Removed top 62 bits (of 128) from port Y of cell tc_risk_gate.$sub$rtl/tc_risk_gate.sv:133$84 ($sub).
+Removed top 31 bits (of 32) from port B of cell tc_risk_gate.$lt$rtl/tc_risk_gate.sv:134$86 ($lt).
+Removed top 36 bits (of 128) from port B of cell tc_risk_gate.$gt$rtl/tc_risk_gate.sv:156$100 ($gt).
+Removed top 63 bits (of 128) from port B of cell tc_risk_gate.$gt$rtl/tc_risk_gate.sv:158$101 ($gt).
+Removed top 36 bits (of 128) from port B of cell tc_risk_gate.$gt$rtl/tc_risk_gate.sv:160$103 ($gt).
+Removed top 5 bits (of 6) from port B of cell tc_risk_gate.$add$rtl/tc_risk_gate.sv:253$122 ($add).
+Removed top 28 bits (of 92) from mux cell tc_risk_gate.$procmux$258 ($mux).
+Removed top 28 bits (of 92) from mux cell tc_risk_gate.$procmux$276 ($mux).
+Removed top 64 bits (of 128) from mux cell tc_risk_gate.$procmux$302 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$477 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$531 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$579 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$621 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$657 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$687 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$711 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$729 ($mux).
+Removed top 5 bits (of 8) from mux cell tc_risk_gate.$procmux$741 ($mux).
+Removed top 5 bits (of 8) from FF cell tc_risk_gate.$auto$ff.cc:266:slice$1428 ($sdffe).
+Removed top 28 bits (of 92) from mux cell tc_risk_gate.$procmux$255 ($mux).
+Removed top 28 bits (of 92) from mux cell tc_risk_gate.$procmux$273 ($mux).
+Removed top 64 bits (of 128) from mux cell tc_risk_gate.$procmux$299 ($mux).
+Removed top 5 bits (of 8) from wire tc_risk_gate.$2\decision_code[7:0].
+Removed top 5 bits (of 8) from wire tc_risk_gate.$3\decision_code[7:0].
+Removed top 5 bits (of 8) from wire tc_risk_gate.$4\decision_code[7:0].
+Removed top 5 bits (of 8) from wire tc_risk_gate.$6\decision_code[7:0].
+Removed top 5 bits (of 8) from wire tc_risk_gate.$7\decision_code[7:0].
+Removed top 5 bits (of 8) from wire tc_risk_gate.$8\decision_code[7:0].
+Removed top 5 bits (of 8) from wire tc_risk_gate.$9\decision_code[7:0].
+Removed top 28 bits (of 92) from wire tc_risk_gate.$procmux$255_Y.
+Removed top 28 bits (of 92) from wire tc_risk_gate.$procmux$258_Y.
+Removed top 28 bits (of 92) from wire tc_risk_gate.$procmux$273_Y.
+Removed top 28 bits (of 92) from wire tc_risk_gate.$procmux$276_Y.
+Removed top 5 bits (of 8) from wire tc_risk_gate.decision_code.
+
+7.10. Executing PEEPOPT pass (run peephole optimizers).
+
+7.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~4 debug messages>
+
+7.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module tc_fixed_mul:
+  creating $macc model for $add$rtl/tc_fixed_mul.sv:48$124 ($add).
+  creating $macc model for $add$rtl/tc_fixed_mul.sv:52$127 ($add).
+  creating $macc model for $add$rtl/tc_fixed_mul.sv:73$139 ($add).
+  creating $macc model for $add$rtl/tc_fixed_mul.sv:74$142 ($add).
+  creating $macc model for $add$rtl/tc_fixed_mul.sv:95$149 ($add).
+  creating $macc model for $neg$rtl/tc_fixed_mul.sv:51$125 ($neg).
+  creating $alu model for $macc $neg$rtl/tc_fixed_mul.sv:51$125.
+  creating $alu model for $macc $add$rtl/tc_fixed_mul.sv:95$149.
+  creating $alu model for $macc $add$rtl/tc_fixed_mul.sv:74$142.
+  creating $alu model for $macc $add$rtl/tc_fixed_mul.sv:73$139.
+  creating $alu model for $macc $add$rtl/tc_fixed_mul.sv:52$127.
+  creating $alu model for $macc $add$rtl/tc_fixed_mul.sv:48$124.
+  creating $alu model for $gt$rtl/tc_fixed_mul.sv:79$145 ($gt): new $alu
+  creating $alu model for $lt$rtl/tc_fixed_mul.sv:82$146 ($lt): new $alu
+  creating $alu cell for $lt$rtl/tc_fixed_mul.sv:82$146: $auto$alumacc.cc:485:replace_alu$1468
+  creating $alu cell for $gt$rtl/tc_fixed_mul.sv:79$145: $auto$alumacc.cc:485:replace_alu$1481
+  creating $alu cell for $add$rtl/tc_fixed_mul.sv:48$124: $auto$alumacc.cc:485:replace_alu$1488
+  creating $alu cell for $add$rtl/tc_fixed_mul.sv:52$127: $auto$alumacc.cc:485:replace_alu$1491
+  creating $alu cell for $add$rtl/tc_fixed_mul.sv:73$139: $auto$alumacc.cc:485:replace_alu$1494
+  creating $alu cell for $add$rtl/tc_fixed_mul.sv:74$142: $auto$alumacc.cc:485:replace_alu$1497
+  creating $alu cell for $add$rtl/tc_fixed_mul.sv:95$149: $auto$alumacc.cc:485:replace_alu$1500
+  creating $alu cell for $neg$rtl/tc_fixed_mul.sv:51$125: $auto$alumacc.cc:485:replace_alu$1503
+  created 8 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module tc_microprice:
+  creating $macc model for $add$rtl/tc_microprice.sv:148$54 ($add).
+  creating $macc model for $add$rtl/tc_microprice.sv:161$56 ($add).
+  creating $macc model for $add$rtl/tc_microprice.sv:60$27 ($add).
+  creating $macc model for $add$rtl/tc_microprice.sv:64$30 ($add).
+  creating $macc model for $add$rtl/tc_microprice.sv:64$31 ($add).
+  creating $macc model for $add$rtl/tc_microprice.sv:74$38 ($add).
+  creating $macc model for $sub$rtl/tc_microprice.sv:68$33 ($sub).
+  merging $macc model for $add$rtl/tc_microprice.sv:64$30 into $add$rtl/tc_microprice.sv:64$31.
+  creating $alu model for $macc $add$rtl/tc_microprice.sv:74$38.
+  creating $alu model for $macc $sub$rtl/tc_microprice.sv:68$33.
+  creating $alu model for $macc $add$rtl/tc_microprice.sv:60$27.
+  creating $alu model for $macc $add$rtl/tc_microprice.sv:161$56.
+  creating $alu model for $macc $add$rtl/tc_microprice.sv:148$54.
+  creating $macc cell for $add$rtl/tc_microprice.sv:64$31: $auto$alumacc.cc:365:replace_macc$1506
+  creating $alu model for $ge$rtl/tc_microprice.sv:67$32 ($ge): new $alu
+  creating $alu model for $ge$rtl/tc_microprice.sv:73$37 ($ge): new $alu
+  creating $alu cell for $ge$rtl/tc_microprice.sv:73$37: $auto$alumacc.cc:485:replace_alu$1509
+  creating $alu cell for $ge$rtl/tc_microprice.sv:67$32: $auto$alumacc.cc:485:replace_alu$1518
+  creating $alu cell for $add$rtl/tc_microprice.sv:148$54: $auto$alumacc.cc:485:replace_alu$1527
+  creating $alu cell for $add$rtl/tc_microprice.sv:161$56: $auto$alumacc.cc:485:replace_alu$1530
+  creating $alu cell for $add$rtl/tc_microprice.sv:60$27: $auto$alumacc.cc:485:replace_alu$1533
+  creating $alu cell for $sub$rtl/tc_microprice.sv:68$33: $auto$alumacc.cc:485:replace_alu$1536
+  creating $alu cell for $add$rtl/tc_microprice.sv:74$38: $auto$alumacc.cc:485:replace_alu$1539
+  created 7 $alu and 1 $macc cells.
+Extracting $alu and $macc cells in module tc_ofi:
+  creating $macc model for $add$rtl/tc_ofi.sv:50$16 ($add).
+  creating $macc model for $sub$rtl/tc_ofi.sv:43$6 ($sub).
+  creating $macc model for $sub$rtl/tc_ofi.sv:47$13 ($sub).
+  creating $macc model for $sub$rtl/tc_ofi.sv:49$15 ($sub).
+  merging $macc model for $sub$rtl/tc_ofi.sv:49$15 into $add$rtl/tc_ofi.sv:50$16.
+  creating $alu model for $macc $sub$rtl/tc_ofi.sv:47$13.
+  creating $alu model for $macc $sub$rtl/tc_ofi.sv:43$6.
+  creating $macc cell for $add$rtl/tc_ofi.sv:50$16: $auto$alumacc.cc:365:replace_macc$1542
+  creating $alu model for $ge$rtl/tc_ofi.sv:43$2 ($ge): new $alu
+  creating $alu model for $ge$rtl/tc_ofi.sv:48$11 ($ge): new $alu
+  creating $alu model for $gt$rtl/tc_ofi.sv:52$17 ($gt): new $alu
+  creating $alu model for $le$rtl/tc_ofi.sv:44$4 ($le): merged with $ge$rtl/tc_ofi.sv:43$2.
+  creating $alu model for $le$rtl/tc_ofi.sv:47$9 ($le): merged with $ge$rtl/tc_ofi.sv:48$11.
+  creating $alu model for $lt$rtl/tc_ofi.sv:53$18 ($lt): new $alu
+  creating $alu cell for $lt$rtl/tc_ofi.sv:53$18: $auto$alumacc.cc:485:replace_alu$1547
+  creating $alu cell for $gt$rtl/tc_ofi.sv:52$17: $auto$alumacc.cc:485:replace_alu$1560
+  creating $alu cell for $ge$rtl/tc_ofi.sv:48$11, $le$rtl/tc_ofi.sv:47$9: $auto$alumacc.cc:485:replace_alu$1567
+  creating $alu cell for $ge$rtl/tc_ofi.sv:43$2, $le$rtl/tc_ofi.sv:44$4: $auto$alumacc.cc:485:replace_alu$1582
+  creating $alu cell for $sub$rtl/tc_ofi.sv:43$6: $auto$alumacc.cc:485:replace_alu$1597
+  creating $alu cell for $sub$rtl/tc_ofi.sv:47$13: $auto$alumacc.cc:485:replace_alu$1600
+  created 6 $alu and 1 $macc cells.
+Extracting $alu and $macc cells in module tc_risk_gate:
+  creating $macc model for $add$rtl/tc_risk_gate.sv:124$72 ($add).
+  creating $macc model for $add$rtl/tc_risk_gate.sv:126$77 ($add).
+  creating $macc model for $add$rtl/tc_risk_gate.sv:128$82 ($add).
+  creating $macc model for $add$rtl/tc_risk_gate.sv:132$83 ($add).
+  creating $macc model for $add$rtl/tc_risk_gate.sv:253$122 ($add).
+  creating $macc model for $neg$rtl/tc_risk_gate.sv:134$87 ($neg).
+  creating $macc model for $sub$rtl/tc_risk_gate.sv:121$67 ($sub).
+  creating $macc model for $sub$rtl/tc_risk_gate.sv:122$69 ($sub).
+  creating $macc model for $sub$rtl/tc_risk_gate.sv:133$84 ($sub).
+  creating $macc model for $sub$rtl/tc_risk_gate.sv:226$114 ($sub).
+  creating $alu model for $macc $sub$rtl/tc_risk_gate.sv:226$114.
+  creating $alu model for $macc $sub$rtl/tc_risk_gate.sv:133$84.
+  creating $alu model for $macc $sub$rtl/tc_risk_gate.sv:122$69.
+  creating $alu model for $macc $sub$rtl/tc_risk_gate.sv:121$67.
+  creating $alu model for $macc $neg$rtl/tc_risk_gate.sv:134$87.
+  creating $alu model for $macc $add$rtl/tc_risk_gate.sv:253$122.
+  creating $alu model for $macc $add$rtl/tc_risk_gate.sv:132$83.
+  creating $alu model for $macc $add$rtl/tc_risk_gate.sv:128$82.
+  creating $alu model for $macc $add$rtl/tc_risk_gate.sv:126$77.
+  creating $alu model for $macc $add$rtl/tc_risk_gate.sv:124$72.
+  creating $alu model for $ge$rtl/tc_risk_gate.sv:119$62 ($ge): new $alu
+  creating $alu model for $ge$rtl/tc_risk_gate.sv:120$65 ($ge): new $alu
+  creating $alu model for $gt$rtl/tc_risk_gate.sv:154$99 ($gt): new $alu
+  creating $alu model for $gt$rtl/tc_risk_gate.sv:156$100 ($gt): new $alu
+  creating $alu model for $gt$rtl/tc_risk_gate.sv:158$101 ($gt): new $alu
+  creating $alu model for $gt$rtl/tc_risk_gate.sv:160$102 ($gt): new $alu
+  creating $alu model for $gt$rtl/tc_risk_gate.sv:160$103 ($gt): new $alu
+  creating $alu model for $gt$rtl/tc_risk_gate.sv:226$113 ($gt): merged with $sub$rtl/tc_risk_gate.sv:226$114.
+  creating $alu model for $lt$rtl/tc_risk_gate.sv:126$73 ($lt): new $alu
+  creating $alu model for $lt$rtl/tc_risk_gate.sv:134$86 ($lt): new $alu
+  creating $alu cell for $lt$rtl/tc_risk_gate.sv:134$86: $auto$alumacc.cc:485:replace_alu$1612
+  creating $alu cell for $lt$rtl/tc_risk_gate.sv:126$73: $auto$alumacc.cc:485:replace_alu$1625
+  creating $alu cell for $gt$rtl/tc_risk_gate.sv:160$103: $auto$alumacc.cc:485:replace_alu$1636
+  creating $alu cell for $gt$rtl/tc_risk_gate.sv:160$102: $auto$alumacc.cc:485:replace_alu$1641
+  creating $alu cell for $gt$rtl/tc_risk_gate.sv:158$101: $auto$alumacc.cc:485:replace_alu$1652
+  creating $alu cell for $gt$rtl/tc_risk_gate.sv:156$100: $auto$alumacc.cc:485:replace_alu$1659
+  creating $alu cell for $gt$rtl/tc_risk_gate.sv:154$99: $auto$alumacc.cc:485:replace_alu$1664
+  creating $alu cell for $ge$rtl/tc_risk_gate.sv:120$65: $auto$alumacc.cc:485:replace_alu$1675
+  creating $alu cell for $ge$rtl/tc_risk_gate.sv:119$62: $auto$alumacc.cc:485:replace_alu$1684
+  creating $alu cell for $add$rtl/tc_risk_gate.sv:124$72: $auto$alumacc.cc:485:replace_alu$1693
+  creating $alu cell for $add$rtl/tc_risk_gate.sv:126$77: $auto$alumacc.cc:485:replace_alu$1696
+  creating $alu cell for $add$rtl/tc_risk_gate.sv:128$82: $auto$alumacc.cc:485:replace_alu$1699
+  creating $alu cell for $add$rtl/tc_risk_gate.sv:253$122: $auto$alumacc.cc:485:replace_alu$1702
+  creating $alu cell for $neg$rtl/tc_risk_gate.sv:134$87: $auto$alumacc.cc:485:replace_alu$1705
+  creating $alu cell for $sub$rtl/tc_risk_gate.sv:121$67: $auto$alumacc.cc:485:replace_alu$1708
+  creating $alu cell for $sub$rtl/tc_risk_gate.sv:122$69: $auto$alumacc.cc:485:replace_alu$1711
+  creating $alu cell for $add$rtl/tc_risk_gate.sv:132$83: $auto$alumacc.cc:485:replace_alu$1714
+  creating $alu cell for $sub$rtl/tc_risk_gate.sv:133$84: $auto$alumacc.cc:485:replace_alu$1717
+  creating $alu cell for $sub$rtl/tc_risk_gate.sv:226$114, $gt$rtl/tc_risk_gate.sv:226$113: $auto$alumacc.cc:485:replace_alu$1720
+  created 19 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module tc_top:
+  created 0 $alu and 0 $macc cells.
+
+7.13. Executing SHARE pass (SAT-based resource sharing).
+
+7.14. Executing OPT pass (performing simple optimizations).
+
+7.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+<suppressed ~2 debug messages>
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+<suppressed ~1 debug messages>
+Optimizing module tc_risk_gate.
+<suppressed ~6 debug messages>
+Optimizing module tc_top.
+
+7.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 8 unused cells and 28 unused wires.
+<suppressed ~13 debug messages>
+
+7.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~58 debug messages>
+
+7.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.14.16. Finished OPT passes. (There is nothing left to do.)
+
+7.15. Executing MEMORY pass.
+
+7.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.17. Executing OPT pass (performing simple optimizations).
+
+7.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+<suppressed ~12 debug messages>
+Optimizing module tc_microprice.
+<suppressed ~48 debug messages>
+Optimizing module tc_ofi.
+<suppressed ~4 debug messages>
+Optimizing module tc_risk_gate.
+<suppressed ~14 debug messages>
+Optimizing module tc_top.
+
+7.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\tc_microprice'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 2 cells.
+
+7.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 128 unused cells and 184 unused wires.
+<suppressed ~132 debug messages>
+
+7.17.5. Finished fast OPT passes.
+
+7.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+7.19. Executing OPT pass (performing simple optimizations).
+
+7.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+<suppressed ~1 debug messages>
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+7.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+    Consolidated identical input bits for $mux cell $ternary$rtl/tc_ofi.sv:42$7:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B={ $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [63:0] }, Y=\bid_term
+      New ports: A=65'00000000000000000000000000000000000000000000000000000000000000000, B={ $sub$rtl/tc_ofi.sv:43$6_Y [127] $sub$rtl/tc_ofi.sv:43$6_Y [63:0] }, Y=\bid_term [64:0]
+      New connections: \bid_term [127:65] = { \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] \bid_term [64] }
+    Consolidated identical input bits for $mux cell $ternary$rtl/tc_ofi.sv:46$14:
+      Old ports: A=128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, B={ $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [63:0] }, Y=\ask_term
+      New ports: A=65'00000000000000000000000000000000000000000000000000000000000000000, B={ $sub$rtl/tc_ofi.sv:47$13_Y [127] $sub$rtl/tc_ofi.sv:47$13_Y [63:0] }, Y=\ask_term [64:0]
+      New connections: \ask_term [127:65] = { \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] \ask_term [64] }
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+    Consolidated identical input bits for $mux cell $procmux$477:
+      Old ports: A=3'000, B=3'110, Y=$9\decision_code[7:0]
+      New ports: A=1'0, B=1'1, Y=$9\decision_code[7:0] [1]
+      New connections: { $9\decision_code[7:0] [2] $9\decision_code[7:0] [0] } = { $9\decision_code[7:0] [1] 1'0 }
+    Consolidated identical input bits for $mux cell $ternary$rtl/tc_risk_gate.sv:131$85:
+      Old ports: A={ $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [64:0] }, B={ $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [64:0] }, Y=\resulting
+      New ports: A={ $sub$rtl/tc_risk_gate.sv:133$84_Y [127] $sub$rtl/tc_risk_gate.sv:133$84_Y [64:0] }, B={ $add$rtl/tc_risk_gate.sv:132$83_Y [127] $add$rtl/tc_risk_gate.sv:132$83_Y [64:0] }, Y=\resulting [65:0]
+      New connections: \resulting [127:66] = { \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] \resulting [65] }
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 4 changes.
+
+7.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.19.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $ternary$rtl/tc_risk_gate.sv:131$85 in front of them:
+        $auto$alumacc.cc:485:replace_alu$1714
+        $auto$alumacc.cc:485:replace_alu$1717
+
+7.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+7.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+<suppressed ~2 debug messages>
+Optimizing module tc_top.
+
+7.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+7.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.19.14. Executing OPT_SHARE pass.
+
+7.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+7.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \tc_fixed_mul..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_microprice..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_ofi..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_risk_gate..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \tc_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+7.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \tc_fixed_mul.
+  Optimizing cells in module \tc_microprice.
+  Optimizing cells in module \tc_ofi.
+  Optimizing cells in module \tc_risk_gate.
+  Optimizing cells in module \tc_top.
+Performed a total of 0 changes.
+
+7.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+Finding identical cells in module `\tc_microprice'.
+Finding identical cells in module `\tc_ofi'.
+Finding identical cells in module `\tc_risk_gate'.
+Finding identical cells in module `\tc_top'.
+Removed a total of 0 cells.
+
+7.19.22. Executing OPT_SHARE pass.
+
+7.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+
+7.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+Optimizing module tc_microprice.
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+Optimizing module tc_top.
+
+7.19.26. Finished OPT passes. (There is nothing left to do.)
+
+7.20. Executing TECHMAP pass (map to technology primitives).
+
+7.20.1. Executing Verilog-2005 frontend: /nix/store/r53i988gzfhmxszqp49414fdmgx784z6-yosys-0.46/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/r53i988gzfhmxszqp49414fdmgx784z6-yosys-0.46/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+7.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$7e7bdf4b0adff8e15b2cb24084cd1b911e7a73b3\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$2686df4b354495a38c0be3630857de04e3828670\_90_alu for cells of type $alu.
+Using template $paramod$a27c9aef1c47a95c185d364a14d70477e63e5d36\_90_alu for cells of type $alu.
+Using template $paramod$9622a7e4abd5e0275cc9510e1489de6d216e9dba\_90_alu for cells of type $alu.
+Using template $paramod$fb72b63d814a79874aed8f9e2e474f3236347321\_90_alu for cells of type $alu.
+Using template $paramod$6132e3b7c065ed6339d1a332f7ab61aacead1acc\_90_alu for cells of type $alu.
+Using template $paramod$constmap:9a25171c2d909e3527f1334f61d05a0c415ac2f4$paramod$15f266a6e08546b6d88a57318a4538f621ed9582\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$32efbfac1c4dc57230cf86180788fdfd12e3b511\_90_alu for cells of type $alu.
+Using template $paramod$039520c137afc9cd69dd56c3fb11a4e1fbe5f664\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$880ecbe7f91699d723bc10d93e7343512ae7cd59\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$26551fbe39a9a28c9fbb2e181e6055c5905d98c2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$d7db84d8b9e67058501c3604dfd918b8404b4f9a\_90_alu for cells of type $alu.
+Running "alumacc" on wrapper $extern:wrap:$neg:A_SIGNED=1:A_WIDTH=66:Y_WIDTH=66:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$neg:A_SIGNED=1:A_WIDTH=66:Y_WIDTH=66:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$neg:A_SIGNED=1:A_WIDTH=66:Y_WIDTH=66:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000010000000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001011100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod$d47f6a0b1ff2c9a22b84529a2cb479e83150cded\_90_alu for cells of type $alu.
+Using template $paramod$f880710029b6e56fdc272865cd0a3010fe99cd13\_90_alu for cells of type $alu.
+Using template $paramod$959257741a68df17fd23e115b1b907177e64c565\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc.
+  add \accumulator (64 bits, signed)
+  add { \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [127] \bid_term [63:0] } (128 bits, signed)
+  sub { \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [127] \ask_term [63:0] } (128 bits, signed)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$8d65bc26be03f67f4765190fce8adcc5dd20431d\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000010000000 for cells of type $fa.
+Using template $paramod$eea3ba9f46bf8f651c66fe7eea33370a4cb078d8\_90_alu for cells of type $alu.
+Using template $paramod$cc80a4e89b0341cb117f5d28b0e7244620640141\_90_alu for cells of type $alu.
+Using template $paramod$fef08b7a32f39fffc7ec1074c24798c91ec5bdff\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+  add \acc (129 bits, unsigned)
+  add \addend2 (128 bits, unsigned)
+  add \addend1 (128 bits, unsigned)
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000010000001 for cells of type $fa.
+Using template $paramod$047629db2ddfd8f97b28de89f87caea898a3a90c\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000010000001 for cells of type $lcu.
+Using template $paramod$70486bf84853c90dad89e6a525cbb0825a58e325\_90_alu for cells of type $alu.
+Using template $paramod$cc938e8b63ca516418eb84e4d594d27ada286389\_90_alu for cells of type $alu.
+Using template $paramod$6ca5680e1f501e063fff955a5760183be57c560d\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001100010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001100001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~18604 debug messages>
+
+7.21. Executing OPT pass (performing simple optimizations).
+
+7.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+<suppressed ~3089 debug messages>
+Optimizing module tc_microprice.
+<suppressed ~987 debug messages>
+Optimizing module tc_ofi.
+<suppressed ~1424 debug messages>
+Optimizing module tc_risk_gate.
+<suppressed ~3947 debug messages>
+Optimizing module tc_top.
+
+7.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+<suppressed ~420 debug messages>
+Finding identical cells in module `\tc_microprice'.
+<suppressed ~240 debug messages>
+Finding identical cells in module `\tc_ofi'.
+<suppressed ~3081 debug messages>
+Finding identical cells in module `\tc_risk_gate'.
+<suppressed ~4047 debug messages>
+Finding identical cells in module `\tc_top'.
+Removed a total of 2596 cells.
+
+7.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 4300 unused cells and 6466 unused wires.
+<suppressed ~4304 debug messages>
+
+7.21.5. Finished fast OPT passes.
+
+7.22. Executing ABC pass (technology mapping using ABC).
+
+7.22.1. Extracting gate netlist of module `\tc_fixed_mul' to `<abc-temp-dir>/input.blif'..
+Extracted 3142 gates and 3604 wires to a netlist network with 460 inputs and 336 outputs.
+
+7.22.1.1. Executing ABC.
+Running ABC command: "/nix/store/75hg1b8ark54bi7cair2027dwzf89mwx-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.1.2. Re-integrating ABC results.
+ABC RESULTS:              XNOR cells:       76
+ABC RESULTS:               NOT cells:      294
+ABC RESULTS:              NAND cells:      198
+ABC RESULTS:               NOR cells:      217
+ABC RESULTS:               AND cells:      159
+ABC RESULTS:            ANDNOT cells:      531
+ABC RESULTS:               MUX cells:      349
+ABC RESULTS:               XOR cells:      503
+ABC RESULTS:                OR cells:      659
+ABC RESULTS:             ORNOT cells:       54
+ABC RESULTS:        internal signals:     2808
+ABC RESULTS:           input signals:      460
+ABC RESULTS:          output signals:      336
+Removing temp directory.
+
+7.22.2. Extracting gate netlist of module `\tc_microprice' to `<abc-temp-dir>/input.blif'..
+Extracted 5040 gates and 6152 wires to a netlist network with 1110 inputs and 925 outputs.
+
+7.22.2.1. Executing ABC.
+Running ABC command: "/nix/store/75hg1b8ark54bi7cair2027dwzf89mwx-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:      418
+ABC RESULTS:               NOR cells:      348
+ABC RESULTS:               AND cells:      394
+ABC RESULTS:              XNOR cells:      317
+ABC RESULTS:              NAND cells:      264
+ABC RESULTS:             ORNOT cells:      186
+ABC RESULTS:               XOR cells:      590
+ABC RESULTS:            ANDNOT cells:     1590
+ABC RESULTS:                OR cells:      561
+ABC RESULTS:               MUX cells:      450
+ABC RESULTS:        internal signals:     4117
+ABC RESULTS:           input signals:     1110
+ABC RESULTS:          output signals:      925
+Removing temp directory.
+
+7.22.3. Extracting gate netlist of module `\tc_ofi' to `<abc-temp-dir>/input.blif'..
+Extracted 3966 gates and 4548 wires to a netlist network with 580 inputs and 67 outputs.
+
+7.22.3.1. Executing ABC.
+Running ABC command: "/nix/store/75hg1b8ark54bi7cair2027dwzf89mwx-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.3.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:               NOT cells:       51
+ABC RESULTS:              XNOR cells:      259
+ABC RESULTS:              NAND cells:      180
+ABC RESULTS:             ORNOT cells:      265
+ABC RESULTS:               XOR cells:      446
+ABC RESULTS:               AND cells:       74
+ABC RESULTS:            ANDNOT cells:     1653
+ABC RESULTS:                OR cells:      451
+ABC RESULTS:               NOR cells:       90
+ABC RESULTS:        internal signals:     3901
+ABC RESULTS:           input signals:      580
+ABC RESULTS:          output signals:       67
+Removing temp directory.
+
+7.22.4. Extracting gate netlist of module `\tc_risk_gate' to `<abc-temp-dir>/input.blif'..
+Replacing 2 occurrences of constant undef bits with constant zero bits
+Extracted 9932 gates and 11725 wires to a netlist network with 1790 inputs and 778 outputs.
+
+7.22.4.1. Executing ABC.
+Running ABC command: "/nix/store/75hg1b8ark54bi7cair2027dwzf89mwx-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.22.4.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:      598
+ABC RESULTS:               AND cells:      396
+ABC RESULTS:              NAND cells:      497
+ABC RESULTS:              XNOR cells:      539
+ABC RESULTS:               XOR cells:     1108
+ABC RESULTS:               NOR cells:      684
+ABC RESULTS:                OR cells:      828
+ABC RESULTS:               NOT cells:      691
+ABC RESULTS:            ANDNOT cells:     3614
+ABC RESULTS:             ORNOT cells:      301
+ABC RESULTS:        internal signals:     9157
+ABC RESULTS:           input signals:     1790
+ABC RESULTS:          output signals:      778
+Removing temp directory.
+
+7.22.5. Extracting gate netlist of module `\tc_top' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+7.23. Executing OPT pass (performing simple optimizations).
+
+7.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module tc_fixed_mul.
+<suppressed ~344 debug messages>
+Optimizing module tc_microprice.
+<suppressed ~3 debug messages>
+Optimizing module tc_ofi.
+Optimizing module tc_risk_gate.
+<suppressed ~67 debug messages>
+Optimizing module tc_top.
+
+7.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\tc_fixed_mul'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\tc_microprice'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\tc_ofi'.
+<suppressed ~486 debug messages>
+Finding identical cells in module `\tc_risk_gate'.
+<suppressed ~204 debug messages>
+Finding identical cells in module `\tc_top'.
+Removed a total of 241 cells.
+
+7.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \tc_fixed_mul..
+Finding unused cells or wires in module \tc_microprice..
+Finding unused cells or wires in module \tc_ofi..
+Finding unused cells or wires in module \tc_risk_gate..
+Finding unused cells or wires in module \tc_top..
+Removed 2 unused cells and 12138 unused wires.
+<suppressed ~19 debug messages>
+
+7.23.5. Finished fast OPT passes.
+
+7.24. Executing HIERARCHY pass (managing design hierarchy).
+
+7.24.1. Analyzing design hierarchy..
+Top module:  \tc_top
+Used module:     \tc_fixed_mul
+Used module:     \tc_microprice
+Used module:     \tc_ofi
+Used module:     \tc_risk_gate
+
+7.24.2. Analyzing design hierarchy..
+Top module:  \tc_top
+Used module:     \tc_fixed_mul
+Used module:     \tc_microprice
+Used module:     \tc_ofi
+Used module:     \tc_risk_gate
+Removed 0 unused modules.
+
+7.25. Printing statistics.
+
+=== tc_fixed_mul ===
+
+   Number of wires:               2919
+   Number of wire bits:           3812
+   Number of public wires:          19
+   Number of public wire bits:     912
+   Number of ports:                 10
+   Number of port bits:            199
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3423
+     $_ANDNOT_                     526
+     $_AND_                        159
+     $_MUX_                        349
+     $_NAND_                       198
+     $_NOR_                        217
+     $_NOT_                        292
+     $_ORNOT_                       54
+     $_OR_                         655
+     $_SDFFE_PN0P_                 194
+     $_SDFFE_PP0P_                 198
+     $_SDFF_PN0_                     2
+     $_XNOR_                        76
+     $_XOR_                        503
+
+=== tc_microprice ===
+
+   Number of wires:               5081
+   Number of wire bits:           6489
+   Number of public wires:          31
+   Number of public wire bits:    1439
+   Number of ports:                 12
+   Number of port bits:            327
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6033
+     $_ANDNOT_                    1588
+     $_AND_                        394
+     $_MUX_                        450
+     $_NAND_                       264
+     $_NOR_                        348
+     $_NOT_                        418
+     $_ORNOT_                      186
+     $_OR_                         561
+     $_SDFFE_PN0P_                 915
+     $_SDFF_PN0_                     2
+     $_XNOR_                       317
+     $_XOR_                        590
+
+=== tc_ofi ===
+
+   Number of wires:               3262
+   Number of wire bits:           4146
+   Number of public wires:          19
+   Number of public wire bits:     903
+   Number of ports:                 11
+   Number of port bits:            326
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3630
+     $_ANDNOT_                    1550
+     $_AND_                         73
+     $_MUX_                          1
+     $_NAND_                       180
+     $_NOR_                         89
+     $_NOT_                         51
+     $_ORNOT_                      248
+     $_OR_                         445
+     $_SDFFE_PN0P_                 322
+     $_XNOR_                       242
+     $_XOR_                        429
+
+=== tc_risk_gate ===
+
+   Number of wires:               8799
+   Number of wire bits:          11761
+   Number of public wires:          56
+   Number of public wire bits:    3018
+   Number of ports:                 21
+   Number of port bits:            658
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10659
+     $_ANDNOT_                    3592
+     $_AND_                        396
+     $_MUX_                        581
+     $_NAND_                       497
+     $_NOR_                        684
+     $_NOT_                        691
+     $_ORNOT_                      301
+     $_OR_                         804
+     $_SDFFE_PN0P_                 899
+     $_SDFFE_PP0P_                 570
+     $_SDFF_PN0_                     2
+     $_XNOR_                       539
+     $_XOR_                       1103
+
+=== tc_top ===
+
+   Number of wires:                 48
+   Number of wire bits:           1504
+   Number of public wires:          48
+   Number of public wire bits:    1504
+   Number of ports:                 48
+   Number of port bits:           1504
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     tc_fixed_mul                    1
+     tc_microprice                   1
+     tc_ofi                          1
+     tc_risk_gate                    1
+
+=== design hierarchy ===
+
+   tc_top                            1
+     tc_fixed_mul                    1
+     tc_microprice                   1
+     tc_ofi                          1
+     tc_risk_gate                    1
+
+   Number of wires:              20109
+   Number of wire bits:          27712
+   Number of public wires:         173
+   Number of public wire bits:    7776
+   Number of ports:                102
+   Number of port bits:           3014
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              23745
+     $_ANDNOT_                    7256
+     $_AND_                       1022
+     $_MUX_                       1381
+     $_NAND_                      1139
+     $_NOR_                       1338
+     $_NOT_                       1452
+     $_ORNOT_                      789
+     $_OR_                        2465
+     $_SDFFE_PN0P_                2330
+     $_SDFFE_PP0P_                 768
+     $_SDFF_PN0_                     6
+     $_XNOR_                      1174
+     $_XOR_                       2625
+
+7.26. Executing CHECK pass (checking for obvious problems).
+Checking module tc_fixed_mul...
+Checking module tc_microprice...
+Checking module tc_ofi...
+Checking module tc_risk_gate...
+Checking module tc_top...
+Found and reported 0 problems.
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module tc_fixed_mul...
+Checking module tc_microprice...
+Checking module tc_ofi...
+Checking module tc_risk_gate...
+Checking module tc_top...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== tc_fixed_mul ===
+
+   Number of wires:               2919
+   Number of wire bits:           3812
+   Number of public wires:          19
+   Number of public wire bits:     912
+   Number of ports:                 10
+   Number of port bits:            199
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3423
+     $_ANDNOT_                     526
+     $_AND_                        159
+     $_MUX_                        349
+     $_NAND_                       198
+     $_NOR_                        217
+     $_NOT_                        292
+     $_ORNOT_                       54
+     $_OR_                         655
+     $_SDFFE_PN0P_                 194
+     $_SDFFE_PP0P_                 198
+     $_SDFF_PN0_                     2
+     $_XNOR_                        76
+     $_XOR_                        503
+
+=== tc_microprice ===
+
+   Number of wires:               5081
+   Number of wire bits:           6489
+   Number of public wires:          31
+   Number of public wire bits:    1439
+   Number of ports:                 12
+   Number of port bits:            327
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6033
+     $_ANDNOT_                    1588
+     $_AND_                        394
+     $_MUX_                        450
+     $_NAND_                       264
+     $_NOR_                        348
+     $_NOT_                        418
+     $_ORNOT_                      186
+     $_OR_                         561
+     $_SDFFE_PN0P_                 915
+     $_SDFF_PN0_                     2
+     $_XNOR_                       317
+     $_XOR_                        590
+
+=== tc_ofi ===
+
+   Number of wires:               3262
+   Number of wire bits:           4146
+   Number of public wires:          19
+   Number of public wire bits:     903
+   Number of ports:                 11
+   Number of port bits:            326
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3630
+     $_ANDNOT_                    1550
+     $_AND_                         73
+     $_MUX_                          1
+     $_NAND_                       180
+     $_NOR_                         89
+     $_NOT_                         51
+     $_ORNOT_                      248
+     $_OR_                         445
+     $_SDFFE_PN0P_                 322
+     $_XNOR_                       242
+     $_XOR_                        429
+
+=== tc_risk_gate ===
+
+   Number of wires:               8799
+   Number of wire bits:          11761
+   Number of public wires:          56
+   Number of public wire bits:    3018
+   Number of ports:                 21
+   Number of port bits:            658
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10659
+     $_ANDNOT_                    3592
+     $_AND_                        396
+     $_MUX_                        581
+     $_NAND_                       497
+     $_NOR_                        684
+     $_NOT_                        691
+     $_ORNOT_                      301
+     $_OR_                         804
+     $_SDFFE_PN0P_                 899
+     $_SDFFE_PP0P_                 570
+     $_SDFF_PN0_                     2
+     $_XNOR_                       539
+     $_XOR_                       1103
+
+=== tc_top ===
+
+   Number of wires:                 48
+   Number of wire bits:           1504
+   Number of public wires:          48
+   Number of public wire bits:    1504
+   Number of ports:                 48
+   Number of port bits:           1504
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     tc_fixed_mul                    1
+     tc_microprice                   1
+     tc_ofi                          1
+     tc_risk_gate                    1
+
+=== design hierarchy ===
+
+   tc_top                            1
+     tc_fixed_mul                    1
+     tc_microprice                   1
+     tc_ofi                          1
+     tc_risk_gate                    1
+
+   Number of wires:              20109
+   Number of wire bits:          27712
+   Number of public wires:         173
+   Number of public wire bits:    7776
+   Number of ports:                102
+   Number of port bits:           3014
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              23745
+     $_ANDNOT_                    7256
+     $_AND_                       1022
+     $_MUX_                       1381
+     $_NAND_                      1139
+     $_NOR_                       1338
+     $_NOT_                       1452
+     $_ORNOT_                      789
+     $_OR_                        2465
+     $_SDFFE_PN0P_                2330
+     $_SDFFE_PP0P_                 768
+     $_SDFF_PN0_                     6
+     $_XNOR_                      1174
+     $_XOR_                       2625
+
+End of script. Logfile hash: e8f267640d, CPU: user 9.28s system 0.35s, MEM: 204.35 MB peak
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 18.1.8 -fPIC -O3)
+Time spent: 24% 29x opt_merge (2 sec), 17% 1x abc (1 sec), ...

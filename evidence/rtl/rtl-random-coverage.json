@@ -1,0 +1,24 @@
+{
+  "seed": 1592598566,
+  "counts": {
+    "fixedMul": 64,
+    "microprice": 24,
+    "ofiSteps": 80,
+    "riskGate": 80
+  },
+  "coverage": {
+    "fixedOverflow": 10,
+    "microDivByZero": 1,
+    "ofiSaturated": 11,
+    "riskCodes": {
+      "OK": 3,
+      "KILL_SWITCH": 3,
+      "STALE_DATA": 8,
+      "MAX_ORDER_QTY": 5,
+      "MAX_ORDER_NOTIONAL": 2,
+      "MAX_POSITION": 1,
+      "MAX_EXPOSURE": 1,
+      "INVALID_INPUT": 57
+    }
+  }
+}

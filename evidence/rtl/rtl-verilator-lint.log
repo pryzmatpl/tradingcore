@@ -1,0 +1,5 @@
+=== LINT tc_fixed_mul ===
+=== LINT tc_microprice ===
+=== LINT tc_ofi ===
+=== LINT tc_risk_gate ===
+VERILATOR_LINT_PASS

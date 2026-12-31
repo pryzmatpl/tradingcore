@@ -1,0 +1,56 @@
+=== FORMAL ax7010_tc_fixed_mul_step ===
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] Removing directory '/work/ax7010_tc_fixed_mul_step'.
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] Copy '/work/ax7010_tc_fixed_mul_step_formal.sv' to '/work/ax7010_tc_fixed_mul_step/src/ax7010_tc_fixed_mul_step_formal.sv'.
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] Copy '/work/rtl/tc_fixed_mul_ax7010_core.sv' to '/work/ax7010_tc_fixed_mul_step/src/tc_fixed_mul_ax7010_core.sv'.
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: smtbmc bitwuzla
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] base: starting process "cd ax7010_tc_fixed_mul_step/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] base: finished (returncode=0)
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] prep: starting process "cd ax7010_tc_fixed_mul_step/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] prep: finished (returncode=0)
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] smt2: starting process "cd ax7010_tc_fixed_mul_step/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] smt2: finished (returncode=0)
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: starting process "cd ax7010_tc_fixed_mul_step; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 3  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: ##   0:00:00  Status: passed
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: finished (returncode=0)
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] engine_0: Status returned by engine: pass
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] summary: engine_0 did not produce any traces
+SBY 13:31:33 [ax7010_tc_fixed_mul_step] DONE (PASS, rc=0)
+FORMAL_PROVED ax7010_tc_fixed_mul_step
+=== FORMAL ax7010_tc_ofi_step ===
+SBY 13:31:34 [ax7010_tc_ofi_step] Removing directory '/work/ax7010_tc_ofi_step'.
+SBY 13:31:34 [ax7010_tc_ofi_step] Copy '/work/ax7010_tc_ofi_step_formal.sv' to '/work/ax7010_tc_ofi_step/src/ax7010_tc_ofi_step_formal.sv'.
+SBY 13:31:34 [ax7010_tc_ofi_step] Copy '/work/rtl/tc_ofi_ax7010_core.sv' to '/work/ax7010_tc_ofi_step/src/tc_ofi_ax7010_core.sv'.
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: smtbmc bitwuzla
+SBY 13:31:34 [ax7010_tc_ofi_step] base: starting process "cd ax7010_tc_ofi_step/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:31:34 [ax7010_tc_ofi_step] base: finished (returncode=0)
+SBY 13:31:34 [ax7010_tc_ofi_step] prep: starting process "cd ax7010_tc_ofi_step/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:31:34 [ax7010_tc_ofi_step] prep: finished (returncode=0)
+SBY 13:31:34 [ax7010_tc_ofi_step] smt2: starting process "cd ax7010_tc_ofi_step/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 13:31:34 [ax7010_tc_ofi_step] smt2: finished (returncode=0)
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: starting process "cd ax7010_tc_ofi_step; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 3  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 13:31:34 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 13:31:35 [ax7010_tc_ofi_step] engine_0: ##   0:00:00  Status: passed
+SBY 13:31:35 [ax7010_tc_ofi_step] engine_0: finished (returncode=0)
+SBY 13:31:35 [ax7010_tc_ofi_step] engine_0: Status returned by engine: pass
+SBY 13:31:35 [ax7010_tc_ofi_step] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 13:31:35 [ax7010_tc_ofi_step] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 13:31:35 [ax7010_tc_ofi_step] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 13:31:35 [ax7010_tc_ofi_step] summary: engine_0 did not produce any traces
+SBY 13:31:35 [ax7010_tc_ofi_step] DONE (PASS, rc=0)
+FORMAL_PROVED ax7010_tc_ofi_step

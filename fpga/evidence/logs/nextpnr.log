@@ -1,0 +1,1644 @@
+Info: Using uarch 'xilinx' for device 'xc7z010clg400-1'
+
+Info: Parsing XDC file...
+Warning: ignoring unsupported XDC option '-name' (on line 21)
+Warning: ignoring unsupported XDC option '-waveform' (on line 21)
+Info: Packing constants..
+Info: Inserting IO buffers..
+Info:     IO port 'rst_n' driven by IBUF '$iopadmap$tradingcore_top_jtag_x.rst_n'
+Info:     IO port 'clk' driven by IBUF '$iopadmap$tradingcore_top_jtag_x.clk'
+Info:     IO port 'status_valid' driven by OBUF '$iopadmap$tradingcore_top_jtag_x.status_valid'
+Info:     IO port 'status_busy' driven by OBUF '$iopadmap$tradingcore_top_jtag_x.status_busy'
+Info:     Constraining 'rst_n' to pad 'X127Y44/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'clk' to pad 'X127Y77/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'status_valid' to pad 'X127Y48/IOB_X0Y1.IOB33M.PAD'
+Info:     Constraining 'status_busy' to pad 'X127Y48/IOB_X0Y0.IOB33S.PAD'
+Info: Generating input buffer for '$iopadmap$tradingcore_top_jtag_x.rst_n'
+Info: Generating input buffer for '$iopadmap$tradingcore_top_jtag_x.clk'
+Info: Generating output buffer for '$iopadmap$tradingcore_top_jtag_x.status_valid'
+Info: Generating output buffer for '$iopadmap$tradingcore_top_jtag_x.status_busy'
+Info:     Created 4 PAD cells from:
+Info:              4x PAD
+Info: Preparing clocking...
+Info: Packing constants..
+Info: Packing IOLOGIC...
+Info: Packing cfg...
+Info: Packing PLLs...
+Info: Packing global buffers...
+Info:     Constrained BUFGCTRL '$auto$clkbufmap.cc:268:execute$261825' to bel 'X82Y56/BUFGCTRL_X0Y0.BUFGCTRL' based on dedicated routing
+Info: Packing Gigabit Transceivers..
+Info: Generating derived timing constraints...
+Info:     Derived frequency constraint of 50.0 MHz for net $auto$clkbufmap.cc:269:execute$261826
+Info:     Derived frequency constraint of 50.0 MHz for net u_fixed_mul.clk
+Warning: Clock net 'u_scan.bscan_drck' has no timing constraint and will be timed at the default 50.00 MHz.
+Info: Packing MUX[789]s..
+Info: Packing carries..
+Info:    Grouped 2108 MUXCYs and 2108 XORCYs into 48 chains.
+Info:    Moved 271 shared LUTs driving carry S inputs into the carry site.
+Info:    Duplicated 5 shared LUTs driving carry S inputs.
+Info:    Blasted 0 non-chain MUXCYs and 2 non-chain XORCYs to soft logic
+Info: Packing LUTs..
+Info:     Created 8679 SLICE_LUTX cells from:
+Info:           3049x LUT1
+Info:           1573x LUT2
+Info:            449x LUT3
+Info:            579x LUT4
+Info:           1961x LUT5
+Info:           1068x LUT6
+Info: Packing DRAM..
+Info:    Transformed 0 tied-low DRAM address inputs to be tied-high
+Info: Packing BRAM..
+Info: BRAM cascade scan: 0 BRAM(s), 0 tie(s) seen, 0 dropped
+Info: Packing DSPs..
+Info: Packing flipflops..
+Info:     Created 4583 SLICE_FFX cells from:
+Info:           1439x FDCE
+Info:           3144x FDRE
+Info: Constrained 1955 LUTFF pairs.
+Info: Checksum: 0xbaddc817
+
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:    8679/  17600    49%
+Info: 	           SLICE_FFX:    4583/  35200    13%
+Info: 	              CARRY4:     531/   4400    12%
+Info: 	               HARD0:       0/    792     0%
+Info: 	             DSP48E1:       0/     80     0%
+Info: 	                 PAD:       4/    100     4%
+Info: 	       IOB33M_OUTBUF:       0/     48     0%
+Info: 	       IOB33S_OUTBUF:       0/     48     0%
+Info: 	        IOB33_OUTBUF:       2/    100     2%
+Info: 	     IOB33M_INBUF_EN:       0/     48     0%
+Info: 	     IOB33S_INBUF_EN:       0/     48     0%
+Info: 	      IOB33_INBUF_EN:       2/    100     2%
+Info: 	IOB33M_TERM_OVERRIDE:       0/     48     0%
+Info: 	IOB33S_TERM_OVERRIDE:       0/     48     0%
+Info: 	 IOB33_TERM_OVERRIDE:       0/    100     0%
+Info: 	       PULL_OR_KEEP1:       0/    196     0%
+Info: 	            IDELAYE2:       0/    100     0%
+Info: 	        OLOGICE3_TFF:       0/    100     0%
+Info: 	      OLOGICE3_OUTFF:       0/    100     0%
+Info: 	       OLOGICE3_MISR:       0/    100     0%
+Info: 	           OSERDESE2:       0/    100     0%
+Info: 	        ILOGICE3_IFF:       0/    100     0%
+Info: 	ILOGICE3_ZHOLD_DELAY:       0/    100     0%
+Info: 	           ISERDESE2:       0/    100     0%
+Info: 	               BUFIO:       0/      8     0%
+Info: 	            BUFGCTRL:       2/     32     6%
+Info: 	                 PS7:       0/      1     0%
+Info: 	               BSCAN:       1/      4    25%
+Info: 	            DCIRESET:       0/      1     0%
+Info: 	            DNA_PORT:       0/      1     0%
+Info: 	           EFUSE_USR:       0/      1     0%
+Info: 	                BUFG:       0/     32     0%
+Info: 	              BUFHCE:       0/     48     0%
+Info: 	            FIFO18E1:       0/     60     0%
+Info: 	          IDELAYCTRL:       0/      2     0%
+Info: 	            INVERTER:       0/     48     0%
+Info: 	          MMCME2_ADV:       0/      2     0%
+Info: 	        OLOGICE2_TFF:       0/    100     0%
+Info: 	      OLOGICE2_OUTFF:       0/    100     0%
+Info: 	           PLLE2_ADV:       0/      2     0%
+Info: 	            RAMB18E1:       0/    120     0%
+Info: 	            RAMB36E1:       0/     60     0%
+Info: 	           SELMUX2_1:       0/  13600     0%
+Info: 	        RAMBFIFO36E1:       0/     60     0%
+Info: 	           FRAME_ECC:       0/      1     0%
+Info: 	                ICAP:       0/      2     0%
+Info: 	             STARTUP:       0/      1     0%
+Info: 	          USR_ACCESS:       0/      1     0%
+Info: 	        ILOGICE2_IFF:       0/    100     0%
+Info: 	       OLOGICE2_MISR:       0/    100     0%
+
+Info:     source at X54Y51 reached 528 of 2401 offsets
+Info:     source at X51Y58 reached 423 of 2401 offsets
+Info:     source at X73Y42 reached 517 of 2401 offsets
+Info: Delay matrix: 1101 of 2401 offsets measured from 3 sources in 2.28s (window 24).
+Info: Delay matrix: interpolated 1300 structural holes.
+Info: Delay matrix: out-of-window rates 1.0 ps/tile (x), 18.6 ps/tile (y).
+Info: clock-tree: no clock delays measured for xc7z010, global clocks keep their routed delay
+Info: Indexed 67 control sets.
+Info: Placed 4 cells based on constraints.
+Info: Creating initial analytic placement for 7136 cells, random placement wirelen = 1173272.
+Info:     at initial placer iter 0, wirelen = 11776
+Info:     at initial placer iter 1, wirelen = 9497
+Info:     at initial placer iter 2, wirelen = 9647
+Info:     at initial placer iter 3, wirelen = 9586
+Info: Running main analytical placer, max placement attempts per cell = 23825704.
+Info:     at iteration #1, type ALL: wirelen solved = 9401, spread = 239360, legal = 368855; time = 5.25s
+Info:     at iteration #2, type ALL: wirelen solved = 17715, spread = 224407, legal = 343148; time = 3.96s
+Info:     at iteration #3, type ALL: wirelen solved = 25679, spread = 236462, legal = 317931; time = 2.80s
+Info:     at iteration #4, type ALL: wirelen solved = 40553, spread = 277389, legal = 324660; time = 2.25s
+Info:     at iteration #5, type ALL: wirelen solved = 50438, spread = 233571, legal = 352228; time = 7.70s
+Info:     at iteration #6, type ALL: wirelen solved = 59368, spread = 194429, legal = 330110; time = 9.38s
+Info:     at iteration #7, type ALL: wirelen solved = 61874, spread = 178687, legal = 339371; time = 10.82s
+Info:     at iteration #8, type ALL: wirelen solved = 63495, spread = 177118, legal = 426170; time = 15.65s
+Info: HeAP Placer Time: 60.05s
+Info:   of which solving equations: 3.19s
+Info:   of which spreading cells: 0.29s
+Info:   of which strict legalisation: 55.47s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1054, wirelen = 317931
+Info:   at iteration #5: temp = 0.000000, timing cost = 1096, wirelen = 293218
+Info:   at iteration #10: temp = 0.000000, timing cost = 985, wirelen = 286884
+Info:   at iteration #15: temp = 0.000000, timing cost = 965, wirelen = 285175
+Info:   at iteration #20: temp = 0.000000, timing cost = 954, wirelen = 284101
+Info:   at iteration #25: temp = 0.000000, timing cost = 944, wirelen = 283570
+Info:   at iteration #30: temp = 0.000000, timing cost = 937, wirelen = 283370
+Info:   at iteration #31: temp = 0.000000, timing cost = 936, wirelen = 283365 
+Info: SA placement time 28.10s
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 606.43 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock   'u_fixed_mul.clk': 62.86 MHz (PASS at 50.00 MHz)
+
+Info: Max delay posedge u_fixed_mul.clk   -> posedge u_scan.bscan_drck: 6.58 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_fixed_mul.clk  : 2.22 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 63 endpoint(s)
+Info:          + represents [1,63) endpoint(s)
+Info: [  4091,   4858) |*+
+Info: [  4858,   5625) | 
+Info: [  5625,   6392) |+
+Info: [  6392,   7159) |+
+Info: [  7159,   7926) |+
+Info: [  7926,   8693) |+
+Info: [  8693,   9460) |+
+Info: [  9460,  10227) |*****+
+Info: [ 10227,  10994) |****+
+Info: [ 10994,  11761) |*+
+Info: [ 11761,  12528) |*+
+Info: [ 12528,  13295) |*+
+Info: [ 13295,  14062) |***+
+Info: [ 14062,  14829) |**+
+Info: [ 14829,  15596) |*******+
+Info: [ 15596,  16363) |********************+
+Info: [ 16363,  17130) |**********************************+
+Info: [ 17130,  17897) |************************************************************ 
+Info: [ 17897,  18664) |******+
+Info: [ 18664,  19431) |************************************+
+Info: Checksum: 0xd3d0d976
+Info: bram-place: no clock delays measured for xc7z010, block RAMs keep the heap placement (-o bram-place=force to run it)
+Info: Running post-placement legalisation...
+Info: Routing global clocks...
+Info:     routing clock 'u_scan.bscan_drck'
+Info:     routing clock 'u_fixed_mul.clk'
+Info: Running router2...
+Info: Setting up routing resources...
+Info: Running main router loop...
+Info:     iter=1 wires=218972 overused=15824 overuse=17716 archfail=NA
+Info:     iter=2 wires=230213 overused=6679 overuse=6804 archfail=NA
+Info:     iter=3 wires=233724 overused=3074 overuse=3100 archfail=NA
+Info:     iter=4 wires=235537 overused=1422 overuse=1424 archfail=NA
+Info:     iter=5 wires=236493 overused=748 overuse=751 archfail=NA
+Info:     iter=6 wires=236920 overused=477 overuse=479 archfail=NA
+Info:     iter=7 wires=237162 overused=346 overuse=348 archfail=NA
+Info:     iter=8 wires=237384 overused=265 overuse=267 archfail=NA
+Info:     iter=9 wires=237519 overused=189 overuse=189 archfail=NA
+Info:     iter=10 wires=237648 overused=152 overuse=152 archfail=NA
+Info:     iter=11 wires=237667 overused=130 overuse=130 archfail=NA
+Info:     iter=12 wires=237726 overused=112 overuse=112 archfail=NA
+Info:     iter=13 wires=237787 overused=95 overuse=95 archfail=NA
+Info:     iter=14 wires=237836 overused=74 overuse=74 archfail=NA
+Info:     iter=15 wires=237883 overused=55 overuse=55 archfail=NA
+Info:     iter=16 wires=237900 overused=48 overuse=48 archfail=NA
+Info:     iter=17 wires=237899 overused=43 overuse=43 archfail=NA
+Info:     iter=18 wires=237918 overused=43 overuse=43 archfail=NA
+Info:     iter=19 wires=237908 overused=31 overuse=31 archfail=NA
+Info:     iter=20 wires=237954 overused=32 overuse=32 archfail=NA
+Info:     iter=21 wires=237957 overused=26 overuse=26 archfail=NA
+Info:     iter=22 wires=237979 overused=18 overuse=18 archfail=NA
+Info:     iter=23 wires=237992 overused=12 overuse=12 archfail=NA
+Info:     iter=24 wires=238011 overused=6 overuse=6 archfail=NA
+Info:     iter=25 wires=238007 overused=6 overuse=6 archfail=NA
+Info:     iter=26 wires=238018 overused=2 overuse=2 archfail=NA
+Info:     iter=27 wires=238016 overused=2 overuse=2 archfail=NA
+Info:     iter=28 wires=238018 overused=2 overuse=2 archfail=NA
+Info:     iter=29 wires=238018 overused=2 overuse=2 archfail=NA
+Info:     iter=30 wires=238018 overused=2 overuse=2 archfail=NA
+Info:     iter=31 wires=238018 overused=2 overuse=2 archfail=NA
+Info:     iter=32 wires=238018 overused=2 overuse=2 archfail=NA
+Info:     iter=33 wires=238016 overused=2 overuse=2 archfail=NA
+Info:     iter=34 wires=238019 overused=0 overuse=0 archfail=0
+Info: 1000 slowest nets by runtime:
+                  $techmap258625$auto$abc_ops_reintegrate.cc:772:reintegrate$251033.A[1]      2 2291.5ms
+                                                                $abc$250032$aiger$o23409     32 2116.7ms
+                                                           u_risk_gate.max_position_r[3]      2 1955.5ms
+                                             $techmap252037$auto$ff.cc:337:slice$18805.D      6 1854.9ms
+                                                                $abc$250032$aiger$o24305     32 1750.0ms
+                                    $techmap253307$abc$250032$lut$aiger250031$33655.A[0]      2 1749.8ms
+                                             $techmap252053$auto$ff.cc:337:slice$18821.D      6 1589.4ms
+                                    $techmap255328$abc$250032$lut$aiger250031$18590.A[0]      3 1554.6ms
+                                             $techmap252033$auto$ff.cc:337:slice$18801.D      6 1476.4ms
+                  $techmap258629$auto$abc_ops_reintegrate.cc:772:reintegrate$251037.A[1]      2 1311.3ms
+                                                                 $abc$250032$aiger$o4550      1 1301.6ms
+                                             $techmap252032$auto$ff.cc:337:slice$18800.D      6 1219.8ms
+                                             $techmap252030$auto$ff.cc:337:slice$18798.D      6 1216.0ms
+                                    $techmap255328$abc$250032$lut$aiger250031$18590.A[1]      7 1133.8ms
+                                                                 $abc$250032$aiger$o4562      1 995.1ms
+                                                                $abc$250032$aiger$o23921     32 985.0ms
+                                                                $abc$250032$aiger$o24433     32 968.0ms
+                                                                 $abc$250032$aiger$o3049      1 906.0ms
+                                                                 $abc$250032$aiger$o4698      1 896.1ms
+                                                                 $abc$250032$aiger$o5512      1 869.0ms
+                                    $techmap253513$abc$250032$lut$aiger250031$33774.A[0]      2 861.3ms
+                                                                 $abc$250032$aiger$o5517      1 858.4ms
+                                             $techmap252057$auto$ff.cc:337:slice$18825.D      6 841.3ms
+                                                                 $abc$250032$aiger$o4732      1 828.7ms
+                                                                $abc$250032$aiger$o25713     32 797.9ms
+                                                                 $abc$250032$aiger$o4238      1 792.4ms
+                                                                 $abc$250032$aiger$o4559      1 762.6ms
+                                             $techmap252040$auto$ff.cc:337:slice$18808.D      6 754.7ms
+                                             $techmap252038$auto$ff.cc:337:slice$18806.D      6 748.2ms
+                                    $techmap254339$abc$250032$lut$aiger250031$20685.A[4]      2 732.6ms
+                                             $techmap252085$auto$ff.cc:337:slice$18853.D      4 726.4ms
+                                    $techmap256931$abc$250032$lut$aiger250031$33519.A[0]      2 721.8ms
+                                                      u_risk_gate.exposure_scale_acc[24]      1 709.9ms
+                                         $techmap254536$abc$250032$lut$aiger$o13025.A[1]      6 703.6ms
+                                                                    u_microprice.rem[59]      6 680.9ms
+                                                                    u_microprice.den[61]      4 677.6ms
+                                             $techmap252059$auto$ff.cc:337:slice$18827.D      6 627.1ms
+                                                                $abc$250032$aiger$o22641     32 618.8ms
+                                    $techmap254436$abc$250032$lut$aiger250031$32188.A[0]      2 609.0ms
+                                                                $abc$250032$aiger$o26225     32 602.4ms
+                                                                         $PACKER_GND_NET    777 594.1ms
+                                                                 $abc$250032$aiger$o4582      1 561.1ms
+                                                                 $abc$250032$aiger$o5521      1 539.8ms
+                                                                 $abc$250032$aiger$o4561      1 531.6ms
+                                                                 $abc$250032$aiger$o4551      1 531.0ms
+                                    $techmap255237$abc$250032$lut$aiger250031$32670.A[0]      2 521.0ms
+                                             $techmap252031$auto$ff.cc:337:slice$18799.D      6 501.2ms
+                                                                 $abc$250032$aiger$o5570      1 497.5ms
+                                                                 $abc$250032$aiger$o3950      1 492.8ms
+                                             $techmap252042$auto$ff.cc:337:slice$18810.D      6 483.9ms
+        $techmap$techmap55751$auto$ff.cc:337:slice$11959.$auto$abc9_ops.cc:441:prep_bypass$55749.CLR   3765 483.1ms
+                                                               u_risk_gate.exposure_r[0]      2 478.1ms
+                                                                 $abc$250032$aiger$o3947      1 470.6ms
+                                                                 $abc$250032$aiger$o4030      1 467.9ms
+                  $techmap258628$auto$abc_ops_reintegrate.cc:772:reintegrate$251036.A[1]      2 452.9ms
+                                             $techmap252046$auto$ff.cc:337:slice$18814.D      6 449.9ms
+                                    $techmap253325$abc$250032$lut$aiger250031$33663.A[0]     71 446.7ms
+                                    $techmap253227$abc$250032$lut$aiger250031$18479.A[1]    269 437.9ms
+                  $techmap257731$auto$abc_ops_reintegrate.cc:772:reintegrate$250035.A[1]     64 437.0ms
+                                    $techmap253227$abc$250032$lut$aiger250031$18479.A[0]    268 432.0ms
+                                         $techmap255761$abc$250032$lut$aiger$o10905.A[0]    520 425.8ms
+                                                       u_risk_gate.exposure_scale_acc[9]      1 409.8ms
+                                             $techmap252043$auto$ff.cc:337:slice$18811.D      6 405.1ms
+                                             $techmap252060$auto$ff.cc:337:slice$18828.D      6 402.0ms
+                                          $techmap254343$abc$250032$lut$aiger$o3952.A[2]      2 398.3ms
+                                                                $abc$250032$aiger$o24561     32 398.0ms
+                                                                 $abc$250032$aiger$o4552      1 389.3ms
+                  $techmap257744$auto$abc_ops_reintegrate.cc:772:reintegrate$250049.A[2]    903 388.6ms
+                                                                 $abc$250032$aiger$o2992      1 380.0ms
+                  $techmap254016$auto$abc_ops_reintegrate.cc:772:reintegrate$250373.A[3]    590 374.8ms
+                  $techmap258620$auto$abc_ops_reintegrate.cc:772:reintegrate$251028.A[1]      2 370.3ms
+                                                                 $abc$250032$aiger$o4571      1 369.4ms
+                                                                      u_microprice.q2[0]    257 367.1ms
+                                         $techmap255761$abc$250032$lut$aiger$o10905.A[1]    520 358.9ms
+                                             $techmap252039$auto$ff.cc:337:slice$18807.D      6 358.1ms
+                                             $techmap252047$auto$ff.cc:337:slice$18815.D      6 356.5ms
+                                                                        u_risk_gate.busy    707 347.0ms
+                                         $techmap255757$abc$250032$lut$aiger$o10925.A[1]    250 342.4ms
+                                                                 $abc$250032$aiger$o5523      1 341.9ms
+                                                                 $abc$250032$aiger$o3050      1 332.4ms
+                  $techmap258641$auto$abc_ops_reintegrate.cc:772:reintegrate$251049.A[1]      2 332.0ms
+                                                      u_risk_gate.exposure_scale_acc[12]      1 330.9ms
+                                             $techmap252091$auto$ff.cc:337:slice$18859.D      4 325.2ms
+                                                      u_risk_gate.exposure_scale_acc[15]      1 324.5ms
+                                                                 $abc$250032$aiger$o4865      1 323.3ms
+                  $techmap257990$auto$abc_ops_reintegrate.cc:772:reintegrate$250295.A[2]     11 322.8ms
+                                                                 $abc$250032$aiger$o4560      1 317.8ms
+                                                       u_risk_gate.exposure_scale_acc[1]      1 316.1ms
+                                                                 $abc$250032$aiger$o4569      1 314.3ms
+                                                                      u_microprice.q1[0]    257 308.0ms
+                                                                 $abc$250032$aiger$o5579      1 303.1ms
+                  $techmap257975$auto$abc_ops_reintegrate.cc:772:reintegrate$250280.A[2]     11 301.7ms
+                                    $techmap253226$abc$250032$lut$aiger250031$18491.A[1]     11 301.4ms
+                                    $techmap253381$abc$250032$lut$aiger250031$33693.A[3]      6 299.0ms
+                                                                    u_microprice.den[64]      4 295.3ms
+                                    $techmap255359$abc$250032$lut$aiger250031$30944.A[1]      1 295.1ms
+                                                                 $abc$250032$aiger$o5514      1 294.1ms
+                                                                      u_microprice.phase    262 292.7ms
+                                             $techmap251976$auto$ff.cc:337:slice$18729.D    184 285.2ms
+                  $techmap257984$auto$abc_ops_reintegrate.cc:772:reintegrate$250289.A[2]     11 284.8ms
+                                                                 $abc$250032$aiger$o5568      1 280.8ms
+                                                                       u_microprice.busy    254 280.0ms
+                                    $techmap255074$abc$250032$lut$aiger250031$32550.A[0]      2 279.8ms
+                                    $techmap254299$abc$250032$lut$aiger250031$20697.A[4]      2 279.1ms
+                  $techmap258081$auto$abc_ops_reintegrate.cc:772:reintegrate$250387.A[1]    571 276.1ms
+                                             $techmap252041$auto$ff.cc:337:slice$18809.D      6 275.5ms
+                  $techmap257988$auto$abc_ops_reintegrate.cc:772:reintegrate$250293.A[4]      1 273.2ms
+                  $techmap257967$auto$abc_ops_reintegrate.cc:772:reintegrate$250272.A[2]     11 272.0ms
+                                    $techmap254355$abc$250032$lut$aiger250031$26758.A[2]      3 270.5ms
+                  $techmap258615$auto$abc_ops_reintegrate.cc:772:reintegrate$251023.A[1]      2 267.0ms
+                                    $techmap253325$abc$250032$lut$aiger250031$33663.A[3]     13 264.1ms
+                                                                 $abc$250032$aiger$o4572      1 263.9ms
+                                    $techmap254415$abc$250032$lut$aiger250031$32171.A[1]      1 263.7ms
+                                                                 $abc$250032$aiger$o5508      1 263.6ms
+                                                                 $abc$250032$aiger$o5513      1 262.3ms
+                                    $techmap253694$abc$250032$lut$aiger250031$31820.A[0]      2 255.9ms
+                                          $techmap254303$abc$250032$lut$aiger$o3953.A[2]      2 255.4ms
+                                                                 $abc$250032$aiger$o5519      1 251.5ms
+                                    $techmap253705$abc$250032$lut$aiger250031$25488.A[1]      5 249.9ms
+                  $techmap258702$auto$abc_ops_reintegrate.cc:772:reintegrate$251111.A[1]      2 248.8ms
+                  $techmap258590$auto$abc_ops_reintegrate.cc:772:reintegrate$250998.A[1]      2 246.9ms
+                                             $techmap252034$auto$ff.cc:337:slice$18802.D      6 246.4ms
+                  $techmap257943$auto$abc_ops_reintegrate.cc:772:reintegrate$250248.A[1]     74 245.9ms
+                                             $techmap252052$auto$ff.cc:337:slice$18820.D      6 245.0ms
+                                                           u_risk_gate.quantity_lot_r[4]      3 240.3ms
+                  $techmap258698$auto$abc_ops_reintegrate.cc:772:reintegrate$251107.A[1]      2 240.0ms
+                                                                 $abc$250032$aiger$o4107      1 235.1ms
+                                                                 $abc$250032$aiger$o4797      1 228.3ms
+                                    $techmap253342$abc$250032$lut$aiger250031$33672.A[3]      5 227.8ms
+                                    $techmap254063$abc$250032$lut$aiger250031$31940.A[0]      2 227.0ms
+                  $techmap257983$auto$abc_ops_reintegrate.cc:772:reintegrate$250288.A[2]     11 226.9ms
+                                                                 $abc$250032$aiger$o4731      1 225.6ms
+                                                                 $abc$250032$aiger$o5577      1 225.4ms
+                                    $techmap253229$abc$250032$lut$aiger250031$31623.A[2]    196 223.2ms
+                                                      u_risk_gate.exposure_scale_acc[16]      1 222.7ms
+                  $techmap258591$auto$abc_ops_reintegrate.cc:772:reintegrate$250999.A[1]      2 221.3ms
+                                                                 $abc$250032$aiger$o5569      1 212.3ms
+                                                                 $abc$250032$aiger$o4251      1 212.0ms
+                                                                 $abc$250032$aiger$o4272      1 208.4ms
+                                             $techmap252035$auto$ff.cc:337:slice$18803.D      6 208.1ms
+                                             $techmap252036$auto$ff.cc:337:slice$18804.D      6 206.9ms
+                  $techmap258624$auto$abc_ops_reintegrate.cc:772:reintegrate$251032.A[1]      2 206.7ms
+                  $techmap258631$auto$abc_ops_reintegrate.cc:772:reintegrate$251039.A[1]      2 206.4ms
+                                    $techmap254915$abc$250032$lut$aiger250031$32429.A[0]      2 205.8ms
+                  $techmap257943$auto$abc_ops_reintegrate.cc:772:reintegrate$250248.A[4]    261 205.8ms
+                                                           u_risk_gate.quantity_lot_r[9]      3 205.0ms
+                  $techmap255795$auto$abc_ops_reintegrate.cc:772:reintegrate$251333.A[1]      3 204.1ms
+                                                                          u_ofi.has_prev    146 202.4ms
+                                                      u_risk_gate.exposure_scale_acc[17]      1 197.2ms
+                                                                 $abc$250032$aiger$o5518      1 196.4ms
+                                                            u_risk_gate.price_tick_r[13]      3 195.7ms
+                                    $techmap255697$abc$250032$lut$aiger250031$32917.A[0]      2 195.3ms
+                  $techmap255790$auto$abc_ops_reintegrate.cc:772:reintegrate$251331.A[1]      3 183.5ms
+                                                       u_risk_gate.exposure_scale_acc[7]      1 181.2ms
+                                                                 $abc$250032$aiger$o4733      1 178.1ms
+                                    $techmap256179$abc$250032$lut$aiger250031$35476.A[1]     71 177.2ms
+                                    $techmap253248$abc$250032$lut$aiger250031$33632.A[3]    104 176.7ms
+                  $techmap258599$auto$abc_ops_reintegrate.cc:772:reintegrate$251007.A[1]      2 175.3ms
+                  $techmap258643$auto$abc_ops_reintegrate.cc:772:reintegrate$251051.A[1]      2 175.2ms
+                                                                      u_scan.bscan_shift     31 174.9ms
+                                    $techmap255380$abc$250032$lut$aiger250031$32741.A[2]      4 172.3ms
+                                    $techmap255675$abc$250032$lut$aiger250031$32904.A[0]      1 170.5ms
+                                    $techmap254226$abc$250032$lut$aiger250031$32069.A[0]      2 170.4ms
+                                          $techmap254303$abc$250032$lut$aiger$o3953.A[0]      2 170.4ms
+                                    $techmap253303$abc$250032$lut$aiger250031$33647.A[2]     52 168.7ms
+                                                      u_risk_gate.exposure_scale_acc[13]      1 168.6ms
+                  $techmap257980$auto$abc_ops_reintegrate.cc:772:reintegrate$250285.A[2]     11 167.9ms
+                                                                 $abc$250032$aiger$o4555      2 166.9ms
+                                                          u_risk_gate.quantity_lot_r[46]      3 164.7ms
+                                                                 $abc$250032$aiger$o5592      1 164.5ms
+                                                                 $abc$250032$aiger$o5580      1 162.5ms
+                                                          u_risk_gate.max_position_r[45]      2 162.4ms
+                                                                 $abc$250032$aiger$o5522      1 161.9ms
+                                                       u_risk_gate.exposure_scale_acc[8]      1 161.1ms
+                  $techmap257992$auto$abc_ops_reintegrate.cc:772:reintegrate$250297.A[4]      1 160.6ms
+                                          $techmap254044$abc$250032$lut$aiger$o5256.A[0]      6 160.1ms
+                                                                $abc$250032$aiger$o23793     32 156.4ms
+                                                                 $abc$250032$aiger$o4244      1 155.9ms
+                  $techmap258607$auto$abc_ops_reintegrate.cc:772:reintegrate$251015.A[1]      2 155.4ms
+                                    $techmap254715$abc$250032$lut$aiger250031$32309.A[0]      2 153.2ms
+                                                      u_risk_gate.exposure_scale_acc[28]      1 152.9ms
+                                    $techmap253248$abc$250032$lut$aiger250031$33632.A[4]    104 151.7ms
+                  $techmap258623$auto$abc_ops_reintegrate.cc:772:reintegrate$251031.A[1]      2 150.2ms
+                                    $techmap254832$abc$250032$lut$aiger250031$32365.A[2]      4 149.9ms
+                                          $techmap255422$abc$250032$lut$aiger$o2504.A[1]    184 149.8ms
+                                             $techmap252045$auto$ff.cc:337:slice$18813.D      6 149.0ms
+                                             $techmap252048$auto$ff.cc:337:slice$18816.D      6 147.0ms
+                                                                 $abc$250032$aiger$o5509      1 146.7ms
+                                                       u_risk_gate.exposure_scale_acc[6]      1 146.4ms
+                                                                $abc$250032$aiger$o26097     32 144.1ms
+                                                              u_risk_gate.position_r[35]      2 143.8ms
+                  $techmap255864$auto$abc_ops_reintegrate.cc:772:reintegrate$251316.A[1]      3 143.6ms
+                                         $techmap255439$abc$250032$lut$aiger$o13456.A[0]      1 141.9ms
+                  $techmap257999$auto$abc_ops_reintegrate.cc:772:reintegrate$250304.A[4]      1 141.2ms
+                  $techmap257981$auto$abc_ops_reintegrate.cc:772:reintegrate$250286.A[2]     11 140.7ms
+                  $techmap258700$auto$abc_ops_reintegrate.cc:772:reintegrate$251109.A[1]      2 140.3ms
+                  $techmap257996$auto$abc_ops_reintegrate.cc:772:reintegrate$250301.A[4]      1 139.7ms
+                                             $techmap252084$auto$ff.cc:337:slice$18852.D      4 138.2ms
+                                                                 $abc$250032$aiger$o4584      2 138.0ms
+                  $techmap258034$auto$abc_ops_reintegrate.cc:772:reintegrate$250337.A[1]      8 138.0ms
+                                                       u_risk_gate.exposure_scale_acc[0]      1 137.9ms
+                  $techmap257993$auto$abc_ops_reintegrate.cc:772:reintegrate$250298.A[4]      1 137.7ms
+                                    $techmap253242$abc$250032$lut$aiger250031$33625.A[2]     68 137.4ms
+                                                                u_ofi.prev_bid_price[42]      3 135.6ms
+                  $techmap258713$auto$abc_ops_reintegrate.cc:772:reintegrate$251122.A[1]      2 135.4ms
+                                    $techmap256328$abc$250032$lut$aiger250031$33156.A[0]      2 135.1ms
+                                                                 $abc$250032$aiger$o4886      1 134.3ms
+                                    $techmap256070$abc$250032$lut$aiger250031$33036.A[0]      2 133.7ms
+                                                                    u_risk_gate.mul_a[0]    129 133.6ms
+                                          $techmap253379$abc$250032$lut$aiger$o4988.A[2]     74 131.8ms
+                  $techmap257973$auto$abc_ops_reintegrate.cc:772:reintegrate$250278.A[2]     11 131.5ms
+                                    $techmap257037$abc$250032$lut$aiger250031$31570.A[0]      2 130.4ms
+                                                                 $abc$250032$aiger$o3954      1 130.2ms
+                                                                 $abc$250032$aiger$o5510      1 129.9ms
+                                                                 $abc$250032$aiger$o4864      1 127.1ms
+                                                                 $abc$250032$aiger$o2743      1 126.6ms
+                                                                 $abc$250032$aiger$o4260      1 124.7ms
+                                                                 $abc$250032$aiger$o5587      1 124.3ms
+                                                                $abc$250032$aiger$o25073     32 122.7ms
+                                                                $abc$250032$aiger$o25969     32 121.2ms
+                                                                u_risk_gate.stale_feed_r      4 121.1ms
+                                         $techmap254751$abc$250032$lut$aiger$o10935.A[4]     63 120.4ms
+                                                              u_risk_gate.quantity_r[15]      4 120.3ms
+                  $techmap257979$auto$abc_ops_reintegrate.cc:772:reintegrate$250284.A[2]     11 119.2ms
+                                                                 $abc$250032$aiger$o2993      1 117.8ms
+                                    $techmap256094$abc$250032$lut$aiger250031$31155.A[2]      2 117.8ms
+                  $techmap258635$auto$abc_ops_reintegrate.cc:772:reintegrate$251043.A[1]      2 117.3ms
+                                             $techmap252051$auto$ff.cc:337:slice$18819.D      6 117.0ms
+                                     $techmap257729$abc$250032$lut$not$aiger250031$750.A    106 116.4ms
+                                          $techmap253865$abc$250032$lut$aiger$o9022.A[1]      1 115.4ms
+                                    $techmap253257$abc$250032$lut$aiger250031$31593.A[1]     68 115.4ms
+                                                      u_risk_gate.exposure_scale_acc[23]      1 112.3ms
+                                             $techmap252089$auto$ff.cc:337:slice$18857.D      4 111.6ms
+                                                            u_risk_gate.price_tick_r[14]      3 111.5ms
+                                                           u_risk_gate.quantity_lot_r[5]      3 110.6ms
+                                    $techmap253385$abc$250032$lut$aiger250031$20134.A[1]     93 109.9ms
+                  $techmap258632$auto$abc_ops_reintegrate.cc:772:reintegrate$251040.A[1]      2 109.7ms
+                                             $techmap252044$auto$ff.cc:337:slice$18812.D      6 109.7ms
+                                         $techmap255734$abc$250032$lut$aiger$o13492.A[0]      1 108.9ms
+                                                                 $abc$250032$aiger$o5578      1 106.6ms
+                                          $techmap253443$abc$250032$lut$aiger$o5096.A[1]     70 105.4ms
+                                                              u_risk_gate.quantity_r[12]      4 104.7ms
+                  $techmap258052$auto$abc_ops_reintegrate.cc:772:reintegrate$250355.A[1]      8 103.2ms
+                                             $techmap252054$auto$ff.cc:337:slice$18822.D      6 103.1ms
+                  $techmap258639$auto$abc_ops_reintegrate.cc:772:reintegrate$251047.A[1]      2 102.8ms
+                                    $techmap254604$abc$250032$lut$aiger250031$26794.A[2]      1 101.9ms
+                                         $techmap254751$abc$250032$lut$aiger$o10935.A[2]     63 101.6ms
+                                    $techmap255380$abc$250032$lut$aiger250031$32741.A[3]      5 101.5ms
+                                             $techmap252092$auto$ff.cc:337:slice$18860.D      4 101.1ms
+                                    $techmap253229$abc$250032$lut$aiger250031$31623.A[1]     66 101.0ms
+                  $techmap255060$auto$abc_ops_reintegrate.cc:772:reintegrate$250895.A[1]      5 100.9ms
+                                         $techmap254751$abc$250032$lut$aiger$o10935.A[1]     63 100.7ms
+                                    $techmap253975$abc$250032$lut$aiger250031$30339.A[0]      2 100.7ms
+                                    $techmap253242$abc$250032$lut$aiger250031$33625.A[1]     66 100.6ms
+                                    $techmap256021$abc$250032$lut$aiger250031$33025.A[0]      1 99.4ms
+                                                                 $abc$250032$aiger$o1954      1 99.1ms
+                                          $techmap254930$abc$250032$lut$aiger$o3992.A[0]      2 98.6ms
+                                    $techmap254000$abc$250032$lut$aiger250031$11000.A[0]      2 98.1ms
+                                    $techmap253303$abc$250032$lut$aiger250031$33647.A[1]     36 97.3ms
+                                    $techmap255716$abc$250032$lut$aiger250031$31082.A[1]      1 97.3ms
+                  $techmap257986$auto$abc_ops_reintegrate.cc:772:reintegrate$250291.A[2]     11 97.2ms
+                                          $techmap254343$abc$250032$lut$aiger$o3952.A[1]      1 97.0ms
+                                                           u_risk_gate.quantity_lot_r[3]      3 97.0ms
+                  $techmap255779$auto$abc_ops_reintegrate.cc:772:reintegrate$251329.A[1]      2 95.5ms
+                                    $techmap253323$abc$250032$lut$aiger250031$30232.A[2]     11 95.5ms
+                                    $techmap254099$abc$250032$lut$aiger250031$30405.A[3]      1 94.8ms
+                                                          u_risk_gate.max_position_r[15]      2 94.6ms
+                                          $techmap256233$abc$250032$lut$aiger$o5571.A[2]      4 93.8ms
+                                                                u_ofi.prev_ask_price[20]      3 93.7ms
+                                                                 $abc$250032$aiger$o3165      1 93.5ms
+                                                                 $abc$250032$aiger$o4632      1 92.5ms
+                                         $techmap254751$abc$250032$lut$aiger$o10935.A[3]     64 92.5ms
+                                                      u_risk_gate.exposure_scale_acc[22]      1 90.6ms
+                                          $techmap254103$abc$250032$lut$aiger$o5255.A[0]      6 90.3ms
+                  $techmap257744$auto$abc_ops_reintegrate.cc:772:reintegrate$250049.A[3]     64 90.2ms
+                                                                 $abc$250032$aiger$o4642      1 90.2ms
+                                                                u_ofi.prev_ask_price[19]      3 89.8ms
+                                    $techmap256927$abc$250032$lut$aiger250031$33512.A[0]      1 89.4ms
+                                    $techmap253239$abc$250032$lut$aiger250031$31624.A[1]     65 89.3ms
+                                    $techmap255008$abc$250032$lut$aiger250031$32497.A[2]      4 89.0ms
+                                                              u_risk_gate.quantity_r[37]      4 88.6ms
+                                          $techmap254343$abc$250032$lut$aiger$o3952.A[0]      2 88.5ms
+                                          $techmap254930$abc$250032$lut$aiger$o3992.A[2]      2 88.4ms
+                                                                        u_fixed_mul.busy    141 88.3ms
+                                                                 $abc$250032$aiger$o4589      1 88.1ms
+                                    $techmap253451$abc$250032$lut$aiger250031$30210.A[1]      1 88.1ms
+                  $techmap258604$auto$abc_ops_reintegrate.cc:772:reintegrate$251012.A[1]      2 87.7ms
+                  $techmap258714$auto$abc_ops_reintegrate.cc:772:reintegrate$251123.A[1]      2 87.4ms
+                                             $techmap252056$auto$ff.cc:337:slice$18824.D      6 87.0ms
+                                                          u_risk_gate.quantity_lot_r[42]      3 87.0ms
+                                                                         $PACKER_VCC_NET   4045 86.8ms
+                  $techmap258708$auto$abc_ops_reintegrate.cc:772:reintegrate$251117.A[1]      2 86.8ms
+                                                                 $abc$250032$aiger$o4611      1 85.0ms
+                                                                $abc$250032$aiger$o24177     32 84.6ms
+                  $techmap257998$auto$abc_ops_reintegrate.cc:772:reintegrate$250303.A[4]      1 83.9ms
+                                                      u_risk_gate.exposure_scale_acc[11]      1 83.5ms
+                  $techmap256318$auto$abc_ops_reintegrate.cc:772:reintegrate$250859.A[0]      4 83.5ms
+                                                                 $abc$250032$aiger$o4264      1 83.2ms
+                                                                 $abc$250032$aiger$o4736      2 82.8ms
+                                                                 $abc$250032$aiger$o4252      1 82.7ms
+                                                                $abc$250032$aiger$o10000    184 82.5ms
+                                                      u_risk_gate.exposure_scale_acc[10]      1 82.2ms
+                                    $techmap253325$abc$250032$lut$aiger250031$33663.A[1]     30 82.2ms
+                                         $techmap256217$abc$250032$lut$aiger$o21346.A[0]    106 82.2ms
+                                    $techmap256277$abc$250032$lut$aiger250031$33126.A[2]      4 82.1ms
+                                                              u_risk_gate.exposure_r[38]      2 82.1ms
+                                                                $abc$250032$aiger$o21382     32 81.4ms
+                  $techmap255681$auto$abc_ops_reintegrate.cc:772:reintegrate$251516.A[0]     84 81.1ms
+                                                                 $abc$250032$aiger$o4622      1 81.0ms
+                                                           u_risk_gate.quantity_lot_r[7]      3 80.6ms
+                  $techmap257737$auto$abc_ops_reintegrate.cc:772:reintegrate$250039.A[1]     70 80.4ms
+                  $techmap258622$auto$abc_ops_reintegrate.cc:772:reintegrate$251030.A[1]      2 79.7ms
+                                                                $abc$250032$aiger$o22513     32 79.5ms
+                                         $techmap254017$abc$250032$lut$aiger$o11069.A[0]     65 79.3ms
+                                    $techmap255344$abc$250032$lut$aiger250031$18495.A[0]      2 79.1ms
+                  $techmap258325$auto$abc_ops_reintegrate.cc:772:reintegrate$250665.A[5]      2 79.0ms
+                  $techmap258601$auto$abc_ops_reintegrate.cc:772:reintegrate$251009.A[1]      2 78.2ms
+                                          $techmap253626$abc$250032$lut$aiger$o5223.A[0]      6 77.8ms
+                                    $techmap254844$abc$250032$lut$aiger250031$32368.A[0]      4 77.1ms
+                                                      u_risk_gate.exposure_scale_acc[19]      1 76.3ms
+                                                                   u_ofi.prev_bid_qty[9]      1 76.1ms
+                                                                $abc$250032$aiger$o21098     32 75.3ms
+                                                                $abc$250032$aiger$o24817     32 74.8ms
+                                    $techmap256772$abc$250032$lut$aiger250031$31439.A[0]      2 74.7ms
+                  $techmap257976$auto$abc_ops_reintegrate.cc:772:reintegrate$250281.A[2]     11 74.5ms
+                  $techmap258617$auto$abc_ops_reintegrate.cc:772:reintegrate$251025.A[1]      2 74.3ms
+                                                               u_risk_gate.kill_switch_r      4 72.9ms
+                  $techmap258719$auto$abc_ops_reintegrate.cc:772:reintegrate$251128.A[1]      2 72.6ms
+                                    $techmap254648$abc$250032$lut$aiger250031$32280.A[5]      4 72.5ms
+                                          $techmap253864$abc$250032$lut$aiger$o9026.A[1]      1 72.4ms
+                                             $techmap251947$auto$ff.cc:337:slice$18688.D     32 72.0ms
+                  $techmap257994$auto$abc_ops_reintegrate.cc:772:reintegrate$250299.A[4]      1 71.8ms
+                                          $techmap253895$abc$250032$lut$aiger$o9090.A[1]      1 70.7ms
+                                         $techmap254843$abc$250032$lut$aiger$o19693.A[1]      7 70.1ms
+                                                                $abc$250032$aiger$o25841     32 69.9ms
+                                                                 $abc$250032$aiger$o5581      1 69.8ms
+                  $techmap258073$auto$abc_ops_reintegrate.cc:772:reintegrate$250378.A[1]    140 69.7ms
+                  $techmap258008$auto$abc_ops_reintegrate.cc:772:reintegrate$250311.A[2]     73 69.4ms
+                                    $techmap255127$abc$250032$lut$aiger250031$30855.A[2]      2 68.9ms
+                                                          u_risk_gate.max_position_r[42]      2 68.8ms
+                                                          u_risk_gate.quantity_lot_r[62]      3 68.4ms
+                                                          u_risk_gate.quantity_lot_r[45]      3 68.4ms
+                                                      u_risk_gate.exposure_scale_acc[26]      1 68.3ms
+                  $techmap258053$auto$abc_ops_reintegrate.cc:772:reintegrate$250356.A[1]     10 68.2ms
+                                          $techmap254127$abc$250032$lut$aiger$o5253.A[0]      6 68.2ms
+                  $techmap258021$auto$abc_ops_reintegrate.cc:772:reintegrate$250324.A[1]     10 68.2ms
+                                    $techmap253289$abc$250032$lut$aiger250031$33643.A[0]      1 68.0ms
+                                                                 $abc$250032$aiger$o2994      1 67.6ms
+                                          $techmap254303$abc$250032$lut$aiger$o3953.A[1]      1 67.2ms
+                                                                 $abc$250032$aiger$o4640      1 66.5ms
+                                                                 $abc$250032$aiger$o4801      2 66.2ms
+                                                                             ofi_acc[63]      6 66.2ms
+                                                                 $abc$250032$aiger$o4896      1 66.1ms
+                                         $techmap256159$abc$250032$lut$aiger$o21098.A[3]     16 65.8ms
+                  $techmap258621$auto$abc_ops_reintegrate.cc:772:reintegrate$251029.A[1]      2 65.8ms
+                                                                $abc$250032$aiger$o25585     32 65.7ms
+                  $techmap257991$auto$abc_ops_reintegrate.cc:772:reintegrate$250296.A[4]      1 65.5ms
+                                    $techmap254068$abc$250032$lut$aiger250031$30389.A[4]      6 65.5ms
+                                          $techmap253887$abc$250032$lut$aiger$o9018.A[1]      1 65.3ms
+                                          $techmap253856$abc$250032$lut$aiger$o9074.A[1]      1 65.2ms
+                                                                   u_ofi.prev_bid_qty[7]      1 65.2ms
+                                                            u_risk_gate.price_tick_r[12]      3 64.9ms
+                                             $techmap251945$auto$ff.cc:337:slice$18687.D     32 64.2ms
+                  $techmap258638$auto$abc_ops_reintegrate.cc:772:reintegrate$251046.A[1]      2 64.2ms
+                                                                 $abc$250032$aiger$o4267      1 63.4ms
+                  $techmap257981$auto$abc_ops_reintegrate.cc:772:reintegrate$250286.A[4]      1 63.3ms
+                                                                 $abc$250032$aiger$o4268      1 63.3ms
+                                             $techmap252058$auto$ff.cc:337:slice$18826.D      6 63.2ms
+                                                          u_risk_gate.quantity_lot_r[48]      3 62.7ms
+                                    $techmap254492$abc$250032$lut$aiger250031$30577.A[1]      1 62.3ms
+                                                                 $abc$250032$aiger$o4873      1 62.2ms
+                                             $techmap251957$auto$ff.cc:337:slice$18693.D     32 61.4ms
+                                          $techmap253230$abc$250032$lut$aiger$o9486.A[1]     64 60.9ms
+                                                          u_risk_gate.quantity_lot_r[22]      3 60.9ms
+                                    $techmap253490$abc$250032$lut$aiger250031$30230.A[0]      1 60.9ms
+                                          $techmap254506$abc$250032$lut$aiger$o4926.A[0]      7 60.6ms
+                                         $techmap256161$abc$250032$lut$aiger$o21336.A[1]    324 60.6ms
+                                                          u_risk_gate.quantity_lot_r[49]      3 60.5ms
+                  $techmap258605$auto$abc_ops_reintegrate.cc:772:reintegrate$251013.A[1]      2 60.4ms
+                  $techmap258918$auto$abc_ops_reintegrate.cc:772:reintegrate$251457.A[1]     64 60.2ms
+                  $techmap258627$auto$abc_ops_reintegrate.cc:772:reintegrate$251035.A[1]      2 59.9ms
+                                    $techmap256515$abc$250032$lut$aiger250031$33266.A[0]      2 59.6ms
+                                                              u_risk_gate.quantity_r[40]      4 59.5ms
+                  $techmap254372$auto$abc_ops_reintegrate.cc:772:reintegrate$251393.A[1]      2 59.5ms
+                                                              u_risk_gate.position_r[36]      2 59.2ms
+                                                                u_ofi.prev_ask_price[21]      3 58.9ms
+                                    $techmap256535$abc$250032$lut$aiger250031$33281.A[0]      1 58.8ms
+                  $techmap258614$auto$abc_ops_reintegrate.cc:772:reintegrate$251022.A[1]      2 58.7ms
+                                    $techmap253277$abc$250032$lut$aiger250031$33576.A[4]      6 58.6ms
+                                                                $abc$250032$aiger$o23025     32 58.6ms
+                                                                 $abc$250032$aiger$o3051      1 58.5ms
+                                    $techmap253333$abc$250032$lut$aiger250031$31656.A[4]      5 58.5ms
+                  $techmap258035$auto$abc_ops_reintegrate.cc:772:reintegrate$250338.A[1]     10 58.4ms
+                                                                 $abc$250032$aiger$o3166      1 58.1ms
+                                    $techmap254719$abc$250032$lut$aiger250031$30661.A[0]      1 57.8ms
+                                             $techmap251921$auto$ff.cc:337:slice$18675.D     32 57.6ms
+                                                                  u_ofi.prev_ask_qty[24]      1 57.6ms
+                                                             u_risk_gate.price_tick_r[3]      3 57.5ms
+                  $techmap258612$auto$abc_ops_reintegrate.cc:772:reintegrate$251020.A[1]      2 57.3ms
+                                          $techmap253791$abc$250032$lut$aiger$o9266.A[2]     66 57.0ms
+                                                                 $abc$250032$aiger$o5589      1 56.4ms
+                                    $techmap254191$abc$250032$lut$aiger250031$30457.A[1]      1 56.0ms
+                                    $techmap253283$abc$250032$lut$aiger250031$33636.A[0]     41 55.7ms
+                                                                 $abc$250032$aiger$o4248      1 55.7ms
+                                    $techmap253530$abc$250032$lut$aiger250031$33789.A[2]     11 55.7ms
+                                          $techmap253852$abc$250032$lut$aiger$o9046.A[1]      1 55.3ms
+                                         $techmap254509$abc$250032$lut$aiger$o13013.A[1]      6 54.8ms
+                                                                  u_ofi.prev_ask_qty[12]      1 54.5ms
+                                                                 $abc$250032$aiger$o5588      1 54.3ms
+                  $techmap257977$auto$abc_ops_reintegrate.cc:772:reintegrate$250282.A[2]     11 54.3ms
+                                                                 $abc$250032$aiger$o4254      1 54.2ms
+                                                                u_ofi.prev_bid_price[28]      3 54.1ms
+                                                                 $abc$250032$aiger$o4283      1 54.0ms
+                  $techmap255894$auto$abc_ops_reintegrate.cc:772:reintegrate$251326.A[1]      2 53.8ms
+                                                                 $abc$250032$aiger$o4029      1 53.6ms
+                                                            u_risk_gate.price_tick_r[10]      3 53.6ms
+                                    $techmap253342$abc$250032$lut$aiger250031$33672.A[2]      4 53.2ms
+                  $techmap257989$auto$abc_ops_reintegrate.cc:772:reintegrate$250294.A[4]      1 52.9ms
+                                          $techmap253522$abc$250032$lut$aiger$o4767.A[5]      7 52.9ms
+                                                                  u_ofi.prev_bid_qty[15]      1 52.7ms
+                                    $techmap255206$abc$250032$lut$aiger250031$30889.A[2]      1 52.7ms
+                  $techmap257993$auto$abc_ops_reintegrate.cc:772:reintegrate$250298.A[2]     11 52.5ms
+                                                                 $abc$250032$aiger$o5598      1 52.5ms
+                                             $techmap251925$auto$ff.cc:337:slice$18677.D     32 52.4ms
+                  $techmap255938$auto$abc_ops_reintegrate.cc:772:reintegrate$251305.A[1]      2 52.2ms
+                                          $techmap254862$abc$250032$lut$aiger$o5584.A[4]      3 52.0ms
+                                          $techmap253717$abc$250032$lut$aiger$o9294.A[1]      1 51.5ms
+                                                      u_risk_gate.exposure_scale_acc[18]      1 51.5ms
+                  $techmap257992$auto$abc_ops_reintegrate.cc:772:reintegrate$250297.A[2]     11 51.5ms
+                                                                 $abc$250032$aiger$o4621      1 51.0ms
+                  $techmap257946$auto$abc_ops_reintegrate.cc:772:reintegrate$250251.A[2]     12 50.8ms
+                                             $techmap252049$auto$ff.cc:337:slice$18817.D      6 50.7ms
+                  $techmap258015$auto$abc_ops_reintegrate.cc:772:reintegrate$250318.A[1]     10 50.3ms
+                                             $techmap251949$auto$ff.cc:337:slice$18689.D     32 50.3ms
+                                                                 $abc$250032$aiger$o5574      1 50.2ms
+                                          $techmap253482$abc$250032$lut$aiger$o4704.A[4]      7 50.1ms
+                  $techmap258598$auto$abc_ops_reintegrate.cc:772:reintegrate$251006.A[1]      2 50.1ms
+                  $techmap258633$auto$abc_ops_reintegrate.cc:772:reintegrate$251041.A[1]      2 49.7ms
+                                                       u_risk_gate.exposure_scale_acc[4]      1 49.6ms
+                  $techmap257978$auto$abc_ops_reintegrate.cc:772:reintegrate$250283.A[2]     11 49.4ms
+                                             $techmap251919$auto$ff.cc:337:slice$18674.D     33 49.4ms
+                                                           u_risk_gate.max_position_r[6]      2 49.4ms
+                                          $techmap253428$abc$250032$lut$aiger$o5226.A[0]      6 49.1ms
+                                                                 $abc$250032$aiger$o4269      1 49.0ms
+                                    $techmap255296$abc$250032$lut$aiger250031$30923.A[0]      2 48.9ms
+                                    $techmap256312$abc$250032$lut$aiger250031$31224.A[0]      2 48.9ms
+                                    $techmap253342$abc$250032$lut$aiger250031$33672.A[4]      4 48.4ms
+                                                                 $abc$250032$aiger$o4579      1 48.4ms
+                                                               u_risk_gate.quantity_r[1]      4 48.2ms
+                                    $techmap256483$abc$250032$lut$aiger250031$20306.A[4]      2 48.0ms
+                  $techmap258026$auto$abc_ops_reintegrate.cc:772:reintegrate$250329.A[1]     10 48.0ms
+                  $techmap258609$auto$abc_ops_reintegrate.cc:772:reintegrate$251017.A[1]      2 48.0ms
+                                    $techmap253317$abc$250032$lut$aiger250031$33658.A[1]     16 48.0ms
+                                                      u_risk_gate.notional_scale_acc[27]      1 47.9ms
+                                                                 $abc$250032$aiger$o4895      1 47.7ms
+                                                                u_ofi.prev_ask_price[45]      3 47.6ms
+                  $techmap256315$auto$abc_ops_reintegrate.cc:772:reintegrate$250858.A[0]      4 47.4ms
+                                                              u_risk_gate.quantity_r[10]      4 47.2ms
+                                             $techmap251965$auto$ff.cc:337:slice$18697.D     32 46.8ms
+                                                                  u_ofi.prev_bid_qty[30]      1 46.8ms
+                                                                u_ofi.prev_ask_price[44]      3 46.7ms
+                                                                   u_ofi.prev_bid_qty[0]      1 46.4ms
+                                                                    u_scan.bscan_capture     35 46.4ms
+                  $techmap257997$auto$abc_ops_reintegrate.cc:772:reintegrate$250302.A[4]      1 46.3ms
+                                          $techmap253695$abc$250032$lut$aiger$o9302.A[1]      1 46.2ms
+                  $techmap258029$auto$abc_ops_reintegrate.cc:772:reintegrate$250332.A[1]     10 46.2ms
+                                          $techmap253506$abc$250032$lut$aiger$o4673.A[1]     13 46.0ms
+                                          $techmap253797$abc$250032$lut$aiger$o9262.A[1]     65 46.0ms
+                                                                 $abc$250032$aiger$o4866      1 45.9ms
+                                          $techmap253898$abc$250032$lut$aiger$o9066.A[1]      1 45.8ms
+                                                                 $abc$250032$aiger$o2733      1 45.8ms
+                                                                   u_ofi.prev_ask_qty[7]      1 45.7ms
+                  $techmap258047$auto$abc_ops_reintegrate.cc:772:reintegrate$250350.A[1]     10 45.6ms
+                  $techmap258830$auto$abc_ops_reintegrate.cc:772:reintegrate$251240.A[1]      2 45.5ms
+                                                                   u_ofi.prev_bid_qty[1]      1 45.5ms
+                  $techmap256319$auto$abc_ops_reintegrate.cc:772:reintegrate$250860.A[1]      5 45.4ms
+                  $techmap257962$auto$abc_ops_reintegrate.cc:772:reintegrate$250267.A[2]     11 45.3ms
+                                                                      u_scan.bscan_reset     34 45.3ms
+                                    $techmap253518$abc$250032$lut$aiger250031$33781.A[0]      1 44.8ms
+                                                          u_risk_gate.max_position_r[40]      2 44.7ms
+                                             $techmap251927$auto$ff.cc:337:slice$18678.D     32 44.5ms
+                                    $techmap254873$abc$250032$lut$aiger250031$26834.A[4]      2 44.5ms
+                                             $techmap251963$auto$ff.cc:337:slice$18696.D     32 44.4ms
+                                                                 $abc$250032$aiger$o4704      2 44.3ms
+                                                                 $abc$250032$aiger$o4273      1 44.2ms
+                  $techmap258863$auto$abc_ops_reintegrate.cc:772:reintegrate$251402.A[1]     64 44.2ms
+                  $techmap257995$auto$abc_ops_reintegrate.cc:772:reintegrate$250300.A[4]      1 44.1ms
+                                    $techmap253273$abc$250032$lut$aiger250031$33553.A[3]      4 43.9ms
+                                                                    u_microprice.rem[50]      4 43.9ms
+                                                                 $abc$250032$aiger$o4239      1 43.8ms
+                                    $techmap254873$abc$250032$lut$aiger250031$26834.A[3]      3 43.7ms
+                                             $techmap251951$auto$ff.cc:337:slice$18690.D     32 43.6ms
+                                             $techmap251955$auto$ff.cc:337:slice$18692.D     32 43.6ms
+                                                       u_risk_gate.exposure_scale_acc[5]      1 43.5ms
+                                          $techmap253477$abc$250032$lut$aiger$o5374.A[0]      6 43.5ms
+                                          $techmap253618$abc$250032$lut$aiger$o5225.A[0]      6 43.4ms
+                  $techmap258002$auto$abc_ops_reintegrate.cc:772:reintegrate$250307.A[4]      1 43.4ms
+                                             $techmap251899$auto$ff.cc:337:slice$18658.D     34 43.4ms
+                                         $techmap255504$abc$250032$lut$aiger$o13464.A[0]      1 43.3ms
+                                    $techmap253256$abc$250032$lut$aiger250031$31590.A[0]      1 43.3ms
+                                                              u_risk_gate.quantity_r[13]      4 43.2ms
+                  $techmap258433$auto$abc_ops_reintegrate.cc:772:reintegrate$250771.A[5]      2 43.2ms
+                                          $techmap253441$abc$250032$lut$aiger$o5075.A[0]      6 43.1ms
+                                                                     u_fixed_mul.mult[0]    129 43.0ms
+                                                      u_risk_gate.exposure_scale_acc[21]      1 42.9ms
+                  $techmap258036$auto$abc_ops_reintegrate.cc:772:reintegrate$250339.A[1]     10 42.9ms
+                                                         u_risk_gate.max_order_qty_r[41]      2 42.8ms
+                                                                 $abc$250032$aiger$o4833      1 42.7ms
+                                                                 $abc$250032$aiger$o3951      1 42.7ms
+                                                                  u_ofi.prev_bid_qty[21]      1 42.5ms
+                  $techmap257987$auto$abc_ops_reintegrate.cc:772:reintegrate$250292.A[4]      1 42.4ms
+                                                                u_ofi.prev_bid_price[26]      3 42.4ms
+                                         $techmap254836$abc$250032$lut$aiger$o19689.A[1]      7 42.3ms
+                                                      u_risk_gate.exposure_scale_acc[20]      1 42.0ms
+                                                                u_microprice.q_shift[29]      3 41.9ms
+                                                                 $abc$250032$aiger$o4247      1 41.8ms
+                                                            u_risk_gate.price_tick_r[39]      3 41.8ms
+                                                           u_risk_gate.max_exposure_r[0]      2 41.8ms
+                                             $techmap251933$auto$ff.cc:337:slice$18681.D     32 41.7ms
+                  $techmap255775$auto$abc_ops_reintegrate.cc:772:reintegrate$251327.A[1]      3 41.4ms
+                                                                $abc$250032$aiger$o10981    125 41.3ms
+                  $techmap258723$auto$abc_ops_reintegrate.cc:772:reintegrate$251132.A[1]      2 41.2ms
+                                                                  u_ofi.prev_bid_qty[38]      1 41.1ms
+                                    $techmap255380$abc$250032$lut$aiger250031$32741.A[4]      5 41.1ms
+                                                            u_risk_gate.price_tick_r[41]      3 40.7ms
+                  $techmap258024$auto$abc_ops_reintegrate.cc:772:reintegrate$250327.A[1]     10 40.5ms
+                                          $techmap253835$abc$250032$lut$aiger$o9014.A[2]     67 40.5ms
+                  $techmap258814$auto$abc_ops_reintegrate.cc:772:reintegrate$251224.A[1]      2 40.3ms
+                  $techmap258317$auto$abc_ops_reintegrate.cc:772:reintegrate$250657.A[5]      2 40.2ms
+                                                                 $abc$250032$aiger$o2247      1 40.1ms
+                  $techmap258443$auto$abc_ops_reintegrate.cc:772:reintegrate$250780.A[5]      2 40.0ms
+                                             $techmap251959$auto$ff.cc:337:slice$18694.D     32 40.0ms
+                                                                   u_ofi.prev_bid_qty[2]      1 39.8ms
+                                         $techmap254924$abc$250032$lut$aiger$o15439.A[0]     10 39.8ms
+                  $techmap257995$auto$abc_ops_reintegrate.cc:772:reintegrate$250300.A[2]     11 39.6ms
+                                                                   u_ofi.prev_bid_qty[5]      1 39.6ms
+                                                      u_risk_gate.notional_scale_acc[19]      1 39.6ms
+                  $techmap257945$auto$abc_ops_reintegrate.cc:772:reintegrate$250250.A[2]     12 39.5ms
+                                                                $abc$250032$aiger$o25457     32 39.5ms
+                                                       u_risk_gate.notional_scale_acc[0]      1 39.4ms
+                                             $techmap251931$auto$ff.cc:337:slice$18680.D     32 39.4ms
+                                                                  u_risk_gate.side_buy_r     65 39.2ms
+                                    $techmap254000$abc$250032$lut$aiger250031$11000.A[2]      2 39.1ms
+                                                                 $abc$250032$aiger$o4263      1 38.9ms
+                  $techmap256319$auto$abc_ops_reintegrate.cc:772:reintegrate$250860.A[0]      4 38.7ms
+                  $techmap258838$auto$abc_ops_reintegrate.cc:772:reintegrate$251248.A[1]      2 38.5ms
+                  $techmap258032$auto$abc_ops_reintegrate.cc:772:reintegrate$250335.A[1]     10 38.4ms
+                                          $techmap254706$abc$250032$lut$aiger$o5582.A[5]      3 38.4ms
+                                    $techmap255509$abc$250032$lut$aiger250031$32812.A[0]      4 38.3ms
+                                             $techmap252087$auto$ff.cc:337:slice$18855.D      4 38.3ms
+                                          $techmap253893$abc$250032$lut$aiger$o9042.A[1]      1 38.3ms
+                                          $techmap253687$abc$250032$lut$aiger$o9306.A[1]      1 37.9ms
+                                                                   u_ofi.prev_bid_qty[8]      1 37.7ms
+                                                                 $abc$250032$aiger$o4629      1 37.6ms
+                                                                   u_ofi.prev_ask_qty[6]      1 37.4ms
+                                         $techmap255920$abc$250032$lut$aiger$o13504.A[0]      1 37.3ms
+                                                                  u_ofi.prev_bid_qty[10]      1 37.3ms
+                                             $techmap251943$auto$ff.cc:337:slice$18686.D     32 37.1ms
+                                                                 $abc$250032$aiger$o4885      1 36.9ms
+                                                               u_risk_gate.quantity_r[0]      6 36.9ms
+                                                                 $abc$250032$aiger$o4162      1 36.8ms
+                                    $techmap256867$abc$250032$lut$aiger250031$31491.A[1]      2 36.7ms
+                                                         u_risk_gate.max_order_qty_r[47]      2 36.7ms
+                                                                   u_ofi.prev_ask_qty[5]      1 36.5ms
+                                                                $abc$250032$aiger$o25329     32 36.5ms
+                                                                u_ofi.prev_bid_price[40]      3 36.4ms
+                                    $techmap256715$abc$250032$lut$aiger250031$33386.A[0]      1 36.3ms
+                  $techmap254454$auto$abc_ops_reintegrate.cc:772:reintegrate$251379.A[1]      3 36.2ms
+                                                                 $abc$250032$aiger$o4894      1 36.2ms
+                                                                   u_ofi.prev_ask_qty[1]      1 36.1ms
+                  $techmap258636$auto$abc_ops_reintegrate.cc:772:reintegrate$251044.A[1]      2 36.1ms
+                                         $techmap255404$abc$250032$lut$aiger$o13452.A[0]      1 36.1ms
+                                         $techmap253631$abc$250032$lut$aiger$o12729.A[1]      5 36.0ms
+                                    $techmap254874$abc$250032$lut$aiger250031$32388.A[2]      2 35.9ms
+                                                                $abc$250032$aiger$o10479      7 35.7ms
+                                                                 $abc$250032$aiger$o4702      2 35.7ms
+                  $techmap257969$auto$abc_ops_reintegrate.cc:772:reintegrate$250274.A[2]     11 35.7ms
+                                             $techmap252055$auto$ff.cc:337:slice$18823.D      6 35.7ms
+                                             $techmap251917$auto$ff.cc:337:slice$18673.D     32 35.6ms
+                                          $techmap253672$abc$250032$lut$aiger$o4987.A[1]      7 35.5ms
+                                          $techmap256233$abc$250032$lut$aiger$o5571.A[3]      3 35.4ms
+                  $techmap258977$auto$abc_ops_reintegrate.cc:772:reintegrate$251517.A[2]      3 35.4ms
+                                    $techmap254605$abc$250032$lut$aiger250031$32257.A[4]      6 35.3ms
+                                                                 $abc$250032$aiger$o1953      1 35.3ms
+                                    $techmap254559$abc$250032$lut$aiger250031$30610.A[0]      2 35.3ms
+                  $techmap258000$auto$abc_ops_reintegrate.cc:772:reintegrate$250305.A[4]      1 35.2ms
+                                             $techmap251905$auto$ff.cc:337:slice$18661.D     34 35.2ms
+                                    $techmap253355$abc$250032$lut$aiger250031$31667.A[2]      2 35.2ms
+                                                                $abc$250032$aiger$o10900      4 35.2ms
+                                    $techmap253318$abc$250032$lut$aiger250031$30158.A[4]      1 35.0ms
+                  $techmap258630$auto$abc_ops_reintegrate.cc:772:reintegrate$251038.A[1]      2 34.9ms
+                                    $techmap254445$abc$250032$lut$aiger250031$30568.A[0]      1 34.9ms
+                                                              u_microprice.dividend[128]      6 34.9ms
+                                                                 $abc$250032$aiger$o4904      1 34.8ms
+                                          $techmap253366$abc$250032$lut$aiger$o4876.A[4]      7 34.6ms
+                  $techmap257944$auto$abc_ops_reintegrate.cc:772:reintegrate$250249.A[2]     12 34.6ms
+                                    $techmap255500$abc$250032$lut$aiger250031$32809.A[3]      4 34.6ms
+                                    $techmap253669$abc$250032$lut$aiger250031$23856.A[2]      2 34.4ms
+                  $techmap255060$auto$abc_ops_reintegrate.cc:772:reintegrate$250895.A[0]      5 34.4ms
+                                         $techmap254707$abc$250032$lut$aiger$o13073.A[1]      6 34.4ms
+                  $techmap258037$auto$abc_ops_reintegrate.cc:772:reintegrate$250340.A[1]      8 34.3ms
+                  $techmap254392$auto$abc_ops_reintegrate.cc:772:reintegrate$251399.A[1]      2 34.3ms
+                  $techmap258020$auto$abc_ops_reintegrate.cc:772:reintegrate$250323.A[1]     10 34.2ms
+                                             $techmap251923$auto$ff.cc:337:slice$18676.D     32 34.1ms
+                                                                 $abc$250032$aiger$o4151      1 34.1ms
+                                             $techmap251935$auto$ff.cc:337:slice$18682.D     32 34.0ms
+                  $techmap257987$auto$abc_ops_reintegrate.cc:772:reintegrate$250292.A[2]     11 33.9ms
+                  $techmap255856$auto$abc_ops_reintegrate.cc:772:reintegrate$250892.A[1]      5 33.9ms
+                                                                   u_ofi.prev_ask_qty[9]      1 33.9ms
+                  $techmap258734$auto$abc_ops_reintegrate.cc:772:reintegrate$251143.A[1]      2 33.8ms
+                  $techmap257943$auto$abc_ops_reintegrate.cc:772:reintegrate$250248.A[2]     12 33.7ms
+                                                                 $abc$250032$aiger$o5593      1 33.7ms
+                  $techmap255856$auto$abc_ops_reintegrate.cc:772:reintegrate$250892.A[0]      4 33.6ms
+                  $techmap258041$auto$abc_ops_reintegrate.cc:772:reintegrate$250344.A[1]     10 33.5ms
+                  $techmap255805$auto$abc_ops_reintegrate.cc:772:reintegrate$251337.A[1]      2 33.5ms
+                                                                         u_fixed_mul.neg     66 33.4ms
+                                         $techmap253668$abc$250032$lut$aiger$o12741.A[1]      5 33.4ms
+                  $techmap258611$auto$abc_ops_reintegrate.cc:772:reintegrate$251019.A[1]      2 33.4ms
+                                                                 $abc$250032$aiger$o4903      1 33.4ms
+                                                                u_microprice.q_shift[17]      3 33.3ms
+                                    $techmap254534$abc$250032$lut$aiger250031$30600.A[3]      1 33.2ms
+                                                                $abc$250032$aiger$o23665     32 33.1ms
+                                             $techmap251941$auto$ff.cc:337:slice$18685.D     32 33.1ms
+                                             $techmap251915$auto$ff.cc:337:slice$18672.D     32 32.9ms
+                  $techmap258018$auto$abc_ops_reintegrate.cc:772:reintegrate$250321.A[1]     10 32.8ms
+                                    $techmap255275$abc$250032$lut$aiger250031$30920.A[0]      2 32.8ms
+                                                           u_risk_gate.quantity_lot_r[6]      3 32.7ms
+                  $techmap257979$auto$abc_ops_reintegrate.cc:772:reintegrate$250284.A[4]      1 32.6ms
+                                    $techmap254292$abc$250032$lut$aiger250031$32115.A[4]      5 32.5ms
+                                          $techmap253850$abc$250032$lut$aiger$o9058.A[1]      1 32.5ms
+                                                               u_risk_gate.quantity_r[3]      4 32.4ms
+                                    $techmap253712$abc$250032$lut$aiger250031$31828.A[2]      1 32.3ms
+                  $techmap256318$auto$abc_ops_reintegrate.cc:772:reintegrate$250859.A[1]      5 32.2ms
+                  $techmap258042$auto$abc_ops_reintegrate.cc:772:reintegrate$250345.A[1]     10 32.1ms
+                                             $techmap251939$auto$ff.cc:337:slice$18684.D     32 32.1ms
+                                    $techmap256546$abc$250032$lut$aiger250031$31328.A[1]      1 32.1ms
+                                             $techmap251937$auto$ff.cc:337:slice$18683.D     32 32.0ms
+                  $techmap258030$auto$abc_ops_reintegrate.cc:772:reintegrate$250333.A[1]     10 31.5ms
+                                                                  u_ofi.prev_bid_qty[12]      1 31.4ms
+                  $techmap258045$auto$abc_ops_reintegrate.cc:772:reintegrate$250348.A[1]     10 31.3ms
+                                          $techmap253366$abc$250032$lut$aiger$o4876.A[3]      7 31.3ms
+                  $techmap258011$auto$abc_ops_reintegrate.cc:772:reintegrate$250314.A[1]     10 31.3ms
+                                    $techmap255071$abc$250032$lut$aiger250031$30826.A[0]      2 31.3ms
+                                                                  u_ofi.prev_bid_qty[29]      1 31.3ms
+                                                                 $abc$250032$aiger$o5537      1 31.2ms
+                                          $techmap253857$abc$250032$lut$aiger$o9070.A[1]      1 31.1ms
+                                          $techmap253448$abc$250032$lut$aiger$o5074.A[0]      6 31.0ms
+                                                                  u_ofi.prev_bid_qty[17]      1 31.0ms
+                                                                   u_ofi.prev_bid_qty[3]      1 31.0ms
+                  $techmap258730$auto$abc_ops_reintegrate.cc:772:reintegrate$251139.A[1]      2 31.0ms
+                                    $techmap254292$abc$250032$lut$aiger250031$32115.A[3]      4 30.8ms
+                                         $techmap254955$abc$250032$lut$aiger$o15446.A[3]     64 30.7ms
+                                                                 $abc$250032$aiger$o4581      1 30.7ms
+                                                                            risk_code[1]      1 30.7ms
+                                    $techmap254500$abc$250032$lut$aiger250031$26782.A[2]      3 30.6ms
+                  $techmap255967$auto$abc_ops_reintegrate.cc:772:reintegrate$250874.A[0]      4 30.5ms
+                                             $techmap251953$auto$ff.cc:337:slice$18691.D     32 30.3ms
+                                    $techmap255904$abc$250032$lut$aiger250031$32984.A[2]      4 30.3ms
+                                    $techmap253960$abc$250032$lut$aiger250031$31875.A[2]      5 30.3ms
+                  $techmap258023$auto$abc_ops_reintegrate.cc:772:reintegrate$250326.A[1]     10 30.1ms
+                                                                 u_risk_gate.price_r[39]      1 30.1ms
+                                                                 $abc$250032$aiger$o4570      1 30.1ms
+                                         $techmap254825$abc$250032$lut$aiger$o19681.A[1]      7 30.0ms
+                                    $techmap254832$abc$250032$lut$aiger250031$32365.A[4]      5 30.0ms
+                                                                   u_ofi.prev_bid_qty[4]      1 30.0ms
+                                          $techmap253624$abc$250032$lut$aiger$o5224.A[0]      6 30.0ms
+                  $techmap258001$auto$abc_ops_reintegrate.cc:772:reintegrate$250306.A[4]      1 29.8ms
+                                    $techmap256077$abc$250032$lut$aiger250031$31146.A[0]      1 29.7ms
+                  $techmap258397$auto$abc_ops_reintegrate.cc:772:reintegrate$250737.A[5]      2 29.7ms
+                                    $techmap254207$abc$250032$lut$aiger250031$32055.A[1]      1 29.7ms
+                                                          u_risk_gate.quantity_lot_r[25]      3 29.7ms
+                                                            u_risk_gate.price_tick_r[43]      3 29.7ms
+                                         $techmap254752$abc$250032$lut$aiger$o13089.A[1]      6 29.5ms
+                                          $techmap254018$abc$250032$lut$aiger$o4873.A[4]      7 29.5ms
+                  $techmap258640$auto$abc_ops_reintegrate.cc:772:reintegrate$251048.A[1]      2 29.5ms
+                                                                            risk_code[2]      1 29.4ms
+                                                                u_microprice.div_step[5]      3 29.3ms
+                                                                 $abc$250032$aiger$o4883      1 29.3ms
+                  $techmap255876$auto$abc_ops_reintegrate.cc:772:reintegrate$251319.A[1]      3 29.2ms
+                                          $techmap255294$abc$250032$lut$aiger$o8182.A[0]      2 29.2ms
+                                                                  u_ofi.prev_bid_qty[32]      1 29.1ms
+                                             $techmap251961$auto$ff.cc:337:slice$18695.D     32 29.0ms
+                                          $techmap253751$abc$250032$lut$aiger$o9278.A[1]      1 29.0ms
+                                    $techmap254822$abc$250032$lut$aiger250031$30699.A[1]      1 28.9ms
+                                             $techmap251903$auto$ff.cc:337:slice$18660.D     34 28.8ms
+                                                                 $abc$250032$aiger$o4575      2 28.8ms
+                                                                 $abc$250032$aiger$o5597      1 28.5ms
+                                                    u_risk_gate.notional_scale_shift[37]      3 28.4ms
+                                         $techmap253641$abc$250032$lut$aiger$o12733.A[1]      7 28.4ms
+                                                          u_risk_gate.max_order_qty_r[0]      1 28.3ms
+                                    $techmap255392$abc$250032$lut$aiger250031$32745.A[0]      4 28.3ms
+                                    $techmap254035$abc$250032$lut$aiger250031$31914.A[3]      6 28.2ms
+                                                              u_risk_gate.quantity_r[33]      4 28.2ms
+                                                                  u_ofi.prev_bid_qty[31]      1 28.2ms
+                                    $techmap255149$abc$250032$lut$aiger250031$30865.A[0]      1 28.1ms
+                  $techmap258425$auto$abc_ops_reintegrate.cc:772:reintegrate$250763.A[5]      2 28.1ms
+                                                         u_risk_gate.max_order_qty_r[20]      2 28.1ms
+                                                          u_risk_gate.max_position_r[32]      2 28.1ms
+                                          $techmap254024$abc$250032$lut$aiger$o5591.A[4]      3 27.9ms
+                  $techmap258048$auto$abc_ops_reintegrate.cc:772:reintegrate$250351.A[1]     10 27.9ms
+                                                                u_microprice.q_shift[12]      3 27.7ms
+                  $techmap258836$auto$abc_ops_reintegrate.cc:772:reintegrate$251246.A[1]      2 27.6ms
+                                    $techmap255324$abc$250032$lut$aiger250031$30936.A[2]      1 27.6ms
+                                          $techmap253478$abc$250032$lut$aiger$o5373.A[0]      6 27.6ms
+                                                               u_risk_gate.position_r[4]      2 27.6ms
+                  $techmap258054$auto$abc_ops_reintegrate.cc:772:reintegrate$250357.A[1]     10 27.6ms
+                                                                 $abc$250032$aiger$o4150      1 27.4ms
+                                    $techmap254989$abc$250032$lut$aiger250031$30780.A[0]      2 27.4ms
+                  $techmap258061$auto$abc_ops_reintegrate.cc:772:reintegrate$250364.A[1]      8 27.4ms
+                                          $techmap256443$abc$250032$lut$aiger$o5574.A[3]      3 27.3ms
+                                          $techmap254070$abc$250032$lut$aiger$o5592.A[3]      3 27.3ms
+                  $techmap258000$auto$abc_ops_reintegrate.cc:772:reintegrate$250305.A[2]     11 27.2ms
+                  $techmap257965$auto$abc_ops_reintegrate.cc:772:reintegrate$250270.A[2]     11 27.1ms
+                  $techmap258017$auto$abc_ops_reintegrate.cc:772:reintegrate$250320.A[1]     10 27.1ms
+                  $techmap258727$auto$abc_ops_reintegrate.cc:772:reintegrate$251136.A[1]      2 27.1ms
+                                    $techmap254307$abc$250032$lut$aiger250031$32119.A[0]      4 27.1ms
+                                                                 $abc$250032$aiger$o4243      1 27.0ms
+                                         $techmap255850$abc$250032$lut$aiger$o13500.A[0]      1 27.0ms
+                                                      u_risk_gate.exposure_scale_acc[25]      1 27.0ms
+                                                      u_risk_gate.notional_scale_acc[24]      1 26.7ms
+                                             $techmap251913$auto$ff.cc:337:slice$18671.D     32 26.7ms
+                                                                u_microprice.div_step[4]      3 26.7ms
+                  $techmap258637$auto$abc_ops_reintegrate.cc:772:reintegrate$251045.A[1]      2 26.7ms
+                  $techmap257985$auto$abc_ops_reintegrate.cc:772:reintegrate$250290.A[4]      1 26.6ms
+                  $techmap257971$auto$abc_ops_reintegrate.cc:772:reintegrate$250276.A[2]     11 26.5ms
+                                         $techmap255472$abc$250032$lut$aiger$o13460.A[0]      1 26.4ms
+                  $techmap258009$auto$abc_ops_reintegrate.cc:772:reintegrate$250312.A[1]     10 26.3ms
+                                                                 $abc$250032$aiger$o4874      1 26.3ms
+                                             $techmap251929$auto$ff.cc:337:slice$18679.D     32 26.3ms
+                                    $techmap254000$abc$250032$lut$aiger250031$11000.A[1]      2 26.3ms
+                  $techmap258065$auto$abc_ops_reintegrate.cc:772:reintegrate$250368.A[1]     10 26.3ms
+                                             $techmap251911$auto$ff.cc:337:slice$18670.D     33 26.2ms
+                                         $techmap254527$abc$250032$lut$aiger$o13021.A[1]      6 26.2ms
+                                             $techmap251901$auto$ff.cc:337:slice$18659.D     34 26.1ms
+                  $techmap258618$auto$abc_ops_reintegrate.cc:772:reintegrate$251026.A[1]      2 26.0ms
+                                    $techmap253277$abc$250032$lut$aiger250031$33576.A[5]      7 25.9ms
+                                                              u_risk_gate.position_r[40]      2 25.8ms
+                                                              u_risk_gate.position_r[32]      2 25.8ms
+                                                    u_risk_gate.exposure_scale_shift[24]      3 25.8ms
+                  $techmap257961$auto$abc_ops_reintegrate.cc:772:reintegrate$250266.A[2]     11 25.7ms
+                  $techmap257996$auto$abc_ops_reintegrate.cc:772:reintegrate$250301.A[2]     11 25.7ms
+                  $techmap257968$auto$abc_ops_reintegrate.cc:772:reintegrate$250273.A[2]     11 25.7ms
+                  $techmap258002$auto$abc_ops_reintegrate.cc:772:reintegrate$250307.A[2]     11 25.7ms
+                  $techmap258726$auto$abc_ops_reintegrate.cc:772:reintegrate$251135.A[1]      2 25.7ms
+                                                                  u_ofi.prev_bid_qty[16]      1 25.6ms
+                  $techmap258012$auto$abc_ops_reintegrate.cc:772:reintegrate$250315.A[1]     10 25.5ms
+                                                              u_risk_gate.quantity_r[43]      4 25.5ms
+                                    $techmap253326$abc$250032$lut$aiger250031$31649.A[0]      7 25.4ms
+                                    $techmap253487$abc$250032$lut$aiger250031$31738.A[4]      6 25.4ms
+                  $techmap257960$auto$abc_ops_reintegrate.cc:772:reintegrate$250265.A[2]     11 25.4ms
+                                                                 $abc$250032$aiger$o5572      1 25.4ms
+                  $techmap258040$auto$abc_ops_reintegrate.cc:772:reintegrate$250343.A[1]      8 25.3ms
+                  $techmap255862$auto$abc_ops_reintegrate.cc:772:reintegrate$251315.A[1]      3 25.2ms
+                                                                   u_risk_gate.mul_a[60]      2 25.2ms
+                  $techmap258063$auto$abc_ops_reintegrate.cc:772:reintegrate$250366.A[1]     10 25.2ms
+                  $techmap258006$auto$abc_ops_reintegrate.cc:772:reintegrate$250309.A[1]     71 25.1ms
+                  $techmap258709$auto$abc_ops_reintegrate.cc:772:reintegrate$251118.A[1]      2 25.1ms
+                  $techmap258084$auto$abc_ops_reintegrate.cc:772:reintegrate$250390.A[0]     69 25.1ms
+                  $techmap258056$auto$abc_ops_reintegrate.cc:772:reintegrate$250359.A[1]     10 25.0ms
+                                         $techmap254296$abc$250032$lut$aiger$o12949.A[1]      6 25.0ms
+                                         $techmap253434$abc$250032$lut$aiger$o12685.A[1]      7 24.9ms
+                                         $techmap254751$abc$250032$lut$aiger$o10935.A[0]      1 24.9ms
+                  $techmap258626$auto$abc_ops_reintegrate.cc:772:reintegrate$251034.A[1]      2 24.9ms
+                                    $techmap254683$abc$250032$lut$aiger250031$26809.A[3]      2 24.8ms
+                                                                 $abc$250032$aiger$o2208      1 24.8ms
+                                                       u_risk_gate.notional_scale_acc[3]      1 24.8ms
+                  $techmap257989$auto$abc_ops_reintegrate.cc:772:reintegrate$250294.A[2]     11 24.7ms
+                                                                 $abc$250032$aiger$o2258      1 24.7ms
+                                    $techmap254035$abc$250032$lut$aiger250031$31914.A[4]      6 24.6ms
+                                    $techmap255174$abc$250032$lut$aiger250031$30876.A[2]      1 24.5ms
+                                          $techmap253892$abc$250032$lut$aiger$o9050.A[1]      1 24.4ms
+                  $techmap258841$auto$abc_ops_reintegrate.cc:772:reintegrate$251251.A[1]      2 24.4ms
+                                          $techmap254884$abc$250032$lut$aiger$o3994.A[0]      2 24.3ms
+                  $techmap258634$auto$abc_ops_reintegrate.cc:772:reintegrate$251042.A[1]      2 24.2ms
+                                         $techmap257107$abc$250032$lut$aiger$o23025.A[0]      9 24.2ms
+                                                      u_risk_gate.exposure_scale_acc[14]      1 24.1ms
+                  $techmap256660$auto$abc_ops_reintegrate.cc:772:reintegrate$251144.A[1]      2 24.1ms
+                                                                 $abc$250032$aiger$o4034      1 24.1ms
+                                          $techmap253851$abc$250032$lut$aiger$o9054.A[1]      1 24.0ms
+                                                                 $abc$250032$aiger$o4566      2 24.0ms
+                  $techmap258733$auto$abc_ops_reintegrate.cc:772:reintegrate$251142.A[1]      2 23.9ms
+                  $techmap255777$auto$abc_ops_reintegrate.cc:772:reintegrate$251328.A[1]      3 23.9ms
+                                                                 $abc$250032$aiger$o5603      1 23.9ms
+                                                                u_microprice.q_shift[24]      3 23.9ms
+                                    $techmap254295$abc$250032$lut$aiger250031$30512.A[3]      5 23.9ms
+                                                                $abc$250032$aiger$o24049     32 23.8ms
+                                    $techmap254408$abc$250032$lut$aiger250031$30550.A[0]      2 23.8ms
+                                                                 $abc$250032$aiger$o4835      2 23.8ms
+                  $techmap254469$auto$abc_ops_reintegrate.cc:772:reintegrate$251382.A[1]      3 23.8ms
+                                         $techmap253730$abc$250032$lut$aiger$o12761.A[1]      7 23.7ms
+                                    $techmap253381$abc$250032$lut$aiger250031$33693.A[4]      7 23.7ms
+                                                                u_ofi.prev_bid_price[27]      3 23.6ms
+                  $techmap258856$auto$abc_ops_reintegrate.cc:772:reintegrate$251266.A[1]      2 23.5ms
+                                                                         micro_value[60]      2 23.5ms
+                                                              u_risk_gate.quantity_r[23]      4 23.5ms
+                                         $techmap253625$abc$250032$lut$aiger$o12725.A[1]      7 23.4ms
+                                                                    u_microprice.den[59]      4 23.3ms
+                                          $techmap253855$abc$250032$lut$aiger$o9082.A[1]      1 23.2ms
+                                    $techmap255225$abc$250032$lut$aiger250031$32660.A[0]      1 23.2ms
+                                    $techmap254154$abc$250032$lut$aiger250031$32024.A[1]      1 23.2ms
+                                         $techmap253679$abc$250032$lut$aiger$o12745.A[1]      7 23.0ms
+                                          $techmap253680$abc$250032$lut$aiger$o9310.A[1]      1 23.0ms
+                                    $techmap256276$abc$250032$lut$aiger250031$31205.A[0]      2 23.0ms
+                                                                u_microprice.div_step[2]      3 23.0ms
+                                    $techmap254021$abc$250032$lut$aiger250031$31903.A[4]      4 22.9ms
+                  $techmap258321$auto$abc_ops_reintegrate.cc:772:reintegrate$250659.A[5]      2 22.9ms
+                                                                             ofi_acc[27]      3 22.9ms
+                                                                 $abc$250032$aiger$o4144      1 22.8ms
+                                          $techmap253505$abc$250032$lut$aiger$o4927.A[1]      7 22.7ms
+                                    $techmap255338$abc$250032$lut$aiger250031$18502.A[2]      4 22.7ms
+                                    $techmap254926$abc$250032$lut$aiger250031$20570.A[4]      2 22.6ms
+                                                                             ofi_acc[21]      4 22.6ms
+                                          $techmap253461$abc$250032$lut$aiger$o4172.A[2]      5 22.6ms
+                                                                  u_ofi.prev_bid_qty[25]      1 22.5ms
+                  $techmap258701$auto$abc_ops_reintegrate.cc:772:reintegrate$251110.A[1]      2 22.5ms
+                  $techmap258010$auto$abc_ops_reintegrate.cc:772:reintegrate$250313.A[1]      8 22.5ms
+                                                                 $abc$250032$aiger$o4261      1 22.5ms
+                                    $techmap255227$abc$250032$lut$aiger250031$30899.A[2]      4 22.5ms
+                                                                     u_risk_gate.step[0]      3 22.5ms
+                                                                 $abc$250032$aiger$o4149      1 22.4ms
+                                         $techmap257099$abc$250032$lut$aiger$o22513.A[1]     16 22.4ms
+                                                                  u_ofi.prev_bid_qty[11]      1 22.4ms
+                  $techmap258809$auto$abc_ops_reintegrate.cc:772:reintegrate$251219.A[1]      2 22.4ms
+                  $techmap258816$auto$abc_ops_reintegrate.cc:772:reintegrate$251226.A[1]      2 22.4ms
+                                    $techmap254892$abc$250032$lut$aiger250031$32399.A[2]      2 22.3ms
+                                                                u_microprice.q_shift[25]      3 22.3ms
+                                    $techmap253794$abc$250032$lut$aiger250031$31861.A[0]      1 22.3ms
+                  $techmap258057$auto$abc_ops_reintegrate.cc:772:reintegrate$250360.A[1]     10 22.3ms
+                  $techmap258031$auto$abc_ops_reintegrate.cc:772:reintegrate$250334.A[1]      8 22.3ms
+                  $techmap258027$auto$abc_ops_reintegrate.cc:772:reintegrate$250330.A[1]     10 22.2ms
+                                    $techmap256613$abc$250032$lut$aiger250031$31367.A[0]      2 22.2ms
+                                                                u_ofi.prev_ask_price[13]      3 22.2ms
+                  $techmap257952$auto$abc_ops_reintegrate.cc:772:reintegrate$250257.A[2]     11 22.1ms
+                  $techmap258055$auto$abc_ops_reintegrate.cc:772:reintegrate$250358.A[1]      8 22.1ms
+                                    $techmap255059$abc$250032$lut$aiger250031$30822.A[1]      1 22.1ms
+                                                      u_risk_gate.notional_scale_acc[13]      1 22.1ms
+                  $techmap258977$auto$abc_ops_reintegrate.cc:772:reintegrate$251517.A[5]      2 22.1ms
+                  $techmap257964$auto$abc_ops_reintegrate.cc:772:reintegrate$250269.A[2]     11 22.1ms
+                  $techmap258070$auto$abc_ops_reintegrate.cc:772:reintegrate$250374.A[2]     11 22.0ms
+                                    $techmap253509$abc$250032$lut$aiger250031$31751.A[5]      5 22.0ms
+                  $techmap258066$auto$abc_ops_reintegrate.cc:772:reintegrate$250369.A[1]     10 22.0ms
+                  $techmap258060$auto$abc_ops_reintegrate.cc:772:reintegrate$250363.A[1]     10 22.0ms
+                                         $techmap255785$abc$250032$lut$aiger$o15678.A[2]      1 21.9ms
+                                                               u_risk_gate.quantity_r[6]      4 21.8ms
+                                                                     u_risk_gate.step[2]      4 21.8ms
+                  $techmap257957$auto$abc_ops_reintegrate.cc:772:reintegrate$250262.A[2]     11 21.7ms
+                  $techmap258044$auto$abc_ops_reintegrate.cc:772:reintegrate$250347.A[1]     10 21.7ms
+                                          $techmap256800$abc$250032$lut$aiger$o4154.A[4]      3 21.7ms
+                                                                    u_microprice.den[43]      4 21.7ms
+                                          $techmap256774$abc$250032$lut$aiger$o5150.A[2]      2 21.7ms
+                                          $techmap253716$abc$250032$lut$aiger$o4874.A[4]      7 21.7ms
+                  $techmap258824$auto$abc_ops_reintegrate.cc:772:reintegrate$251234.A[1]      2 21.7ms
+                                         $techmap253720$abc$250032$lut$aiger$o12757.A[1]      7 21.6ms
+                                    $techmap255904$abc$250032$lut$aiger250031$32984.A[3]      5 21.5ms
+                                          $techmap256789$abc$250032$lut$aiger$o5602.A[3]      3 21.5ms
+                  $techmap255851$auto$abc_ops_reintegrate.cc:772:reintegrate$250889.A[0]      4 21.5ms
+                                                                    u_risk_gate.prod[23]      1 21.5ms
+                                          $techmap254862$abc$250032$lut$aiger$o5584.A[5]      3 21.5ms
+                                             $techmap252086$auto$ff.cc:337:slice$18854.D      4 21.5ms
+                                                            u_risk_gate.price_tick_r[46]      3 21.5ms
+                                    $techmap253984$abc$250032$lut$aiger250031$31892.A[2]      2 21.4ms
+                                                                $abc$250032$aiger$o23537     32 21.4ms
+                                          $techmap253896$abc$250032$lut$aiger$o9086.A[1]      1 21.4ms
+                  $techmap255866$auto$abc_ops_reintegrate.cc:772:reintegrate$251317.A[1]      2 21.4ms
+                                                                    u_microprice.rem[46]      5 21.4ms
+                                                                 $abc$250032$aiger$o4262      1 21.4ms
+                  $techmap257982$auto$abc_ops_reintegrate.cc:772:reintegrate$250287.A[2]     11 21.4ms
+                                                              u_risk_gate.quantity_r[63]      4 21.3ms
+                                          $techmap254126$abc$250032$lut$aiger$o5254.A[0]      6 21.2ms
+                                    $techmap254874$abc$250032$lut$aiger250031$32388.A[0]      2 21.2ms
+                                                      u_risk_gate.notional_scale_acc[25]      1 21.2ms
+                  $techmap257998$auto$abc_ops_reintegrate.cc:772:reintegrate$250303.A[2]     11 21.2ms
+                  $techmap256315$auto$abc_ops_reintegrate.cc:772:reintegrate$250858.A[1]      4 21.1ms
+                                         $techmap253384$abc$250032$lut$aiger$o12669.A[1]      5 21.1ms
+                                                       u_risk_gate.notional_scale_acc[2]      1 21.1ms
+                                    $techmap255454$abc$250032$lut$aiger250031$32783.A[0]      1 21.1ms
+                                    $techmap253308$abc$250032$lut$aiger250031$31645.A[3]      6 21.0ms
+                                                                  u_ofi.prev_bid_qty[39]      1 21.0ms
+                                                          u_risk_gate.quantity_lot_r[19]      3 20.9ms
+                                         $techmap255671$abc$250032$lut$aiger$o11837.A[1]      1 20.9ms
+                                    $techmap254094$abc$250032$lut$aiger250031$31967.A[2]      5 20.9ms
+                                    $techmap253509$abc$250032$lut$aiger250031$31751.A[3]      4 20.8ms
+                                          $techmap253482$abc$250032$lut$aiger$o4704.A[3]      5 20.8ms
+                                    $techmap255132$abc$250032$lut$aiger250031$32590.A[2]      5 20.8ms
+                  $techmap258022$auto$abc_ops_reintegrate.cc:772:reintegrate$250325.A[1]      8 20.7ms
+                  $techmap258050$auto$abc_ops_reintegrate.cc:772:reintegrate$250353.A[1]     10 20.7ms
+                                         $techmap253615$abc$250032$lut$aiger$o12721.A[1]      7 20.7ms
+                                                                   u_risk_gate.mul_b[63]      5 20.6ms
+                                         $techmap254834$abc$250032$lut$aiger$o19685.A[1]      7 20.6ms
+                  $techmap258025$auto$abc_ops_reintegrate.cc:772:reintegrate$250328.A[1]      8 20.6ms
+                                                            u_risk_gate.price_tick_r[15]      3 20.5ms
+                                                              u_risk_gate.position_r[13]      2 20.4ms
+                                                       u_risk_gate.notional_scale_acc[1]      1 20.4ms
+                  $techmap258732$auto$abc_ops_reintegrate.cc:772:reintegrate$251141.A[1]      2 20.4ms
+                                         $techmap254316$abc$250032$lut$aiger$o12957.A[1]      6 20.3ms
+                                                      u_risk_gate.notional_scale_acc[18]      1 20.3ms
+                                    $techmap254502$abc$250032$lut$aiger250031$30581.A[0]      2 20.3ms
+                                          $techmap256233$abc$250032$lut$aiger$o5571.A[0]      6 20.3ms
+                  $techmap258606$auto$abc_ops_reintegrate.cc:772:reintegrate$251014.A[1]      2 20.3ms
+                  $techmap258039$auto$abc_ops_reintegrate.cc:772:reintegrate$250342.A[1]     10 20.3ms
+                                    $techmap253799$abc$250032$lut$aiger250031$25545.A[1]      1 20.3ms
+                                                              u_risk_gate.quantity_r[20]      4 20.2ms
+                                                                 $abc$250032$aiger$o4798      1 20.2ms
+                                             $techmap252080$auto$ff.cc:337:slice$18848.D      4 20.1ms
+                                         $techmap254214$abc$250032$lut$aiger$o12913.A[0]      6 20.0ms
+                                                                 u_risk_gate.price_r[45]      1 20.0ms
+                                                                 $abc$250032$aiger$o4249      1 19.9ms
+                                          $techmap254186$abc$250032$lut$aiger$o5103.A[0]      6 19.9ms
+                  $techmap258202$auto$abc_ops_reintegrate.cc:772:reintegrate$250540.A[2]      3 19.9ms
+                                    $techmap256303$abc$250032$lut$aiger250031$33145.A[0]      1 19.9ms
+                                                               u_risk_gate.position_r[5]      2 19.8ms
+                                                                u_microprice.q_shift[27]      3 19.8ms
+                  $techmap258431$auto$abc_ops_reintegrate.cc:772:reintegrate$250770.A[5]      2 19.8ms
+                                         $techmap255295$abc$250032$lut$aiger$o10900.A[1]      3 19.7ms
+                                                                 $abc$250032$aiger$o2365      1 19.7ms
+                                                                 u_risk_gate.price_r[49]      1 19.7ms
+                  $techmap258062$auto$abc_ops_reintegrate.cc:772:reintegrate$250365.A[1]     10 19.6ms
+                  $techmap254471$auto$abc_ops_reintegrate.cc:772:reintegrate$251383.A[1]      3 19.6ms
+                                                                 $abc$250032$aiger$o4905      1 19.6ms
+                                    $techmap256016$abc$250032$lut$aiger250031$31137.A[0]      4 19.6ms
+                                                                 $abc$250032$aiger$o5590      1 19.5ms
+                                    $techmap254376$abc$250032$lut$aiger250031$26768.A[3]      3 19.5ms
+                  $techmap257739$auto$abc_ops_reintegrate.cc:772:reintegrate$250043.A[2]      7 19.5ms
+                                                                   u_ofi.prev_ask_qty[2]      1 19.5ms
+                                    $techmap253365$abc$250032$lut$aiger250031$31671.A[0]      2 19.5ms
+                                                          u_risk_gate.price_dividend[28]      2 19.5ms
+                                    $techmap254648$abc$250032$lut$aiger250031$32280.A[3]      5 19.4ms
+                                         $techmap254260$abc$250032$lut$aiger$o12933.A[1]      6 19.4ms
+                                    $techmap256519$abc$250032$lut$aiger250031$31313.A[1]      1 19.4ms
+                  $techmap258411$auto$abc_ops_reintegrate.cc:772:reintegrate$250748.A[5]      2 19.3ms
+                                         $techmap255670$abc$250032$lut$aiger$o11833.A[1]      1 19.2ms
+                  $techmap257940$auto$abc_ops_reintegrate.cc:772:reintegrate$250245.A[2]      1 19.1ms
+                                          $techmap253716$abc$250032$lut$aiger$o4874.A[3]      7 19.1ms
+                                          $techmap253853$abc$250032$lut$aiger$o9034.A[1]      1 19.1ms
+                                                               u_risk_gate.position_r[9]      2 19.1ms
+                                                                   u_ofi.prev_ask_qty[0]      1 19.1ms
+                                         $techmap254503$abc$250032$lut$aiger$o13009.A[1]      6 19.0ms
+                                    $techmap253410$abc$250032$lut$aiger250031$30196.A[1]      1 19.0ms
+                  $techmap256230$auto$abc_ops_reintegrate.cc:772:reintegrate$251052.A[1]      2 19.0ms
+                                    $techmap255100$abc$250032$lut$aiger250031$30841.A[0]      1 19.0ms
+                                    $techmap254295$abc$250032$lut$aiger250031$30512.A[4]      5 19.0ms
+                  $techmap258014$auto$abc_ops_reintegrate.cc:772:reintegrate$250317.A[1]     10 18.9ms
+                                    $techmap253621$abc$250032$lut$aiger250031$30258.A[5]      6 18.9ms
+                                    $techmap253354$abc$250032$lut$aiger250031$30175.A[2]      2 18.8ms
+                  $techmap258717$auto$abc_ops_reintegrate.cc:772:reintegrate$251126.A[1]      2 18.8ms
+                                                                $abc$250032$aiger$o24689     32 18.8ms
+                                                               u_risk_gate.position_r[2]      2 18.7ms
+                  $techmap257984$auto$abc_ops_reintegrate.cc:772:reintegrate$250289.A[4]      1 18.7ms
+                                                                 $abc$250032$aiger$o5538      1 18.7ms
+                                    $techmap255062$abc$250032$lut$aiger250031$32539.A[0]      1 18.7ms
+                                                                     u_microprice.m2[44]      4 18.6ms
+                                          $techmap255836$abc$250032$lut$aiger$o2998.A[0]      2 18.5ms
+                                                            u_risk_gate.price_tick_r[35]      3 18.5ms
+                  $techmap257972$auto$abc_ops_reintegrate.cc:772:reintegrate$250277.A[2]     11 18.5ms
+                                                                          fix_result[62]      1 18.4ms
+                                          $techmap254599$abc$250032$lut$aiger$o5581.A[4]      3 18.4ms
+                                          $techmap254930$abc$250032$lut$aiger$o3992.A[1]      1 18.4ms
+                                                                  u_ofi.prev_ask_qty[40]      1 18.3ms
+                                                                 $abc$250032$aiger$o2195      1 18.3ms
+                  $techmap258692$auto$abc_ops_reintegrate.cc:772:reintegrate$251101.A[1]      2 18.3ms
+                                                               u_risk_gate.position_r[3]      2 18.3ms
+                                                                        u_scan.bscan_tdi      1 18.2ms
+                                                              u_risk_gate.exposure_r[15]      2 18.2ms
+                                    $techmap256700$abc$250032$lut$aiger250031$31403.A[0]      1 18.2ms
+                                                      u_risk_gate.exposure_scale_acc[32]      1 18.2ms
+                                                              u_risk_gate.quantity_r[28]      4 18.0ms
+                                                                    u_microprice.den[38]      4 18.0ms
+                                                                    u_risk_gate.prod[32]      1 18.0ms
+                                    $techmap253277$abc$250032$lut$aiger250031$33576.A[1]      7 18.0ms
+                                                              u_risk_gate.quantity_r[21]      4 18.0ms
+                  $techmap258008$auto$abc_ops_reintegrate.cc:772:reintegrate$250311.A[1]     10 17.9ms
+                  $techmap258613$auto$abc_ops_reintegrate.cc:772:reintegrate$251021.A[1]      2 17.9ms
+                                                              u_risk_gate.quantity_r[42]      4 17.9ms
+                                                                    u_microprice.den[52]      4 17.9ms
+                  $techmap257983$auto$abc_ops_reintegrate.cc:772:reintegrate$250288.A[4]      1 17.9ms
+                                                                 $abc$250032$aiger$o4631      1 17.9ms
+                                             $techmap252050$auto$ff.cc:337:slice$18818.D      6 17.9ms
+                                         $techmap254991$abc$250032$lut$aiger$o13189.A[1]      2 17.6ms
+                  $techmap258038$auto$abc_ops_reintegrate.cc:772:reintegrate$250341.A[1]     10 17.6ms
+                                                                u_ofi.prev_ask_price[43]      3 17.6ms
+                                                                 $abc$250032$aiger$o2267      1 17.6ms
+                                          $techmap256661$abc$250032$lut$aiger$o4141.A[2]      3 17.6ms
+                                    $techmap254832$abc$250032$lut$aiger250031$32365.A[3]      5 17.6ms
+                  $techmap258710$auto$abc_ops_reintegrate.cc:772:reintegrate$251119.A[1]      2 17.5ms
+                                                                            risk_code[0]      1 17.5ms
+                                    $techmap255500$abc$250032$lut$aiger250031$32809.A[2]      4 17.5ms
+                                    $techmap255132$abc$250032$lut$aiger250031$32590.A[4]      4 17.5ms
+                                                                  u_ofi.prev_ask_qty[31]      1 17.5ms
+                                                         u_risk_gate.max_order_qty_r[15]      2 17.5ms
+                  $techmap257956$auto$abc_ops_reintegrate.cc:772:reintegrate$250261.A[2]     11 17.5ms
+                  $techmap257793$auto$abc_ops_reintegrate.cc:772:reintegrate$250098.A[3]      1 17.5ms
+                                                                   u_ofi.prev_ask_qty[4]      1 17.4ms
+                  $techmap258064$auto$abc_ops_reintegrate.cc:772:reintegrate$250367.A[1]      8 17.4ms
+                  $techmap255968$auto$abc_ops_reintegrate.cc:772:reintegrate$250875.A[1]      5 17.4ms
+                                    $techmap254788$abc$250032$lut$aiger250031$30683.A[2]      1 17.4ms
+                                    $techmap255720$abc$250032$lut$aiger250031$20428.A[4]      2 17.4ms
+                                                              u_risk_gate.quantity_r[11]      4 17.4ms
+                                    $techmap254699$abc$250032$lut$aiger250031$32298.A[0]      1 17.3ms
+                                    $techmap253885$abc$250032$lut$aiger250031$18741.A[3]      2 17.3ms
+                  $techmap257991$auto$abc_ops_reintegrate.cc:772:reintegrate$250296.A[2]     11 17.3ms
+Info: Checksum: 0xe08a8d62
+Info: Router2 time 125.05s
+
+Info: Critical path report for clock 'u_scan.bscan_drck' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$20150.Q
+Info:    routing  1.38  1.73 Net u_scan.scan_sr[2] (54,40) -> (45,38)
+Info:                          Sink $auto$xilinx_dffopt.cc:338:execute$259947.A5
+Info:                          Defined in:
+Info:                               rtl/tc_scan_x.sv:32.14-32.21
+Info:      logic  0.15  1.88 Source $auto$xilinx_dffopt.cc:338:execute$259947.O5
+Info:    routing  0.02  1.90 Net $auto$xilinx_dffopt.cc:347:execute$259948 (45,38) -> (45,38)
+Info:                          Sink $auto$ff.cc:337:slice$20157.D
+Info:      setup  0.10  2.00 Source $auto$ff.cc:337:slice$20157.D
+Info: 0.60 ns logic, 1.40 ns routing
+
+Info: Critical path report for clock 'u_fixed_mul.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$20946.Q
+Info:    routing  2.58  2.93 Net u_ofi.prev_bid_price[28] (72,59) -> (45,57)
+Info:                          Sink $abc$250032$lut$aiger$o4575.A1
+Info:                          Defined in:
+Info:                               rtl/tc_ofi.sv:40.14-40.28
+Info:      logic  0.12  3.05 Source $abc$250032$lut$aiger$o4575.O6
+Info:    routing  1.63  4.68 Net $abc$250032$aiger$o4575 (45,57) -> (51,11)
+Info:                          Sink $abc$250032$aiger$o4575$LUT$$flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$$S[1].A2
+Info:      logic  0.12  4.81 Source $abc$250032$aiger$o4575$LUT$$flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$$S[1].O6
+Info:    routing  0.00  4.81 Net $abc$250032$aiger$o4575$legal$$flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$$S[1] (51,11) -> (51,11)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.S1
+Info:      logic  0.51  5.32 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CO3
+Info:    routing  0.06  5.38 Net $abc$250032$aiger$i8027 (51,11) -> (51,10)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[3].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CIN
+Info:      logic  0.12  5.50 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[3].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CO3
+Info:    routing  0.06  5.56 Net $abc$250032$aiger$i8035 (51,10) -> (51,9)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[4].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CIN
+Info:      logic  0.12  5.67 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[4].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CO3
+Info:    routing  0.06  5.73 Net $abc$250032$aiger$i8043 (51,9) -> (51,8)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[5].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CIN
+Info:      logic  0.32  6.06 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[5].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.O1
+Info:    routing  2.05  8.11 Net $techmap253443$abc$250032$lut$aiger$o5096.A[1] (51,8) -> (54,79)
+Info:                          Sink $abc$250032$lut$aiger$o4974.A1
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  8.24 Source $abc$250032$lut$aiger$o4974.O6
+Info:    routing  1.26  9.50 Net $techmap258972$auto$abc_ops_reintegrate.cc:772:reintegrate$251511.A[2] (54,79) -> (51,49)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$251511.A2
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  9.62 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$251511.O6
+Info:    routing  0.00  9.62 Net $abc$250032$aiger$o4978 (51,49) -> (51,49)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[2].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.S1
+Info:      logic  0.51  10.14 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[2].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.20 Net $abc$250032$aiger$i8308 (51,49) -> (51,48)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[3].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.31 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[3].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.37 Net $abc$250032$aiger$i8332 (51,48) -> (51,47)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[4].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.49 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[4].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.55 Net $abc$250032$aiger$i8356 (51,47) -> (51,46)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[5].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.67 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[5].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.73 Net $abc$250032$aiger$i8380 (51,46) -> (51,45)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[6].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.84 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[6].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.90 Net $abc$250032$aiger$i8404 (51,45) -> (51,44)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[7].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.02 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[7].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.08 Net $abc$250032$aiger$i8428 (51,44) -> (51,43)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[8].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.20 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[8].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.26 Net $abc$250032$aiger$i8452 (51,43) -> (51,42)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[9].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.38 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[9].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.44 Net $abc$250032$aiger$i8476 (51,42) -> (51,41)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[10].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.55 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[10].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.61 Net $abc$250032$aiger$i8500 (51,41) -> (51,40)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[11].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.73 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[11].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.79 Net $abc$250032$aiger$i8524 (51,40) -> (51,39)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[12].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.91 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[12].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.97 Net $abc$250032$aiger$i8548 (51,39) -> (51,38)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[13].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  12.08 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[13].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  12.14 Net $abc$250032$aiger$i8572 (51,38) -> (51,37)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[14].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  12.26 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[14].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  12.32 Net $abc$250032$aiger$i8596 (51,37) -> (51,36)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[15].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  12.44 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[15].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  12.50 Net $abc$250032$aiger$i8620 (51,36) -> (51,35)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.22  12.72 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.O0
+Info:    routing  1.22  13.93 Net $techmap254531$auto$abc_ops_reintegrate.cc:772:reintegrate$250464.A[3] (51,35) -> (54,11)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$250464.A4
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  14.06 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$250464.O6
+Info:    routing  0.20  14.25 Net $techmap254532$abc$250032$lut$aiger$o5417.A[4] (54,11) -> (54,11)
+Info:                          Sink $abc$250032$lut$aiger$o5417.A5
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  14.40 Source $abc$250032$lut$aiger$o5417.O5
+Info:    routing  1.60  16.00 Net $abc$250032$aiger$o5417 (54,11) -> (35,53)
+Info:                          Sink $abc$250032$aiger$o5417$LUT$$auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[0].A2
+Info:      logic  0.12  16.12 Source $abc$250032$aiger$o5417$LUT$$auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[0].O6
+Info:    routing  0.00  16.12 Net $abc$250032$aiger$o5417$legal$$auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[0] (35,53) -> (35,53)
+Info:                          Sink $auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.S0
+Info:      logic  0.52  16.64 Source $auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.O2
+Info:    routing  1.97  18.61 Net $techmap254751$abc$250032$lut$aiger$o10935.A[3] (35,53) -> (51,69)
+Info:                          Sink $abc$250032$lut$aiger$o13596.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  18.76 Source $abc$250032$lut$aiger$o13596.O5
+Info:    routing  0.02  18.78 Net $abc$250032$aiger$o13596 (51,69) -> (51,69)
+Info:                          Sink $auto$ff.cc:337:slice$21001.D
+Info:      setup  0.10  18.88 Source $auto$ff.cc:337:slice$21001.D
+Info: 5.34 ns logic, 13.54 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_fixed_mul.clk' -> 'posedge u_scan.bscan_drck':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$18640.Q
+Info:    routing  1.39  1.74 Net $techmap253227$abc$250032$lut$aiger250031$18479.A[1] (44,58) -> (44,51)
+Info:                          Sink $abc$250032$lut$aiger250031$18479.A1
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  1.89 Source $abc$250032$lut$aiger250031$18479.O5
+Info:    routing  2.40  4.28 Net $techmap253229$abc$250032$lut$aiger250031$31623.A[2] (44,51) -> (51,28)
+Info:                          Sink $abc$250032$lut$aiger250031$30515.A1
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  4.43 Source $abc$250032$lut$aiger250031$30515.O5
+Info:    routing  1.16  5.60 Net $techmap254337$abc$250032$lut$aiger250031$30527.A[2] (51,28) -> (38,47)
+Info:                          Sink $abc$250032$lut$aiger250031$30527.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  5.72 Source $abc$250032$lut$aiger250031$30527.O6
+Info:    routing  1.21  6.93 Net $techmap254464$abc$250032$lut$aiger250031$30572.A[4] (38,47) -> (38,23)
+Info:                          Sink $abc$250032$lut$aiger250031$30572.A2
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  7.08 Source $abc$250032$lut$aiger250031$30572.O5
+Info:    routing  0.60  7.68 Net $techmap254492$abc$250032$lut$aiger250031$30577.A[4] (38,23) -> (45,23)
+Info:                          Sink $abc$250032$lut$aiger250031$30577.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  7.83 Source $abc$250032$lut$aiger250031$30577.O5
+Info:    routing  0.20  8.03 Net $techmap254534$abc$250032$lut$aiger250031$30600.A[4] (45,23) -> (45,23)
+Info:                          Sink $abc$250032$lut$aiger250031$30600.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  8.18 Source $abc$250032$lut$aiger250031$30600.O5
+Info:    routing  0.78  8.96 Net $techmap257940$auto$abc_ops_reintegrate.cc:772:reintegrate$250245.A[2] (45,23) -> (44,33)
+Info:                          Sink $auto$xilinx_dffopt.cc:338:execute$260403.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  9.11 Source $auto$xilinx_dffopt.cc:338:execute$260403.O5
+Info:    routing  0.02  9.13 Net $auto$xilinx_dffopt.cc:347:execute$260404 (44,33) -> (44,33)
+Info:                          Sink $auto$ff.cc:337:slice$20161.D
+Info:      setup  0.10  9.23 Source $auto$ff.cc:337:slice$20161.D
+Info: 1.48 ns logic, 7.76 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_scan.bscan_drck' -> 'posedge u_fixed_mul.clk':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$20155.Q
+Info:    routing  0.65  1.00 Net u_scan.bscan_tdo (54,82) -> (45,73)
+Info:                          Sink $abc$250032$lut$aiger$o21066.A3
+Info:                          Defined in:
+Info:                               rtl/tc_scan_x.sv:32.14-32.21
+Info:      logic  0.12  1.13 Source $abc$250032$lut$aiger$o21066.O6
+Info:    routing  1.64  2.78 Net $abc$250032$aiger$o21066 (45,73) -> (54,38)
+Info:                          Sink $auto$ff.cc:337:slice$20226.CE
+Info:      setup  0.10  2.88 Source $auto$ff.cc:337:slice$20226.CE
+Info: 0.57 ns logic, 2.30 ns routing
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 499.25 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock   'u_fixed_mul.clk': 52.96 MHz (PASS at 50.00 MHz)
+
+Info: Max delay posedge u_fixed_mul.clk   -> posedge u_scan.bscan_drck: 9.23 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_fixed_mul.clk  : 2.88 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 44 endpoint(s)
+Info:          + represents [1,44) endpoint(s)
+Info: [  1118,   2024) |*+
+Info: [  2024,   2930) |+
+Info: [  2930,   3836) |+
+Info: [  3836,   4742) |+
+Info: [  4742,   5648) |+
+Info: [  5648,   6554) |*+
+Info: [  6554,   7460) |********+
+Info: [  7460,   8366) |*****+
+Info: [  8366,   9272) |***+
+Info: [  9272,  10178) |*+
+Info: [ 10178,  11084) |**+
+Info: [ 11084,  11990) |****+
+Info: [ 11990,  12896) |******+
+Info: [ 12896,  13802) |***************+
+Info: [ 13802,  14708) |********************+
+Info: [ 14708,  15614) |*****************************+
+Info: [ 15614,  16520) |***********************************************+
+Info: [ 16520,  17426) |************************************************************ 
+Info: [ 17426,  18332) |*************************+
+Info: [ 18332,  19238) |***************************************+
+
+Info: Critical path report for clock 'u_scan.bscan_drck' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$20150.Q
+Info:    routing  1.38  1.73 Net u_scan.scan_sr[2] (54,40) -> (45,38)
+Info:                          Sink $auto$xilinx_dffopt.cc:338:execute$259947.A5
+Info:                          Defined in:
+Info:                               rtl/tc_scan_x.sv:32.14-32.21
+Info:      logic  0.15  1.88 Source $auto$xilinx_dffopt.cc:338:execute$259947.O5
+Info:    routing  0.02  1.90 Net $auto$xilinx_dffopt.cc:347:execute$259948 (45,38) -> (45,38)
+Info:                          Sink $auto$ff.cc:337:slice$20157.D
+Info:      setup  0.10  2.00 Source $auto$ff.cc:337:slice$20157.D
+Info: 0.60 ns logic, 1.40 ns routing
+
+Info: Critical path report for clock 'u_fixed_mul.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$20946.Q
+Info:    routing  2.58  2.93 Net u_ofi.prev_bid_price[28] (72,59) -> (45,57)
+Info:                          Sink $abc$250032$lut$aiger$o4575.A1
+Info:                          Defined in:
+Info:                               rtl/tc_ofi.sv:40.14-40.28
+Info:      logic  0.12  3.05 Source $abc$250032$lut$aiger$o4575.O6
+Info:    routing  1.63  4.68 Net $abc$250032$aiger$o4575 (45,57) -> (51,11)
+Info:                          Sink $abc$250032$aiger$o4575$LUT$$flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$$S[1].A2
+Info:      logic  0.12  4.81 Source $abc$250032$aiger$o4575$LUT$$flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$$S[1].O6
+Info:    routing  0.00  4.81 Net $abc$250032$aiger$o4575$legal$$flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$$S[1] (51,11) -> (51,11)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.S1
+Info:      logic  0.51  5.32 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[2].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CO3
+Info:    routing  0.06  5.38 Net $abc$250032$aiger$i8027 (51,11) -> (51,10)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[3].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CIN
+Info:      logic  0.12  5.50 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[3].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CO3
+Info:    routing  0.06  5.56 Net $abc$250032$aiger$i8035 (51,10) -> (51,9)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[4].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CIN
+Info:      logic  0.12  5.67 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[4].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CO3
+Info:    routing  0.06  5.73 Net $abc$250032$aiger$i8043 (51,9) -> (51,8)
+Info:                          Sink $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[5].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.CIN
+Info:      logic  0.32  6.06 Source $flatten\u_ofi.$rtl/tc_ofi.sv:52$ge$32.genblk1.slice[5].genblk1.carry4$split$muxcy1$PACKED_CARRY4$.O1
+Info:    routing  2.05  8.11 Net $techmap253443$abc$250032$lut$aiger$o5096.A[1] (51,8) -> (54,79)
+Info:                          Sink $abc$250032$lut$aiger$o4974.A1
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  8.24 Source $abc$250032$lut$aiger$o4974.O6
+Info:    routing  1.26  9.50 Net $techmap258972$auto$abc_ops_reintegrate.cc:772:reintegrate$251511.A[2] (54,79) -> (51,49)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$251511.A2
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  9.62 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$251511.O6
+Info:    routing  0.00  9.62 Net $abc$250032$aiger$o4978 (51,49) -> (51,49)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[2].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.S1
+Info:      logic  0.51  10.14 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[2].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.20 Net $abc$250032$aiger$i8308 (51,49) -> (51,48)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[3].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.31 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[3].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.37 Net $abc$250032$aiger$i8332 (51,48) -> (51,47)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[4].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.49 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[4].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.55 Net $abc$250032$aiger$i8356 (51,47) -> (51,46)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[5].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.67 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[5].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.73 Net $abc$250032$aiger$i8380 (51,46) -> (51,45)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[6].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  10.84 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[6].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  10.90 Net $abc$250032$aiger$i8404 (51,45) -> (51,44)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[7].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.02 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[7].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.08 Net $abc$250032$aiger$i8428 (51,44) -> (51,43)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[8].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.20 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[8].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.26 Net $abc$250032$aiger$i8452 (51,43) -> (51,42)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[9].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.38 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[9].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.44 Net $abc$250032$aiger$i8476 (51,42) -> (51,41)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[10].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.55 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[10].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.61 Net $abc$250032$aiger$i8500 (51,41) -> (51,40)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[11].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.73 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[11].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.79 Net $abc$250032$aiger$i8524 (51,40) -> (51,39)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[12].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  11.91 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[12].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  11.97 Net $abc$250032$aiger$i8548 (51,39) -> (51,38)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[13].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  12.08 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[13].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  12.14 Net $abc$250032$aiger$i8572 (51,38) -> (51,37)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[14].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  12.26 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[14].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  12.32 Net $abc$250032$aiger$i8596 (51,37) -> (51,36)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[15].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.12  12.44 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[15].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CO3
+Info:    routing  0.06  12.50 Net $abc$250032$aiger$i8620 (51,36) -> (51,35)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.CIN
+Info:      logic  0.22  12.72 Source $auto$alumacc.cc:578:replace_alu$10348.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.O0
+Info:    routing  1.22  13.93 Net $techmap254531$auto$abc_ops_reintegrate.cc:772:reintegrate$250464.A[3] (51,35) -> (54,11)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$250464.A4
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  14.06 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$250464.O6
+Info:    routing  0.20  14.25 Net $techmap254532$abc$250032$lut$aiger$o5417.A[4] (54,11) -> (54,11)
+Info:                          Sink $abc$250032$lut$aiger$o5417.A5
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  14.40 Source $abc$250032$lut$aiger$o5417.O5
+Info:    routing  1.60  16.00 Net $abc$250032$aiger$o5417 (54,11) -> (35,53)
+Info:                          Sink $abc$250032$aiger$o5417$LUT$$auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[0].A2
+Info:      logic  0.12  16.12 Source $abc$250032$aiger$o5417$LUT$$auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[0].O6
+Info:    routing  0.00  16.12 Net $abc$250032$aiger$o5417$legal$$auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[0] (35,53) -> (35,53)
+Info:                          Sink $auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.S0
+Info:      logic  0.52  16.64 Source $auto$maccmap.cc:240:synth$26970.genblk1.slice[16].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.O2
+Info:    routing  1.97  18.61 Net $techmap254751$abc$250032$lut$aiger$o10935.A[3] (35,53) -> (51,69)
+Info:                          Sink $abc$250032$lut$aiger$o13596.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  18.76 Source $abc$250032$lut$aiger$o13596.O5
+Info:    routing  0.02  18.78 Net $abc$250032$aiger$o13596 (51,69) -> (51,69)
+Info:                          Sink $auto$ff.cc:337:slice$21001.D
+Info:      setup  0.10  18.88 Source $auto$ff.cc:337:slice$21001.D
+Info: 5.34 ns logic, 13.54 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_fixed_mul.clk' -> 'posedge u_scan.bscan_drck':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$18640.Q
+Info:    routing  1.39  1.74 Net $techmap253227$abc$250032$lut$aiger250031$18479.A[1] (44,58) -> (44,51)
+Info:                          Sink $abc$250032$lut$aiger250031$18479.A1
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  1.89 Source $abc$250032$lut$aiger250031$18479.O5
+Info:    routing  2.40  4.28 Net $techmap253229$abc$250032$lut$aiger250031$31623.A[2] (44,51) -> (51,28)
+Info:                          Sink $abc$250032$lut$aiger250031$30515.A1
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  4.43 Source $abc$250032$lut$aiger250031$30515.O5
+Info:    routing  1.16  5.60 Net $techmap254337$abc$250032$lut$aiger250031$30527.A[2] (51,28) -> (38,47)
+Info:                          Sink $abc$250032$lut$aiger250031$30527.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  5.72 Source $abc$250032$lut$aiger250031$30527.O6
+Info:    routing  1.21  6.93 Net $techmap254464$abc$250032$lut$aiger250031$30572.A[4] (38,47) -> (38,23)
+Info:                          Sink $abc$250032$lut$aiger250031$30572.A2
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  7.08 Source $abc$250032$lut$aiger250031$30572.O5
+Info:    routing  0.60  7.68 Net $techmap254492$abc$250032$lut$aiger250031$30577.A[4] (38,23) -> (45,23)
+Info:                          Sink $abc$250032$lut$aiger250031$30577.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  7.83 Source $abc$250032$lut$aiger250031$30577.O5
+Info:    routing  0.20  8.03 Net $techmap254534$abc$250032$lut$aiger250031$30600.A[4] (45,23) -> (45,23)
+Info:                          Sink $abc$250032$lut$aiger250031$30600.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  8.18 Source $abc$250032$lut$aiger250031$30600.O5
+Info:    routing  0.78  8.96 Net $techmap257940$auto$abc_ops_reintegrate.cc:772:reintegrate$250245.A[2] (45,23) -> (44,33)
+Info:                          Sink $auto$xilinx_dffopt.cc:338:execute$260403.A3
+Info:                          Defined in:
+Info:                               <toolchain>/oss/oss-cad-suite/lib/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  9.11 Source $auto$xilinx_dffopt.cc:338:execute$260403.O5
+Info:    routing  0.02  9.13 Net $auto$xilinx_dffopt.cc:347:execute$260404 (44,33) -> (44,33)
+Info:                          Sink $auto$ff.cc:337:slice$20161.D
+Info:      setup  0.10  9.23 Source $auto$ff.cc:337:slice$20161.D
+Info: 1.48 ns logic, 7.76 ns routing
+
+Info: Critical path report for cross-domain path 'posedge u_scan.bscan_drck' -> 'posedge u_fixed_mul.clk':
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$20155.Q
+Info:    routing  0.65  1.00 Net u_scan.bscan_tdo (54,82) -> (45,73)
+Info:                          Sink $abc$250032$lut$aiger$o21066.A3
+Info:                          Defined in:
+Info:                               rtl/tc_scan_x.sv:32.14-32.21
+Info:      logic  0.12  1.13 Source $abc$250032$lut$aiger$o21066.O6
+Info:    routing  1.64  2.78 Net $abc$250032$aiger$o21066 (45,73) -> (54,38)
+Info:                          Sink $auto$ff.cc:337:slice$20226.CE
+Info:      setup  0.10  2.88 Source $auto$ff.cc:337:slice$20226.CE
+Info: 0.57 ns logic, 2.30 ns routing
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 499.25 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock   'u_fixed_mul.clk': 52.96 MHz (PASS at 50.00 MHz)
+
+Info: Max delay posedge u_fixed_mul.clk   -> posedge u_scan.bscan_drck: 9.23 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_fixed_mul.clk  : 2.88 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 44 endpoint(s)
+Info:          + represents [1,44) endpoint(s)
+Info: [  1118,   2024) |*+
+Info: [  2024,   2930) |+
+Info: [  2930,   3836) |+
+Info: [  3836,   4742) |+
+Info: [  4742,   5648) |+
+Info: [  5648,   6554) |*+
+Info: [  6554,   7460) |********+
+Info: [  7460,   8366) |*****+
+Info: [  8366,   9272) |***+
+Info: [  9272,  10178) |*+
+Info: [ 10178,  11084) |**+
+Info: [ 11084,  11990) |****+
+Info: [ 11990,  12896) |******+
+Info: [ 12896,  13802) |***************+
+Info: [ 13802,  14708) |********************+
+Info: [ 14708,  15614) |*****************************+
+Info: [ 15614,  16520) |***********************************************+
+Info: [ 16520,  17426) |************************************************************ 
+Info: [ 17426,  18332) |*************************+
+Info: [ 18332,  19238) |***************************************+
+Info: Running post-routing legalisation...
+Info:     18805 permuted LUT inputs re-bound to the identity pip of their physical pin (0 without one, 0 sharing one, 0 held by another net)
+Info: Timing after re-mapping permuted LUT inputs:
+
+Info: Max frequency for clock 'u_scan.bscan_drck': 499.25 MHz (PASS at 50.00 MHz)
+Info: Max frequency for clock   'u_fixed_mul.clk': 52.96 MHz (PASS at 50.00 MHz)
+
+Info: Max delay posedge u_fixed_mul.clk   -> posedge u_scan.bscan_drck: 9.23 ns
+Info: Max delay posedge u_scan.bscan_drck -> posedge u_fixed_mul.clk  : 2.88 ns
+
+3 warnings, 0 errors
+
+Info: Program finished normally.

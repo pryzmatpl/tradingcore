@@ -1,0 +1,11 @@
+TradingCore FPGA lane
+Copyright 2026 PRIZM Piotr Slupski
+
+This product includes software developed at PRIZM (https://pryzm.at).
+
+Licensed under the Apache License, Version 2.0. See LICENSE for the full text,
+and https://www.apache.org/licenses/LICENSE-2.0 for the canonical copy.
+
+This sub-tree contains original TradingCore RTL wrapper/testbench/tools.
+Third-party FPGA toolchains (yosys, nextpnr, project xray, openFPGALoader) and
+board vendor primitives are NOT redistributed here; see THIRD-PARTY-LICENSES.md.

@@ -1,0 +1,13 @@
+[options]
+mode bmc
+depth 3
+multiclock off
+[engines]
+smtbmc bitwuzla
+[script]
+read -formal ax7010_tc_ofi_step_formal.sv
+read -formal /work/rtl/tc_ofi_ax7010_core.sv
+prep -top ax7010_tc_ofi_step_formal
+[files]
+ax7010_tc_ofi_step_formal.sv
+rtl/tc_ofi_ax7010_core.sv

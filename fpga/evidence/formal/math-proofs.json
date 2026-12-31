@@ -1,0 +1,99 @@
+{
+  "schema": "tradingcore.ax7010-math-proofs/v1",
+  "generatedAtIso": "2026-12-31T13:31:35.575500Z",
+  "tool": {
+    "name": "z3",
+    "version": "5.5.0",
+    "python": "3.14.10"
+  },
+  "scope": "AX7010 FPGA-specific implementation transformations vs canonical TradingCore arithmetic contracts (full-width integer domain); complements the no-assumption SBY/Bitwuzla transition proofs and existing canonical G4 math proofs.",
+  "results": [
+    {
+      "name": "fixed.folded_round_identity",
+      "module": "tc_fixed_mul_ax7010_core",
+      "statement": "floor((-M+2^31)/2^32) == -floor((M+2^31-1)/2^32); floor((M+2^31)/2^32) unchanged",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "fixed.folded_clamp_overflow_equiv",
+      "module": "tc_fixed_mul_ax7010_core",
+      "statement": "AX7010 folded-offset saturation result and overflow flag equal canonical signed add/shift contract",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "fixed.accumulator_fits_unsigned_128",
+      "module": "tc_fixed_mul_ax7010_core",
+      "statement": "initial offset + full 64x64 product magnitude fits unsigned 128-bit without wrap",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "fixed.neg_twos_complement_min",
+      "module": "tc_fixed_mul_ax7010_core",
+      "statement": "when folded rounded magnitude equals 2^63, two's complement bits represent INT64_MIN without overflow",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "ofi.term_bounds_66bit",
+      "module": "tc_ofi_ax7010_core",
+      "statement": "bidTerm and askTerm fit signed 66-bit [-2^65, 2^65-1] for all unsigned 64-bit inputs",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "ofi.delta_bounds_67bit",
+      "module": "tc_ofi_ax7010_core",
+      "statement": "delta fits signed 67-bit [-2^66, 2^66-1] without truncation",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "ofi.total_bounds_67bit",
+      "module": "tc_ofi_ax7010_core",
+      "statement": "sign-extended accumulator + delta fits signed 67-bit [-2^66, 2^66-1] without wrap",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "ofi.first_event_zero_delta",
+      "module": "tc_ofi_ax7010_core",
+      "statement": "first event (has_prev=false) has delta=0, matching canonical contract",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    },
+    {
+      "name": "ofi.narrow_bitlevel_equals_canonical",
+      "module": "tc_ofi_ax7010_core",
+      "statement": "67-bit two's-complement total equals mathematical total and saturates identically to 128-bit contract",
+      "status": "PROVED",
+      "constraintsSatisfiable": true,
+      "solverResult": "unsat"
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "proved": 9,
+    "failed": 0
+  },
+  "by_module": {
+    "tc_fixed_mul_ax7010_core": {
+      "total": 4,
+      "proved": 4
+    },
+    "tc_ofi_ax7010_core": {
+      "total": 5,
+      "proved": 5
+    }
+  }
+}

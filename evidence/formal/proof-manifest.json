@@ -1,0 +1,242 @@
+{
+  "schema": "tradingcore.g4-formal-proof-manifest/v1",
+  "generatedAtIso": "2026-12-30T21:20:47.008498Z",
+  "tools": {
+    "sby": "SymbiYosys 0.46",
+    "bitwuzla": "unstable-2022-10-03",
+    "z3": "5.5.0",
+    "python": "3.14.10",
+    "yosys": "0.46"
+  },
+  "method": "Compositional formal verification: (1) no-assumption SBY/Bitwuzla local transition proofs connect actual RTL register/output updates to explicit operational contracts for every prior state/input; (2) Z3 full-width mathematical lemmas prove those contracts equal the canonical arithmetic semantics; (3) bounded SBY jobs verify reset/control/latency/backpressure.",
+  "jobs": {
+    "tc_fixed_mul": {
+      "result": "PROVED",
+      "runtimeSeconds": 34,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "tc_fixed_mul_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla (unstable 2022-10-03)",
+      "depth": 70,
+      "proofKind": "bounded BMC (depth 70)",
+      "assumptions": [
+        "initial reset only (f_init assumes rst_n low at time 0)"
+      ],
+      "properties": [
+        "64-cycle latency",
+        "valid/ready/backpressure",
+        "reset clears outputs",
+        "output/result/overflow stable under stall"
+      ],
+      "fullDomain": "bounded time; full-width inputs",
+      "unprovenInThisJob": [
+        "arithmetic product equality (delegated to SV step proof + Z3 math proof)"
+      ]
+    },
+    "tc_ofi": {
+      "result": "PROVED",
+      "runtimeSeconds": 7,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "tc_ofi_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 6,
+      "proofKind": "bounded BMC (depth 6)",
+      "assumptions": [
+        "initial reset only"
+      ],
+      "properties": [
+        "transition equation",
+        "saturation",
+        "first event zero",
+        "backpressure",
+        "reset"
+      ],
+      "fullDomain": "bounded time; full-width inputs",
+      "unprovenInThisJob": [
+        "unbounded time induction"
+      ]
+    },
+    "tc_microprice_control": {
+      "result": "PROVED",
+      "runtimeSeconds": 42,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "tc_microprice_control_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 197,
+      "proofKind": "bounded BMC (depth 197)",
+      "assumptions": [
+        "initial reset only",
+        "non-zero denominator transactions"
+      ],
+      "properties": [
+        "out_valid low/ready low for ages 0..192",
+        "out_valid high at age 193",
+        "backpressure"
+      ],
+      "fullDomain": "bounded time for one transaction; full-width denominator/price inputs",
+      "unprovenInThisJob": [
+        "arithmetic value equivalence (delegated to SV step proof + Z3 math proof)"
+      ]
+    },
+    "tc_microprice_zero": {
+      "result": "PROVED",
+      "runtimeSeconds": 0,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "tc_microprice_zero_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 3,
+      "proofKind": "bounded BMC (depth 3)",
+      "assumptions": [
+        "initial reset only",
+        "zero-denominator transactions"
+      ],
+      "properties": [
+        "immediate out_valid",
+        "div_by_zero=1",
+        "microprice=0",
+        "backpressure"
+      ],
+      "fullDomain": "bounded time; full-width inputs",
+      "unprovenInThisJob": []
+    },
+    "tc_risk_gate": {
+      "result": "PROVED",
+      "runtimeSeconds": 71,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "tc_risk_gate_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 68,
+      "proofKind": "bounded BMC (depth 68)",
+      "assumptions": [
+        "initial reset only",
+        "kill_switch=1 on accepted inputs (kill-priority proof)"
+      ],
+      "properties": [
+        "64-cycle completion",
+        "busy blocks input",
+        "kill priority code 1",
+        "backpressure stability",
+        "accept iff code==0",
+        "code<=7"
+      ],
+      "fullDomain": "bounded time; full-width inputs",
+      "unprovenInThisJob": [
+        "full rule-chain arithmetic equivalence (delegated to SV step proof + Z3 math proof)"
+      ]
+    },
+    "g4_tc_fixed_mul_step": {
+      "result": "PROVED",
+      "runtimeSeconds": 0,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "g4_tc_fixed_mul_step_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 3,
+      "proofKind": "no-assumption local transition proof over all arbitrary prior states/inputs (depth 3 BMC)",
+      "assumptions": [],
+      "properties": [
+        "every register/output transition equals the explicit operational contract (valid/ready, reset, handshake, shift-add state updates, rounding/saturation output)"
+      ],
+      "fullDomain": "full-domain operational transition (universally quantified prior state/inputs; time-invariant)",
+      "unprovenInThisJob": [
+        "mathematical meaning of shift-add recurrence/rounding (Z3 math proof)"
+      ]
+    },
+    "g4_tc_ofi_step": {
+      "result": "PROVED",
+      "runtimeSeconds": 0,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "g4_tc_ofi_step_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 3,
+      "proofKind": "no-assumption local transition proof over all arbitrary prior states/inputs (depth 3 BMC)",
+      "assumptions": [],
+      "properties": [
+        "every register/output transition equals the explicit OFI saturating transition contract"
+      ],
+      "fullDomain": "full-domain operational transition",
+      "unprovenInThisJob": [
+        "integer-equivalence of saturation (Z3 math proof)"
+      ]
+    },
+    "g4_tc_microprice_step": {
+      "result": "PROVED",
+      "runtimeSeconds": 1,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "g4_tc_microprice_step_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 3,
+      "proofKind": "no-assumption local transition proof over all arbitrary prior states/inputs (depth 3 BMC)",
+      "assumptions": [],
+      "properties": [
+        "every register/output transition equals the explicit 129-bit numerator + 129-cycle divider operational contract"
+      ],
+      "fullDomain": "full-domain operational transition",
+      "unprovenInThisJob": [
+        "division/rounding mathematical contract (Z3 math proof)"
+      ]
+    },
+    "g4_tc_risk_gate_step": {
+      "result": "PROVED",
+      "runtimeSeconds": 1,
+      "log": "docs/tradingcore/evidence/g4-formal/sby-formal.log",
+      "top": "g4_tc_risk_gate_step_formal",
+      "tool": "SymbiYosys 0.46 + bitwuzla",
+      "depth": 3,
+      "proofKind": "no-assumption local transition proof over all arbitrary prior states/inputs (depth 3 BMC)",
+      "assumptions": [],
+      "properties": [
+        "every register/output transition equals the explicit risk-gate operational contract",
+        "decision priority chain",
+        "inductive safe-output invariant (out_valid -> accept iff code==0 and code<=7)"
+      ],
+      "fullDomain": "full-domain operational transition",
+      "unprovenInThisJob": [
+        "arithmetic predicate equivalence to software riskGateKernel (Z3 math proof)"
+      ]
+    }
+  },
+  "mathProofs": {
+    "evidence": "docs/tradingcore/evidence/g4-formal/math-proofs.json",
+    "total": 1060,
+    "proved": 1060,
+    "failed": 0,
+    "byModule": {
+      "tc_fixed_mul": {
+        "total": 271,
+        "proved": 271
+      },
+      "tc_microprice": {
+        "total": 396,
+        "proved": 396
+      },
+      "tc_risk_gate": {
+        "total": 389,
+        "proved": 389
+      },
+      "tc_ofi": {
+        "total": 4,
+        "proved": 4
+      }
+    },
+    "tool": {
+      "name": "Z3",
+      "version": "5.5.0",
+      "python": "3.14.10"
+    },
+    "assumptions": [
+      "Z3 proofs reason over the mathematical/operational contracts; the SBY/Bitwuzla step proofs connect the actual RTL register updates to those contracts without assumptions.",
+      "Bit-vector arithmetic uses SMT-LIB two's-complement semantics; signed product range proofs ensure no 128-bit overflow for the product fit.",
+      "Z3 Python bindings version 5.5.0.0 were installed locally from PyPI (free/open-source) for these lemmas; all proofs ran on the recorded host and completed with unsat on the negated goal."
+    ]
+  },
+  "fullWidthConclusion": {
+    "tc_fixed_mul": "PROVED: Z3 271 checks + g4_tc_fixed_mul_step no-assumption transition proof establish signed Q32.32 multiply/round/saturate for all signed 64-bit inputs.",
+    "tc_microprice": "PROVED (G4 129-bit numerator + 129-step divider): Z3 396 checks + g4_tc_microprice_step no-assumption transition proof establish exact numerator and restoring division/rounding for all unsigned 64-bit inputs (zero denominator 0/flag=1).",
+    "tc_risk_gate": "PROVED: Z3 389 checks + g4_tc_risk_gate_step no-assumption transition proof establish product, modulo, x1e8 thresholds, position/exposure comparisons and rule priority equal riskGateKernel for all 64-bit inputs/signed64 position.",
+    "tc_ofi": "PROVED arithmetic transition contract via Z3 4 checks + no-assumption transition proof (saturating signed-64 update for all unsigned 64-bit updates and signed64 state; first-event zero)."
+  },
+  "unprovenOrBounded": [
+    "Existing control/latency jobs remain bounded BMC (tc_fixed_mul depth 70, tc_ofi depth 6, tc_microprice_control depth 197, tc_microprice_zero depth 3, tc_risk_gate depth 68); bounded proofs are not labeled unbounded.",
+    "Z3 mathematical proofs use local z3-solver 5.5.0.0 (free/open-source) installed from PyPI; proof scripts are checked in and re-runnable.",
+    "No FPGA/silicon equivalence is implied by formal proofs; these are pre-silicon RTL/contract proofs."
+  ]
+}

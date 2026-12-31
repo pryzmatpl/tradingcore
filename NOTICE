@@ -1,0 +1,18 @@
+TradingCore
+Copyright 2026 PRIZM Piotr Slupski
+
+This product includes software developed at PRIZM (https://pryzm.at).
+
+Licensed under the GNU General Public License, Version 3. See LICENSE for the
+full text, and https://www.gnu.org/licenses/gpl-3.0.txt for the canonical copy.
+
+---
+
+LICENCE BOUNDARY
+
+The staging repository is GPL-3.0 as a whole. The fpga/ sub-tree is
+Apache-2.0 and carries its own LICENSE and NOTICE files inside it; those terms
+govern that sub-tree and are compatible with GPL-3.0 when distributed as a
+whole under GPL-3.0.
+
+See THIRD-PARTY-LICENSES.md for the tool/PDK boundary.

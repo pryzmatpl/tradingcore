@@ -1,0 +1,30 @@
+{
+  "name": "@pryzm/tradingcore",
+  "version": "0.1.0",
+  "private": false,
+  "description": "TradingCore fixed-point market-data and risk hardware kernels \u2014 RTL, FPGA AX7010 port, formal/sim evidence and spec",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pryzmatpl/tradingcore.git"
+  },
+  "homepage": "https://github.com/pryzmatpl/tradingcore#readme",
+  "type": "module",
+  "scripts": {
+    "asic:sim": "bash asic/sim.sh",
+    "asic:synth": "bash asic/synth.sh",
+    "boundary": "node tools/verify-public-boundary.mjs",
+    "evidence": "node tools/verify-evidence.mjs",
+    "fpga:build": "bash fpga/build.sh",
+    "fpga:formal": "bash fpga/formal.sh",
+    "fpga:math": "python3 fpga/math-proofs.py",
+    "fpga:sim": "bash fpga/sim.sh",
+    "test": "node --test tests/evidence.node-test.mjs && tsx --test tests/spec.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "@types/node": "^22.0.0"
+  }
+}

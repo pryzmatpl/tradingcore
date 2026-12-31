@@ -1,0 +1,16 @@
+# Yosys synthesis for TradingCore on ALINX AX7010 (xc7z010clg400-1, openXC7 flow).
+# Run from the staged build directory containing rtl/, synth/, build/.
+read_verilog -sv rtl/tc_fixed_mul_ax7010_core.sv
+read_verilog -sv rtl/tc_ofi_ax7010_core.sv
+read_verilog -sv rtl/tc_microprice.sv
+read_verilog -sv rtl/tc_risk_gate.sv
+read_verilog -sv rtl/tc_scan_x.sv
+read_verilog -sv rtl/tradingcore_top_jtag_x.sv
+read_verilog -sv -lib synth/cells_xtra.v
+hierarchy -top tradingcore_top_jtag_x
+check -assert
+synth_xilinx -family xc7 -top tradingcore_top_jtag_x -flatten
+opt -full
+write_json build/tc4.json
+write_verilog build/tc4_synth.v
+stat

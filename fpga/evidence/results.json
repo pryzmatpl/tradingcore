@@ -1,0 +1,433 @@
+{
+  "schema": "tradingcore.g4-fpga-hardware-test/v1",
+  "timestamp": "2026-12-31T11:44:03Z",
+  "host": "prizm",
+  "device": "xc7z010clg400-1",
+  "tests": [
+    {
+      "name": "id",
+      "ok": true,
+      "detail": "0x54434734 expected 0x54434734"
+    },
+    {
+      "name": "version",
+      "ok": true,
+      "detail": "0x00040000 expected 0x00040000"
+    },
+    {
+      "name": "clock_counter_running",
+      "ok": true,
+      "detail": "cycles=100396570 elapsed=2.006s measured=50.055 MHz (expect ~50 MHz)"
+    },
+    {
+      "name": "fixed_mul_case_0",
+      "ok": true,
+      "detail": "a=0 b=0 got=0 ovf=0 lat=65 exp=0 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_1",
+      "ok": true,
+      "detail": "a=4294967296 b=4294967296 got=4294967296 ovf=0 lat=65 exp=4294967296 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_2",
+      "ok": true,
+      "detail": "a=-9223372036854775808 b=9223372036854775807 got=-9223372036854775808 ovf=1 lat=65 exp=-9223372036854775808 exp_ovf=1"
+    },
+    {
+      "name": "fixed_mul_case_3",
+      "ok": true,
+      "detail": "a=9223372036854775807 b=9223372036854775807 got=9223372036854775807 ovf=1 lat=65 exp=9223372036854775807 exp_ovf=1"
+    },
+    {
+      "name": "fixed_mul_case_4",
+      "ok": true,
+      "detail": "a=-9223372036854775808 b=1 got=-2147483648 ovf=0 lat=65 exp=-2147483648 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_5",
+      "ok": true,
+      "detail": "a=-9223372036854775808 b=-9223372036854775808 got=9223372036854775807 ovf=1 lat=65 exp=9223372036854775807 exp_ovf=1"
+    },
+    {
+      "name": "fixed_mul_case_6",
+      "ok": true,
+      "detail": "a=-9223372036854775808 b=9223372036854775807 got=-9223372036854775808 ovf=1 lat=65 exp=-9223372036854775808 exp_ovf=1"
+    },
+    {
+      "name": "fixed_mul_case_7",
+      "ok": true,
+      "detail": "a=6442450944 b=9663676416 got=14495514624 ovf=0 lat=65 exp=14495514624 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_8",
+      "ok": true,
+      "detail": "a=-6442450944 b=9663676416 got=-14495514624 ovf=0 lat=65 exp=-14495514624 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_9",
+      "ok": true,
+      "detail": "a=9223372036854775807 b=2 got=4294967296 ovf=0 lat=65 exp=4294967296 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_10",
+      "ok": true,
+      "detail": "a=1 b=-2147483648 got=0 ovf=0 lat=65 exp=0 exp_ovf=0"
+    },
+    {
+      "name": "fixed_mul_case_11",
+      "ok": true,
+      "detail": "a=6403189993313297101 b=-2133596974271215167 got=-9223372036854775808 ovf=1 lat=65 exp=-9223372036854775808 exp_ovf=1"
+    },
+    {
+      "name": "ofi_case_0",
+      "ok": true,
+      "detail": "got=0 exp=0 lat=1"
+    },
+    {
+      "name": "ofi_case_1",
+      "ok": true,
+      "detail": "got=0 exp=0 lat=1"
+    },
+    {
+      "name": "ofi_case_2",
+      "ok": true,
+      "detail": "got=100000000 exp=100000000 lat=1"
+    },
+    {
+      "name": "ofi_case_3",
+      "ok": true,
+      "detail": "got=400000000 exp=400000000 lat=1"
+    },
+    {
+      "name": "ofi_case_4",
+      "ok": true,
+      "detail": "got=-100000000 exp=-100000000 lat=1"
+    },
+    {
+      "name": "ofi_case_5",
+      "ok": true,
+      "detail": "got=0 exp=0 lat=1"
+    },
+    {
+      "name": "ofi_case_6",
+      "ok": true,
+      "detail": "got=0 exp=0 lat=1"
+    },
+    {
+      "name": "ofi_case_7",
+      "ok": true,
+      "detail": "got=0 exp=0 lat=1"
+    },
+    {
+      "name": "ofi_case_8",
+      "ok": true,
+      "detail": "got=262000000 exp=262000000 lat=1"
+    },
+    {
+      "name": "ofi_case_9",
+      "ok": true,
+      "detail": "got=644000000 exp=644000000 lat=1"
+    },
+    {
+      "name": "ofi_case_10",
+      "ok": true,
+      "detail": "got=338000000 exp=338000000 lat=1"
+    },
+    {
+      "name": "ofi_case_11",
+      "ok": true,
+      "detail": "got=798000000 exp=798000000 lat=1"
+    },
+    {
+      "name": "ofi_case_12",
+      "ok": true,
+      "detail": "got=518000000 exp=518000000 lat=1"
+    },
+    {
+      "name": "ofi_case_13",
+      "ok": true,
+      "detail": "got=-182000000 exp=-182000000 lat=1"
+    },
+    {
+      "name": "ofi_case_14",
+      "ok": true,
+      "detail": "got=504000000 exp=504000000 lat=1"
+    },
+    {
+      "name": "ofi_case_15",
+      "ok": true,
+      "detail": "got=-63000000 exp=-63000000 lat=1"
+    },
+    {
+      "name": "ofi_case_16",
+      "ok": true,
+      "detail": "got=-650000000 exp=-650000000 lat=1"
+    },
+    {
+      "name": "ofi_case_17",
+      "ok": true,
+      "detail": "got=-31000000 exp=-31000000 lat=1"
+    },
+    {
+      "name": "ofi_case_18",
+      "ok": true,
+      "detail": "got=756000000 exp=756000000 lat=1"
+    },
+    {
+      "name": "ofi_case_19",
+      "ok": true,
+      "detail": "got=196000000 exp=196000000 lat=1"
+    },
+    {
+      "name": "ofi_case_20",
+      "ok": true,
+      "detail": "got=-84000000 exp=-84000000 lat=1"
+    },
+    {
+      "name": "ofi_case_21",
+      "ok": true,
+      "detail": "got=117000000 exp=117000000 lat=1"
+    },
+    {
+      "name": "ofi_case_22",
+      "ok": true,
+      "detail": "got=798000000 exp=798000000 lat=1"
+    },
+    {
+      "name": "ofi_case_23",
+      "ok": true,
+      "detail": "got=-87000000 exp=-87000000 lat=1"
+    },
+    {
+      "name": "ofi_case_24",
+      "ok": true,
+      "detail": "got=-272000000 exp=-272000000 lat=1"
+    },
+    {
+      "name": "ofi_case_25",
+      "ok": true,
+      "detail": "got=-775000000 exp=-775000000 lat=1"
+    },
+    {
+      "name": "ofi_case_26",
+      "ok": true,
+      "detail": "got=-1148000000 exp=-1148000000 lat=1"
+    },
+    {
+      "name": "ofi_case_27",
+      "ok": true,
+      "detail": "got=-409000000 exp=-409000000 lat=1"
+    },
+    {
+      "name": "ofi_case_28",
+      "ok": true,
+      "detail": "got=-1085000000 exp=-1085000000 lat=1"
+    },
+    {
+      "name": "ofi_case_29",
+      "ok": true,
+      "detail": "got=-774000000 exp=-774000000 lat=1"
+    },
+    {
+      "name": "ofi_case_30",
+      "ok": true,
+      "detail": "got=-837000000 exp=-837000000 lat=1"
+    },
+    {
+      "name": "ofi_case_31",
+      "ok": true,
+      "detail": "got=-691000000 exp=-691000000 lat=1"
+    },
+    {
+      "name": "ofi_case_32",
+      "ok": true,
+      "detail": "got=9223372036854775807 exp=9223372036854775807 lat=1"
+    },
+    {
+      "name": "ofi_case_33",
+      "ok": true,
+      "detail": "got=-9223372036854775808 exp=-9223372036854775808 lat=1"
+    },
+    {
+      "name": "ofi_case_34",
+      "ok": true,
+      "detail": "got=9223372036854775807 exp=9223372036854775807 lat=1"
+    },
+    {
+      "name": "ofi_case_35",
+      "ok": true,
+      "detail": "got=-9223372036854775808 exp=-9223372036854775808 lat=1"
+    },
+    {
+      "name": "ofi_case_36",
+      "ok": true,
+      "detail": "got=-9223372036854775808 exp=-9223372036854775808 lat=1"
+    },
+    {
+      "name": "microprice_case_0",
+      "ok": true,
+      "detail": "got=18446744073709551615 exp=18446744073709551615 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_1",
+      "ok": true,
+      "detail": "got=13835058055282163712 exp=13835058055282163712 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_2",
+      "ok": true,
+      "detail": "got=10050000000 exp=10050000000 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_3",
+      "ok": true,
+      "detail": "got=0 exp=0 divzero=1 exp_dz=1 lat=1"
+    },
+    {
+      "name": "microprice_case_4",
+      "ok": true,
+      "detail": "got=9223372036854775808 exp=9223372036854775808 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_5",
+      "ok": true,
+      "detail": "got=9223372036854775808 exp=9223372036854775808 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_6",
+      "ok": true,
+      "detail": "got=12345678901235 exp=12345678901235 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_7",
+      "ok": true,
+      "detail": "got=2262428006360306346 exp=2262428006360306346 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_8",
+      "ok": true,
+      "detail": "got=10888286701490855693 exp=10888286701490855693 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_9",
+      "ok": true,
+      "detail": "got=15498597883676173976 exp=15498597883676173976 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_10",
+      "ok": true,
+      "detail": "got=5510456249756337355 exp=5510456249756337355 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_11",
+      "ok": true,
+      "detail": "got=7791122080525440925 exp=7791122080525440925 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_12",
+      "ok": true,
+      "detail": "got=11478611324556624256 exp=11478611324556624256 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_13",
+      "ok": true,
+      "detail": "got=10121438599161257601 exp=10121438599161257601 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_14",
+      "ok": true,
+      "detail": "got=5322870872473089442 exp=5322870872473089442 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_15",
+      "ok": true,
+      "detail": "got=9401904634883167363 exp=9401904634883167363 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "microprice_case_16",
+      "ok": true,
+      "detail": "got=13383874820087918012 exp=13383874820087918012 divzero=0 exp_dz=0 lat=194"
+    },
+    {
+      "name": "risk_gate_case_0",
+      "ok": true,
+      "detail": "got accept=1 code=0 lat=65 exp accept=1 code=0"
+    },
+    {
+      "name": "risk_gate_case_1",
+      "ok": true,
+      "detail": "got accept=0 code=1 lat=65 exp accept=0 code=1"
+    },
+    {
+      "name": "risk_gate_case_2",
+      "ok": true,
+      "detail": "got accept=0 code=2 lat=65 exp accept=0 code=2"
+    },
+    {
+      "name": "risk_gate_case_3",
+      "ok": true,
+      "detail": "got accept=0 code=7 lat=65 exp accept=0 code=7"
+    },
+    {
+      "name": "risk_gate_case_4",
+      "ok": true,
+      "detail": "got accept=0 code=7 lat=65 exp accept=0 code=7"
+    },
+    {
+      "name": "risk_gate_case_5",
+      "ok": true,
+      "detail": "got accept=0 code=7 lat=65 exp accept=0 code=7"
+    },
+    {
+      "name": "risk_gate_case_6",
+      "ok": true,
+      "detail": "got accept=0 code=3 lat=65 exp accept=0 code=3"
+    },
+    {
+      "name": "risk_gate_case_7",
+      "ok": true,
+      "detail": "got accept=0 code=4 lat=65 exp accept=0 code=4"
+    },
+    {
+      "name": "risk_gate_case_8",
+      "ok": true,
+      "detail": "got accept=1 code=0 lat=65 exp accept=1 code=0"
+    },
+    {
+      "name": "risk_gate_case_9",
+      "ok": true,
+      "detail": "got accept=1 code=0 lat=65 exp accept=1 code=0"
+    },
+    {
+      "name": "risk_gate_case_10",
+      "ok": true,
+      "detail": "got accept=0 code=5 lat=65 exp accept=0 code=5"
+    },
+    {
+      "name": "risk_gate_case_11",
+      "ok": true,
+      "detail": "got accept=0 code=6 lat=65 exp accept=0 code=6"
+    },
+    {
+      "name": "risk_gate_case_12",
+      "ok": true,
+      "detail": "got accept=0 code=6 lat=65 exp accept=0 code=6"
+    }
+  ],
+  "failures": [],
+  "clockMeasurement": {
+    "cycles": 100396570,
+    "elapsedSeconds": 2.005732789999456,
+    "measuredFabricMHz": 50.05480814821162,
+    "method": "free-running fabric cycle counter read over JTAG before/after 2 s sleep; host read timestamps averaged"
+  },
+  "latency_fixed_mul_raw_cycles": 65,
+  "latency_ofi_raw_cycles": 1,
+  "latency_microprice_raw_cycles": 194,
+  "latency_risk_gate_raw_cycles": 65,
+  "latency_note": "raw cycles from argument launch edge to controller out_valid capture; OFI=1; multicycle modules include one synchronous observation edge over RTL contract cycles (fixed_mul/microprice/risk_gate).",
+  "host_jtag_latency": "register accesses go over JTAG/FTDI; see elapsed wall time per job; not fabric kernel latency.",
+  "checks": 82,
+  "failed": 0
+}
