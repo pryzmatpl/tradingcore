@@ -301,3 +301,5 @@ TRADINGCORE_FPGA_WORK=/tmp/tradingcore-fpga bash fpga/run.sh
 The board said yes on 2026-12-31. The evidence above is how we know it was the
 board we think it is, running the design we think it is, and answering the
 questions we think we asked.
+
+*Published on the Pryzm insights site: https://pryzm.at/insights/tradingcore-real-fpga-three-bugs.*

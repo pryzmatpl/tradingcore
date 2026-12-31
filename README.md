@@ -216,6 +216,8 @@ test/           Node evidence tests + TypeScript spec tests
 
 ## A write-up of the project
 
+Published on the Pryzm insights site: **https://pryzm.at/insights/tradingcore-real-fpga-three-bugs**.
+
 [`docs/BLOG.md`](docs/BLOG.md) is the project write-up: the four kernels, the
 three hardware failures that simulation could not see, the timing fight, the
 proof chain, the board result and what is **not** verified.
