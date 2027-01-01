@@ -3,10 +3,12 @@
 **PRIZM TradingCore** · normative companion: `tools/spec/tradingcore-spec.ts`,
 `tools/spec/tradingcore-registers.ts`, `tools/spec/tiers.ts`.
 
-This document describes the four synthesizable TradingCore hardware kernels and
-the four-kernel top-level tile implemented in `src/`. The AX7010 FPGA lane
-in `fpga/` instantiates the same kernel contracts behind a BSCANE2 JTAG register
-top. It does **not** claim a taped-out chip, foundry sign-off, or silicon
+This document describes the four synthesizable TradingCore hardware kernels,
+the four-kernel top-level tile in `src/`, and the G11 PS-to-PL streaming top
+in `g11/`. The base AX7010 FPGA lane in `fpga/` instantiates the same kernel
+contracts behind a BSCANE2 JTAG register top; G11 adds a Zynq PS7 AXI-Lite
+control plane, an AXI3 HP0 DMA master and integrated Mode A/B packet engine.
+Nothing here claims a taped-out chip, foundry sign-off, or silicon
 measurements.
 
 ## 1. Fixed-point contract
@@ -108,7 +110,58 @@ physical implementation. The AX7010 FPGA lane (`fpga/`) adds a JTAG register
 top around the same kernels for physical hardware validation; it is also not a
 full SoC/AXI/DMA/PCIe integration.
 
-## 4. Evidence tiers
+## 4. G11 PS-to-PL streaming top (`g11/`)
+
+`g11/rtl/tc11_top.sv` wraps the Zynq PS7 hard block and `tc11_core` on the
+ALINX AX7010 (`xc7z010clg400-1`). It keeps the board's 50 MHz PL reference on
+U18 and implements two PS-PL paths:
+
+- **Control plane:** PS `MAXIGP0` (32-bit AXI3) → AXI4-Lite slave in
+  `tc11_core`, base `0x40000000`. The register map is `g11/register-map.json`
+  (ID `0x54433131`, version `0x000b0000`, capabilities `0x000007ff`).
+- **Data plane:** `tc11_dma_axi3_master` on `SAXIHP0` (64-bit AXI3 master,
+  8-beat 64-byte INCR bursts, 16 × 64-bit input and output FIFOs). Every
+  8 × 64-bit input packet produces exactly one output packet. AXI
+  errors/abort set sticky status/counters and drain accepted bursts rather
+  than dropping responses.
+
+The packet engine has two flows:
+
+- **Mode A:** independent tagged requests to `tc_ofi`
+  (`fpga/rtl/tc_ofi_ax7010_core.sv`), `tc11_fixed_mul_dsp`,
+  `tc11_microprice_fast` and `tc11_risk_gate_fast2`; a 4-entry descriptor
+  queue allows up to four engines in flight with completions emitted in global
+  submission order.
+- **Mode B:** integrated market-data flow. A Mode B packet waits for Mode A
+  work to drain, runs OFI and microprice, applies the risk decision with the
+  configured limits and position/exposure state, updates exposure on
+  acceptance, and emits a full decision packet.
+
+**Shared multiplier and risk-gate contract.** `tc11_risk_gate_fast2.sv`
+implements exact **32-cycle latency / 33-cycle initiation interval** risk
+validation. One core-level 16-DSP 64×64 multiplier is time-shared between the
+risk gate's `price*qty`, `max_notional*1e8` and
+`(max_exposure-exposure)*1e8` products and the Mode B exposure unit. The two
+owners are never concurrent: Mode B completes risk before starting exposure,
+and Mode B blocks Mode A dispatch while active. Total DSP usage is 48/80.
+Check ordering and reject codes stay identical to the canonical risk gate
+(kill 1, stale 2, invalid/tick/lot 7, max quantity 3, max notional 4, max
+position 5, max exposure 6, accept 0).
+
+**Safety.** Sticky emergency-stop survives ordinary soft reset and clears only
+on the magic `0xA5A50001` write; watchdog, stale-feed and disabled-engine
+states block risk acceptance. See `g11/README.md`, `g11/rtl/` and
+`evidence/g11/` for the 32-cycle implementation, the six-iteration optimization
+history, and the RF2 physical-partial record.
+
+**Evidence tiers:** the G11 routed build is static nextpnr timing
+(`50.8311 MHz`, 16,219/17,600 LUT, 48/80 DSP); the RF2 hardware run is
+**`PHYSICAL_PARTIAL`** with exact PL+DMA Mode A/B outputs on tested streams,
+while the full 50,000-vector risk corpus, isolated physical 32/33 timing,
+extended safety matrix, ARM Cortex-A9 benchmark, complete PS-to-PL timing,
+actual board clock and power/thermal remain `NOT_MEASURED`.
+
+## 5. Evidence tiers
 
 | Subject                          | Tier                      | Evidence |
 | -------------------------------- | ------------------------- | -------- |
@@ -117,6 +170,8 @@ full SoC/AXI/DMA/PCIe integration.
 | bounded formal proofs            | measured (bounded scope)  | `evidence/rtl/rtl-formal.log`, `evidence/formal/proof-manifest.json` |
 | Z3 full-width arithmetic lemmas  | measured (proved)         | `evidence/formal/math-proofs.json` |
 | Yosys synthesis + Verilator lint | measured                  | `evidence/rtl/rtl-yosys-synth.log`, `evidence/rtl/rtl-verilator-lint.log` |
-| AX7010 physical FPGA validation  | measured                  | `fpga/evidence/README.md`, `fpga/evidence/results.json`, `fpga/evidence/bitstream/tc4.bit` |
+| AX7010 four-kernel physical FPGA validation | measured | `fpga/evidence/README.md`, `fpga/evidence/results.json`, `fpga/evidence/bitstream/tc4.bit` |
+| G11 routed build (rf2_shared48 seed 2) | measured (static route) | `evidence/g11/results.json`, `evidence/g11/opt6/G11-OPT6-CANDIDATES.json` |
+| G11-RF2 physical FPGA run | **`PHYSICAL_PARTIAL`** (tested PL+DMA streams exact; full risk corpus/ARM/end-to-end `NOT_MEASURED`) | `evidence/g11/rf2/`, `docs/fpga-validation/README.md` |
 | ASIC top-level integration sim + generic synth | measured | `asic/evidence/tb-top.log`, `asic/evidence/synth-top.log` |
-| top-level routed die / package / foundry sign-off / silicon | absent | not claimed; see `spec/tradingcore-asic-lane.md` |
+| top-level routed die / package / foundry sign-off / silicon | absent | not claimed; see `docs/ASIC.md` |

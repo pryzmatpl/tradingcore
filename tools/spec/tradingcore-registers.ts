@@ -2,7 +2,7 @@
  * TradingCore machine-checkable interface definitions.
  *
  * This file is the host/integration contract that accompanies the RTL in
- * `asic/rtl/` and `fpga/rtl/`. It deliberately contains only values that are
+ * `src/` and `fpga/rtl/`. It deliberately contains only values that are
  * implemented by that RTL (reject codes, kernel identifiers, top-level ports)
  * so the specification cannot claim a register block that does not exist.
  */
@@ -81,7 +81,7 @@ export interface PortContract {
   readonly signed?: boolean;
 }
 
-/** Top-level four-kernel tile ports implemented by `asic/rtl/tc_top.sv`. */
+/** Top-level four-kernel tile ports implemented by `src/tc_top.sv`. */
 export const TC_TOP_PORTS: readonly PortContract[] = [
   { name: "clk", direction: "input", width: 1 },
   { name: "rst_n", direction: "input", width: 1 },

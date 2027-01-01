@@ -8,6 +8,9 @@ shared one 64×64 DSP multiplier with the exposure path, routed the result at
 reached `PHYSICAL_PARTIAL`: exact outputs on the PL+DMA path, not a full
 physical pass.*
 
+*Part 2 of 2. The earlier four-kernel JTAG board bring-up is in
+[`BLOG.md`](BLOG.md).*
+
 ---
 
 ## Where the project stood

@@ -4,6 +4,10 @@
 an ALINX AX7010, and the failures that turned a working RTL into a working
 board.*
 
+*Part 1 of 2. The G11 follow-up — PS-to-PL streaming, six optimization
+iterations, the shared-DSP 32-cycle risk gate and the first
+`PHYSICAL_PARTIAL` physical run — is in [`BLOG-G11.md`](BLOG-G11.md).*
+
 ---
 
 ## The claim on the table

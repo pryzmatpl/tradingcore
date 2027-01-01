@@ -1,7 +1,7 @@
 /**
  * TradingCore — normative, machine-checkable specification.
  *
- * The human-readable half lives in `spec/tradingcore-microarchitecture-spec.md`.
+ * The human-readable half lives in `docs/ARCHITECTURE.md`.
  * This module owns the constants and claim tiers that tests and the release
  * gate evaluator read, so prose and code cannot drift silently.
  *
