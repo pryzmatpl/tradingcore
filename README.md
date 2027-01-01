@@ -7,6 +7,13 @@ evidence, and a port that runs on a real **ALINX AX7010** FPGA.
 **The claim is simple: exact fixed-point arithmetic for the full 64-bit input
 domain, and a board result with the numbers and artefacts to back it up.**
 
+The release has two FPGA chapters, kept separate: the four-kernel JTAG
+validation on AX7010 (**82 / 82 PASS**, kernel-scoped) and the later G11
+PS-to-PL streaming architecture whose first physical RF2 run is
+**`PHYSICAL_PARTIAL`** — exact PL+DMA functional outputs on the tested streams,
+with the full risk corpus, isolated 32/33 physical timing, ARM CPU and complete
+PS-to-PL performance still **`NOT_MEASURED`**.
+
 TradingCore is not a trading strategy, not a live order router and not a
 taped-out ASIC. It is the arithmetic and control layer that a trading system
 puts in front of an order: order-flow imbalance, microprice, pre-trade risk
@@ -77,6 +84,32 @@ are in [`fpga/evidence/README.md`](fpga/evidence/README.md) and
 ![ALINX AX7010 board: annotated top view showing the Zynq-7000 XC7Z010, USB UART, USB host/slave, Gigabit Ethernet, HDMI, JTAG, 512 DDR3 and 40-pin expansion ports](docs/img/ax7010-board.jpg)
 
 *Board photo: [ALINX AX7010 official board image](https://www.en.alinx.com/public/upload/image/20241128/AX7010-9.jpg) — product page: [en.alinx.com AX7010](https://www.en.alinx.com/Product/SoC-development-Boards/Zynq-7000-SoC/AX7010.html).*
+
+### G11 PS-to-PL streaming and 32-cycle risk gate — `PHYSICAL_PARTIAL`
+
+G11 moves TradingCore from the kernel-scoped JTAG top to a Zynq PS-to-PL
+streaming design: AXI4-Lite control on MAXIGP0, an AXI3 HP0 DMA master with
+8-beat 64-bit bursts, an 8 × 64-bit packet engine with Mode A and Mode B flows,
+and safety gating (sticky e-stop, watchdog, stale feed, disabled engines).
+`g11/rtl/tc11_risk_gate_fast2.sv` implements an exact 32-cycle latency /
+33-cycle initiation-interval risk gate that time-multiplexes one 16-DSP 64×64
+multiplier with the Mode B exposure unit (48 DSP total).
+
+| G11-RF2 check | Measured | Boundary |
+| --- | --- | --- |
+| Candidate `rf2_shared48` seed 2 routed | **16,219 / 17,600 LUT (92.15%)**, 6,657 FF, 1,038 CARRY4, **48 / 80 DSP**, 0 BRAM, **50.8311 MHz**, 19.673 ns min period, **+0.327 ns** slack @ 50 MHz | routed static timing only |
+| Exact image programmed | SHA-256 `26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089`, 2,083,887 bytes; `openFPGALoader` exit 0, `isc_done=1 isc_ena=0 init=1 done=1` | programmed, not a full pass |
+| Firmware + GP0 | matching `tc11_fw.bin` started; mailbox ID `0x54433131`, version `0x000b0000`, caps `0x000007ff`; GP0 ID/version read and register write/read passed | firmware `cmd=1` overall status 1; safety sub-fields `estop_ok=1`, `dma_abort_ok=1`, `reset_ok=1` |
+| Mode A mixed 4,096 packets | **99,092 PL cycles** = 24.19 cycles/pkt = 1.982 ms = **2.067M packets/s** at 50 MHz nominal; full 262,144-byte output exact vs Python reference (contains 1,024 risk packets) | PL+DMA kernel path, JTAG outside cycle window; not PS end-to-end |
+| Mode A mixed 67 packets | 1,720 PL cycles; output exact vs Python reference | same boundary |
+| Mode B shared stress, 60 events | **42 accepted, 6 rejected**, 48 risk checks, 0 errors, **9,418 PL cycles** = 188.36 µs = 318.5k events/s at 50 MHz nominal; output exact vs Python reference | shared risk/exposure multiplier path |
+| DMA size sweep | 8 / 128 / 4096 / 32768 beats: done, read=written, error_count=0 | transfer-level check |
+| NOT_MEASURED | full 50,000-vector physical risk corpus; isolated physical 32-cycle latency / 33-cycle II; extended safety matrix; 10M physical operations; complete PS-to-PL end-to-end timing; ARM Cortex-A9 benchmark; actual board clock; power/thermal | **`PHYSICAL_PARTIAL`**; board needs manual KEY1 / 5 V power cycle after validation-firmware load wedged PS/debug state |
+
+Full G11 evidence, reports, structured results and raw logs are in
+[`evidence/g11/`](evidence/g11/README.md) and
+[`g11/README.md`](g11/README.md). No FPGA acceleration over CPU or ARM is
+claimed; the ARM reference is `NOT_MEASURED`.
 
 ### Formal and simulation — PASS
 
@@ -169,6 +202,15 @@ settings, timing numbers and what the board test does and does not prove.
 
 Stated plainly, because an FPGA result invites over-reading:
 
+- **G11 is `PHYSICAL_PARTIAL`, not a full physical pass.** The RF2 image was
+  programmed and the Mode A/B PL+DMA tests matched the Python reference, but
+  the full 50,000-vector physical risk corpus, isolated physical 32-cycle
+  latency / 33-cycle II, the extended shared-multiplier/backpressure/reset/
+  disabled-engine safety matrix, 10M physical operations, complete PS-to-PL
+  end-to-end timing, the ARM Cortex-A9 benchmark, actual board clock and
+  power/thermal are **NOT MEASURED**. The firmware `cmd=1` digest path failed
+  at the firmware level (safety sub-fields passed) and a validation-firmware
+  load left the PS/debug state wedged; the board needs a manual power cycle.
 - **Power and thermal are NOT MEASURED.** No current probe, rail
   instrumentation or temperature chamber was used.
 - **No sustained hardware throughput or long-duration soak.** Vectors are
@@ -214,6 +256,11 @@ project settled on is the same rule used in the Jane Street sibling project:
 
 ```
 src/            canonical RTL: four kernels + tc_top four-kernel integration tile
+g11/            G11 PS-to-PL streaming design (PHYSICAL_PARTIAL RF2)
+  rtl/            tc11_core, DMA, fast engines, shared-DSP risk gate fast2
+  firmware/       Cortex-A9 bare-metal firmware and reference model
+  constraints/    AX7010 XDC, register-map.json, synth.ys, build.sh
+  tb/             AXI-Lite/AXI3 core testbench
 fpga/           VALIDATED ALINX AX7010 port
   README.md       board flow, timing, measurements, and what the board proves
   rtl/            AX7010 cores, BSCANE2 scan bridge, JTAG register top
@@ -229,20 +276,26 @@ asic/           pre-silicon ASIC lane (IHP SG13G2)
   evidence/       tc_top simulation + generic synthesis logs
   sim.sh / synth.sh
 docs/           ARCHITECTURE.md, VERIFICATION.md, ASIC.md, BLOG.md,
-                fpga-validation/README.md, img/
+                BLOG-G11.md, fpga-validation/README.md, img/
 tools/spec/     machine-checkable spec, registers and claim tiers (TypeScript)
 tools/          public-boundary scan and evidence verifier
-evidence/       canonical RTL simulation/formal/synthesis logs + Z3 proofs
+evidence/       canonical RTL logs + evidence/g11/ (G11-RF2 PHYSICAL_PARTIAL)
 test/           Node evidence tests + TypeScript spec tests
 ```
 
-## A write-up of the project
+## Write-ups of the project
 
-Published on the Pryzm insights site: **https://pryzm.at/insights/tradingcore-real-fpga-three-bugs**.
-
-[`docs/BLOG.md`](docs/BLOG.md) is the project write-up: the four kernels, the
-three hardware failures that simulation could not see, the timing fight, the
-proof chain, the board result and what is **not** verified.
+1. **First board run** — published on the Pryzm insights site:
+   **https://pryzm.at/insights/tradingcore-real-fpga-three-bugs**.
+   [`docs/BLOG.md`](docs/BLOG.md) is the project write-up: the four kernels, the
+   three hardware failures that simulation could not see, the timing fight, the
+   proof chain, the board result and what is **not** verified.
+2. **G11 optimization and first partial physical run** — published at
+   **https://pryzm.at/insights/tradingcore-g11-32-cycle-risk-gate**.
+   [`docs/BLOG-G11.md`](docs/BLOG-G11.md) covers the six optimization
+   iterations, the shared-DSP 32-cycle risk gate, the exact bitstream
+   programming and PL+DMA reference matches, and why the result is
+   `PHYSICAL_PARTIAL` with the remaining items `NOT_MEASURED`.
 
 ## Repository
 

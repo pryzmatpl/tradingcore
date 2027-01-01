@@ -1,0 +1,20 @@
+=== CMD1 LIVE Fri Jan  1 10:14:35 UTC 2027 ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Warn : gdb services need one or more targets defined
+CMD3_DONE iters=0 status=0x00000000
+DUMP T0_500ms ctrl=0x0000003f status=0x00000900 dma_status=0x00080000 job=0x00000002 reads=0x00008000 writes=0x00008000 lastcyc=0x0001828c pkts_sub=0x00002221 pkts_comp=0x00002221 pkts_err=0x000000f7 err=0x000000f7 stall=0x0001999e reset=0x00000002
+DUMP T0_500ms MB cmd=0x00000001 last=0x00000003 done=0x00000000 status=0x00000000 ma_err=0x00000067 mb_err=0x000000c8
+DUMP T1_4000ms ctrl=0x0000003f status=0x00000900 dma_status=0x00080000 job=0x00000002 reads=0x00000080 writes=0x00000080 lastcyc=0x000001e9 pkts_sub=0x00000010 pkts_comp=0x00000010 pkts_err=0x00000001 err=0x00000001 stall=0x00000039 reset=0x00000004
+DUMP T1_4000ms MB cmd=0x00000001 last=0x00000001 done=0x00000001 status=0x00000001 ma_err=0x00000067 mb_err=0x000000cb
+CMD1_DONE done=1 iters=0 status=0x00000001
+DUMP T2_done ctrl=0x0000003f status=0x00000900 dma_status=0x00080000 job=0x00000002 reads=0x00000080 writes=0x00000080 lastcyc=0x000001e9 pkts_sub=0x00000010 pkts_comp=0x00000010 pkts_err=0x00000001 err=0x00000001 stall=0x00000039 reset=0x00000004
+DUMP T2_done MB cmd=0x00000001 last=0x00000001 done=0x00000001 status=0x00000001 ma_err=0x00000067 mb_err=0x000000cb
+shutdown command invoked
+live_rc=0

@@ -1,0 +1,28 @@
+=== HOST COMPARISON OF EXISTING RAW DUMPS (read-only, 2027-01-01T15:02Z) ===
+Source files on the FPGA host work directory (produced during the 2027-01-01T10:06Z campaign;
+no USB/JTAG/board command was issued for this comparison):
+  out_hw_<N>.bin   = DMA output dumped from PL output buffer for N firmware-generated Mode A packets
+  exp_fw_<N>.bin   = independent Python reference output for the same packets
+  rf2_stress_out.bin / rf2_stress_exp.bin = Mode B 60-event stress output / reference
+  out_mixa.bin / exp_mixa.bin = 67-packet simulation-vector output / reference
+
+N=64 bytes=4096 expected_bytes=32768
+hw_prefix_sha256=4c2ea8dd6151589a1baa4ececa3af3abf789f28f263b80f90dd7dcfe50012059
+exp_prefix_sha256=4c2ea8dd6151589a1baa4ececa3af3abf789f28f263b80f90dd7dcfe50012059
+cmp=MATCH
+N=256 bytes=16384 expected_bytes=131072
+hw_prefix_sha256=12f3bfcae651b87548c5c8f09171620783c0358f1000f2b147e82a6552984470
+exp_prefix_sha256=12f3bfcae651b87548c5c8f09171620783c0358f1000f2b147e82a6552984470
+cmp=MATCH
+N=1024 bytes=65536 expected_bytes=262144
+hw_prefix_sha256=042ec7e71f7fa558a51f5025ef728d893460c0d08d1f942ec3da6bd62ed4cbd2
+exp_prefix_sha256=042ec7e71f7fa558a51f5025ef728d893460c0d08d1f942ec3da6bd62ed4cbd2
+cmp=MATCH
+N=4096 bytes=262144 expected_bytes=262144
+hw_prefix_sha256=2b99edebf87d3e0fc6ee0fede386a3f3f03c71e881b7e8c3255cd0818a15f3ad
+exp_prefix_sha256=2b99edebf87d3e0fc6ee0fede386a3f3f03c71e881b7e8c3255cd0818a15f3ad
+cmp=MATCH
+MIXA_HW=a4fe39cc49d40efcf69e4cfc8a74dea0314429c8a0e3aa289dc91be1120cbd9d
+MIXA_EXP=a4fe39cc49d40efcf69e4cfc8a74dea0314429c8a0e3aa289dc91be1120cbd9d
+STRESS_HW=a04ca8472e77af24cd7220e6fe41af89cc9af6ba1805f0671036d85dfd663cee
+STRESS_EXP=a04ca8472e77af24cd7220e6fe41af89cc9af6ba1805f0671036d85dfd663cee

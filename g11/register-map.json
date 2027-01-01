@@ -1,0 +1,691 @@
+{
+  "schema": "tradingcore.g11-register-map/v1",
+  "id": "0x54433131",
+  "version": "0x000B0000",
+  "capabilities": "0x000007FF",
+  "bus": "AXI4-Lite 32-bit slave on PS MAXIGP0 (GP0 base 0x40000000, low 12 address bits decoded)",
+  "emergencyRecoveryMagic": "0xA5A50001",
+  "distinctFromG6G9": true,
+  "registers": [
+    {
+      "offset": 0,
+      "offset_hex": "0x000",
+      "name": "ID",
+      "access": "RO",
+      "resetValue": "0x54433131",
+      "description": "Device identification ASCII \"TC11\"."
+    },
+    {
+      "offset": 4,
+      "offset_hex": "0x004",
+      "name": "VERSION",
+      "access": "RO",
+      "resetValue": "0x000B0000",
+      "description": "G11 major.minor version 11.0."
+    },
+    {
+      "offset": 8,
+      "offset_hex": "0x008",
+      "name": "BUILD_ID",
+      "access": "RO",
+      "resetValue": "0x00000001",
+      "description": "G11 build identifier."
+    },
+    {
+      "offset": 12,
+      "offset_hex": "0x00c",
+      "name": "CAPABILITIES",
+      "access": "RO",
+      "resetValue": "0x000007FF",
+      "description": "Capability bitmap: OFI, MICROPRICE, FIXED_MUL, RISK_GATE, MODE_A, MODE_B, DMA, AXI_HP, IRQ, WATCHDOG, ESTOP."
+    },
+    {
+      "offset": 16,
+      "offset_hex": "0x010",
+      "name": "CTRL",
+      "access": "RW",
+      "resetValue": "0x0000001F",
+      "description": "Module enables; EXEC_ENABLE resets 0 (orders blocked by default); bit7 SOFT_RESET self-clearing."
+    },
+    {
+      "offset": 20,
+      "offset_hex": "0x014",
+      "name": "STATUS",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Live status: ptp, watchdog, e-stop, FIFO full/valid, busy, DMA busy/done/error/aborted, soft-reset pending."
+    },
+    {
+      "offset": 24,
+      "offset_hex": "0x018",
+      "name": "IRQ_STATUS",
+      "access": "RW1C",
+      "resetValue": "0x00000000",
+      "description": "Interrupt status; write 1 to clear. Bits: FIFO, accept, reject, watchdog, emergency, fixed overflow, protocol error, DMA done, DMA error."
+    },
+    {
+      "offset": 28,
+      "offset_hex": "0x01c",
+      "name": "IRQ_MASK",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Interrupt mask; irq = |(IRQ_STATUS & IRQ_MASK)."
+    },
+    {
+      "offset": 32,
+      "offset_hex": "0x020",
+      "name": "WATCHDOG_CTRL",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "bit0 KICK (write 1 resets counter); bit1 ENABLE."
+    },
+    {
+      "offset": 36,
+      "offset_hex": "0x024",
+      "name": "WATCHDOG_TIMEOUT",
+      "access": "RW",
+      "resetValue": "0x00010000",
+      "description": "Watchdog timeout in 50 MHz core cycles."
+    },
+    {
+      "offset": 40,
+      "offset_hex": "0x028",
+      "name": "EMERGENCY_STOP",
+      "access": "RW1S",
+      "resetValue": "0x00000000",
+      "description": "Write bit0=1 to latch sticky emergency stop; remains sticky through ordinary soft reset."
+    },
+    {
+      "offset": 44,
+      "offset_hex": "0x02c",
+      "name": "EMERGENCY_CLEAR",
+      "access": "WO",
+      "resetValue": "0x00000000",
+      "description": "Operator recovery: write 0xA5A50001 with all byte strobes to clear emergency stop and watchdog expiry; other values ignored."
+    },
+    {
+      "offset": 48,
+      "offset_hex": "0x030",
+      "name": "OFI_THRESHOLD_LO",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Signed 64-bit OFI threshold low word."
+    },
+    {
+      "offset": 52,
+      "offset_hex": "0x034",
+      "name": "OFI_THRESHOLD_HI",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "OFI threshold high word."
+    },
+    {
+      "offset": 56,
+      "offset_hex": "0x038",
+      "name": "QUOTE_QTY_LO",
+      "access": "RW",
+      "resetValue": "0x00989680",
+      "description": "Strategy quote quantity (1e8 scale) low word; default 0.1."
+    },
+    {
+      "offset": 60,
+      "offset_hex": "0x03c",
+      "name": "QUOTE_QTY_HI",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Quote quantity high word."
+    },
+    {
+      "offset": 64,
+      "offset_hex": "0x040",
+      "name": "MAX_ORDER_QTY_LO",
+      "access": "RW",
+      "resetValue": "0x05F5E100",
+      "description": "Risk max order quantity low word; default 1.0."
+    },
+    {
+      "offset": 68,
+      "offset_hex": "0x044",
+      "name": "MAX_ORDER_QTY_HI",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Max order quantity high word."
+    },
+    {
+      "offset": 72,
+      "offset_hex": "0x048",
+      "name": "MAX_ORDER_NOTIONAL_LO",
+      "access": "RW",
+      "resetValue": "0xD4A51000",
+      "description": "Risk max order notional low word; default 10000.0."
+    },
+    {
+      "offset": 76,
+      "offset_hex": "0x04c",
+      "name": "MAX_ORDER_NOTIONAL_HI",
+      "access": "RW",
+      "resetValue": "0x000000E8",
+      "description": "Max order notional high word."
+    },
+    {
+      "offset": 80,
+      "offset_hex": "0x050",
+      "name": "MAX_POSITION_LO",
+      "access": "RW",
+      "resetValue": "0x0BEBC200",
+      "description": "Risk max position low word; default 2.0."
+    },
+    {
+      "offset": 84,
+      "offset_hex": "0x054",
+      "name": "MAX_POSITION_HI",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Max position high word."
+    },
+    {
+      "offset": 88,
+      "offset_hex": "0x058",
+      "name": "MAX_EXPOSURE_LO",
+      "access": "RW",
+      "resetValue": "0x4E72A000",
+      "description": "Risk max exposure low word; default 100000.0."
+    },
+    {
+      "offset": 92,
+      "offset_hex": "0x05c",
+      "name": "MAX_EXPOSURE_HI",
+      "access": "RW",
+      "resetValue": "0x00000918",
+      "description": "Max exposure high word."
+    },
+    {
+      "offset": 96,
+      "offset_hex": "0x060",
+      "name": "PRICE_TICK_LO",
+      "access": "RW",
+      "resetValue": "0x000F4240",
+      "description": "Price tick low word; default 0.01."
+    },
+    {
+      "offset": 100,
+      "offset_hex": "0x064",
+      "name": "PRICE_TICK_HI",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Price tick high word."
+    },
+    {
+      "offset": 104,
+      "offset_hex": "0x068",
+      "name": "QUANTITY_LOT_LO",
+      "access": "RW",
+      "resetValue": "0x00002710",
+      "description": "Quantity lot low word; default 0.0001."
+    },
+    {
+      "offset": 108,
+      "offset_hex": "0x06c",
+      "name": "QUANTITY_LOT_HI",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "Quantity lot high word."
+    },
+    {
+      "offset": 112,
+      "offset_hex": "0x070",
+      "name": "POSITION_LO",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Current Mode B signed position low word."
+    },
+    {
+      "offset": 116,
+      "offset_hex": "0x074",
+      "name": "POSITION_HI",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Current position high word."
+    },
+    {
+      "offset": 120,
+      "offset_hex": "0x078",
+      "name": "EXPOSURE_LO",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Current Mode B exposure low word."
+    },
+    {
+      "offset": 124,
+      "offset_hex": "0x07c",
+      "name": "EXPOSURE_HI",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Current exposure high word."
+    },
+    {
+      "offset": 128,
+      "offset_hex": "0x080",
+      "name": "INPUT_EVENTS_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode B market events accepted."
+    },
+    {
+      "offset": 132,
+      "offset_hex": "0x084",
+      "name": "OFI_UPDATES_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "OFI engine completions (Mode A + Mode B)."
+    },
+    {
+      "offset": 136,
+      "offset_hex": "0x088",
+      "name": "MICROPRICE_DONE_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Microprice completions (Mode A + Mode B)."
+    },
+    {
+      "offset": 140,
+      "offset_hex": "0x08c",
+      "name": "FIXED_MUL_DONE_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Fixed multiplier completions."
+    },
+    {
+      "offset": 144,
+      "offset_hex": "0x090",
+      "name": "RISK_CHECKS_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Risk gate evaluations."
+    },
+    {
+      "offset": 148,
+      "offset_hex": "0x094",
+      "name": "ORDERS_ACCEPTED_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Risk accepts (Mode A + Mode B)."
+    },
+    {
+      "offset": 152,
+      "offset_hex": "0x098",
+      "name": "ORDERS_REJECTED_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Risk rejects (Mode A + Mode B)."
+    },
+    {
+      "offset": 156,
+      "offset_hex": "0x09c",
+      "name": "FIFO_OVERFLOW_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "FIFO overflow events (structurally zero under ready/valid)."
+    },
+    {
+      "offset": 160,
+      "offset_hex": "0x0a0",
+      "name": "ERROR_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Protocol, exposure-overflow and DMA error count."
+    },
+    {
+      "offset": 164,
+      "offset_hex": "0x0a4",
+      "name": "WATCHDOG_RESETS_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Watchdog expiry count."
+    },
+    {
+      "offset": 168,
+      "offset_hex": "0x0a8",
+      "name": "IRQ_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "IRQ status set events."
+    },
+    {
+      "offset": 172,
+      "offset_hex": "0x0ac",
+      "name": "DMA_WORDS_EMITTED_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "64-bit output stream beats emitted."
+    },
+    {
+      "offset": 176,
+      "offset_hex": "0x0b0",
+      "name": "DMA_STATUS",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "FIFO occupancy/full and DMA busy/done/error/aborted status."
+    },
+    {
+      "offset": 180,
+      "offset_hex": "0x0b4",
+      "name": "LAST_MICROPRICE_LO",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last microprice low word."
+    },
+    {
+      "offset": 184,
+      "offset_hex": "0x0b8",
+      "name": "LAST_MICROPRICE_HI",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last microprice high word."
+    },
+    {
+      "offset": 188,
+      "offset_hex": "0x0bc",
+      "name": "LAST_OFI_LO",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last OFI accumulator low word."
+    },
+    {
+      "offset": 192,
+      "offset_hex": "0x0c0",
+      "name": "LAST_OFI_HI",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last OFI accumulator high word."
+    },
+    {
+      "offset": 196,
+      "offset_hex": "0x0c4",
+      "name": "LAST_REJECT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last risk reject: code[7:0], instrument[15:8], valid[16]."
+    },
+    {
+      "offset": 200,
+      "offset_hex": "0x0c8",
+      "name": "TIMESTAMP_LO",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "64-bit 50 MHz core cycle counter low word."
+    },
+    {
+      "offset": 204,
+      "offset_hex": "0x0cc",
+      "name": "TIMESTAMP_HI",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Core cycle counter high word."
+    },
+    {
+      "offset": 208,
+      "offset_hex": "0x0d0",
+      "name": "PTP_PPS_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "PPS count (tied 0 in G11)."
+    },
+    {
+      "offset": 212,
+      "offset_hex": "0x0d4",
+      "name": "PTP_STATUS",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "bit0 PPS_SEEN, bit1 PTP_SYNCED."
+    },
+    {
+      "offset": 216,
+      "offset_hex": "0x0d8",
+      "name": "WATCHDOG_COUNTER",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Current watchdog counter."
+    },
+    {
+      "offset": 256,
+      "offset_hex": "0x100",
+      "name": "DMA_SRC",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "DMA source DDR address (64-byte aligned)."
+    },
+    {
+      "offset": 260,
+      "offset_hex": "0x104",
+      "name": "DMA_DST",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "DMA destination DDR address (64-byte aligned)."
+    },
+    {
+      "offset": 264,
+      "offset_hex": "0x108",
+      "name": "DMA_BEATS",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "DMA transfer length in 64-bit beats (multiple of 8)."
+    },
+    {
+      "offset": 268,
+      "offset_hex": "0x10c",
+      "name": "DMA_CTRL",
+      "access": "WO",
+      "resetValue": "0x00000000",
+      "description": "bit0 START, bit1 ABORT, bit2 CLEAR_STATUS."
+    },
+    {
+      "offset": 272,
+      "offset_hex": "0x110",
+      "name": "DMA_JOB_STATUS",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "bit0 busy, bit1 done, bit2 error, bit3 aborted, error_code[15:8]."
+    },
+    {
+      "offset": 276,
+      "offset_hex": "0x114",
+      "name": "DMA_BEATS_READ",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "DMA read beats accepted."
+    },
+    {
+      "offset": 280,
+      "offset_hex": "0x118",
+      "name": "DMA_BEATS_WRITTEN",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "DMA write beats sent."
+    },
+    {
+      "offset": 284,
+      "offset_hex": "0x11c",
+      "name": "DMA_ERROR_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "DMA AXI/descriptor error count."
+    },
+    {
+      "offset": 288,
+      "offset_hex": "0x120",
+      "name": "DMA_JOB_SEQ",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Completed DMA job counter."
+    },
+    {
+      "offset": 292,
+      "offset_hex": "0x124",
+      "name": "DMA_LAST_CYCLES",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last completed job duration in 50 MHz cycles."
+    },
+    {
+      "offset": 296,
+      "offset_hex": "0x128",
+      "name": "DMA_TOTAL_CYCLES_LO",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Cumulative DMA busy cycles low word."
+    },
+    {
+      "offset": 300,
+      "offset_hex": "0x12c",
+      "name": "DMA_TOTAL_CYCLES_HI",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Cumulative DMA busy cycles high word."
+    },
+    {
+      "offset": 304,
+      "offset_hex": "0x130",
+      "name": "PACKETS_SUBMITTED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Input packets fetched from the stream."
+    },
+    {
+      "offset": 308,
+      "offset_hex": "0x134",
+      "name": "PACKETS_COMPLETED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Output packets emitted."
+    },
+    {
+      "offset": 312,
+      "offset_hex": "0x138",
+      "name": "PACKETS_ERROR",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Malformed or disabled-engine request packets."
+    },
+    {
+      "offset": 316,
+      "offset_hex": "0x13c",
+      "name": "DECISIONS_REJECTED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode B candidate risk rejections."
+    },
+    {
+      "offset": 320,
+      "offset_hex": "0x140",
+      "name": "SEQ_MISMATCH_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Reserved in G11 v1; reads 0. Sequence association is verified by output packet echo/software."
+    },
+    {
+      "offset": 324,
+      "offset_hex": "0x144",
+      "name": "STALL_CYCLES",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Cycles with input or output FIFO full."
+    },
+    {
+      "offset": 328,
+      "offset_hex": "0x148",
+      "name": "BACKPRESSURE_EVENTS",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Reserved in G11 v1; reads 0. STALL_CYCLES counts FIFO-full cycles."
+    },
+    {
+      "offset": 332,
+      "offset_hex": "0x14c",
+      "name": "MAX_FIFO_IN",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Reserved in G11 v1; reads 0. Current occupancy is in DMA_STATUS."
+    },
+    {
+      "offset": 336,
+      "offset_hex": "0x150",
+      "name": "MAX_FIFO_OUT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Reserved in G11 v1; reads 0. Current occupancy is in DMA_STATUS."
+    },
+    {
+      "offset": 340,
+      "offset_hex": "0x154",
+      "name": "ENG0_COMPLETED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode A OFI completions."
+    },
+    {
+      "offset": 344,
+      "offset_hex": "0x158",
+      "name": "ENG1_COMPLETED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode A fixed_mul completions."
+    },
+    {
+      "offset": 348,
+      "offset_hex": "0x15c",
+      "name": "ENG2_COMPLETED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode A microprice completions."
+    },
+    {
+      "offset": 352,
+      "offset_hex": "0x160",
+      "name": "ENG3_COMPLETED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode A risk_gate completions."
+    },
+    {
+      "offset": 356,
+      "offset_hex": "0x164",
+      "name": "ENG4_COMPLETED",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Mode B integrated-flow packets."
+    },
+    {
+      "offset": 360,
+      "offset_hex": "0x168",
+      "name": "SAFETY_CTRL",
+      "access": "RW",
+      "resetValue": "0x00000000",
+      "description": "bit0 PTP_SYNCED, bit1 FEED_STALE, bit2 EXT_EMERGENCY (level; latches e-stop)."
+    },
+    {
+      "offset": 364,
+      "offset_hex": "0x16c",
+      "name": "PACKET_ERROR_LAST",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Last packet error status code."
+    },
+    {
+      "offset": 368,
+      "offset_hex": "0x170",
+      "name": "DMA_ABORT_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Completed user/soft-reset DMA aborts."
+    },
+    {
+      "offset": 372,
+      "offset_hex": "0x174",
+      "name": "RESET_COUNT",
+      "access": "RO",
+      "resetValue": "0x00000000",
+      "description": "Core soft-reset pulses executed."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+=== FWVAL RUN Fri Jan  1 10:27:55 UTC 2027 ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Info : zynq.cpu0: hardware has 6 breakpoints, 4 watchpoints
+Info : zynq.cpu0: MPIDR level2 0, cluster 0, core 0, multi core, no SMT
+Info : [zynq.cpu0] Examination succeed
+Info : zynq.cpu1: hardware has 6 breakpoints, 4 watchpoints
+Info : zynq.cpu1: MPIDR level2 0, cluster 0, core 1, multi core, no SMT
+Info : [zynq.cpu1] Examination succeed
+Info : starting gdb server for zynq.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : starting gdb server for zynq.cpu1 on 3334
+Info : Listening on port 3334 for gdb connections
+LOAD_TABLE_START 1798799275
+LOAD_TABLE_DONE 1798799428
+LOAD_FW_DONE 1798799428
+POLL 0 magic=0x57fddff5 done=0xb6bdfabb
+POLL 10 magic=0x57fddff5 done=0xb6bdfabb
+POLL 20 magic=0x57fddff5 done=0xb6bdfabb
+POLL 30 magic=0x57fddff5 done=0xb6bdfabb
+POLL 40 magic=0x57fddff5 done=0xb6bdfabb
+POLL 50 magic=0x57fddff5 done=0xb6bdfabb
+POLL 60 magic=0x57fddff5 done=0xb6bdfabb
+POLL 70 magic=0x57fddff5 done=0xb6bdfabb
+POLL 80 magic=0x57fddff5 done=0xb6bdfabb
+POLL 90 magic=0x57fddff5 done=0xb6bdfabb
+POLL 100 magic=0x57fddff5 done=0xb6bdfabb
+POLL 110 magic=0x57fddff5 done=0xb6bdfabb
+POLL 120 magic=0x57fddff5 done=0xb6bdfabb
+POLL 130 magic=0x57fddff5 done=0xb6bdfabb
+POLL 140 magic=0x57fddff5 done=0xb6bdfabb
+POLL 150 magic=0x57fddff5 done=0xb6bdfabb
+POLL 160 magic=0x57fddff5 done=0xb6bdfabb
+POLL 170 magic=0x57fddff5 done=0xb6bdfabb
+FWVAL_DONE=0 i=180 elapsed=1798799610
+shutdown command invoked
+fwval_rc=0
+=== DATE Fri Jan  1 10:33:30 UTC 2027 ===

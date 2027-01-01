@@ -1,0 +1,19 @@
+# Yosys synthesis for TradingCore G11 AX7010 top (PS7 + AXI-Lite/DMA + engines).
+# Device: Zynq-7000 xc7z010clg400-1, openXC7 flow.
+read_verilog -sv -I rtl rtl/tc_ofi_ax7010_core.sv
+read_verilog -sv -I rtl rtl/tc_sync_fifo.sv
+read_verilog -sv -I rtl rtl/tc11_exposure_fast.sv
+read_verilog -sv -I rtl rtl/tc11_microprice_fast.sv
+read_verilog -sv -I rtl rtl/tc11_fixed_mul_dsp.sv
+read_verilog -sv -I rtl rtl/tc11_risk_gate_fast2.sv
+read_verilog -sv -I rtl rtl/tc11_dma_axi3_master.sv
+read_verilog -sv -I rtl rtl/tc11_core.sv
+read_verilog -sv -I rtl rtl/tc11_top.sv
+read_verilog -sv -lib synth/cells_xtra.v
+hierarchy -top tc11_top
+check -assert
+synth_xilinx -family xc7 -top tc11_top -flatten
+opt -full
+write_json build/tc11.json
+write_verilog build/tc11_synth.v
+stat

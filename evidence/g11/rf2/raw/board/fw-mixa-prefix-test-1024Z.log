@@ -1,0 +1,40 @@
+=== FWTEST Fri Jan  1 10:17:35 UTC 2027 ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Info : zynq.cpu0: hardware has 6 breakpoints, 4 watchpoints
+Info : [zynq.cpu0] Examination succeed
+Info : zynq.cpu1: hardware has 6 breakpoints, 4 watchpoints
+Info : zynq.cpu1: MPIDR level2 0, cluster 0, core 1, multi core, no SMT
+Info : [zynq.cpu1] Examination succeed
+Info : starting gdb server for zynq.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : starting gdb server for zynq.cpu1 on 3334
+Info : Listening on port 3334 for gdb connections
+Info : zynq.cpu0: MPIDR level2 0, cluster 0, core 0, multi core, no SMT
+target halted in ARM state due to debug-request, current mode: Supervisor
+cpsr: 0x20000193 pc: 0x0400464c
+MMU: disabled, D-Cache: disabled, I-Cache: disabled
+=== N=64 ===
+N=64 done=1 status=0x00000002 read=0x00000200 written=0x00000200 cycles=0x0000066a pkts_err=0x00000001
+DUMP N=64 DONE
+=== N=256 ===
+N=256 done=1 status=0x00000002 read=0x00000800 written=0x00000800 cycles=0x0000185f pkts_err=0x00000008
+DUMP N=256 DONE
+=== N=1024 ===
+N=1024 done=1 status=0x00000002 read=0x00002000 written=0x00002000 cycles=0x000060c7 pkts_err=0x00000022
+DUMP N=1024 DONE
+=== N=4096 ===
+N=4096 done=1 status=0x00000002 read=0x00008000 written=0x00008000 cycles=0x00018314 pkts_err=0x0000008a
+DUMP N=4096 DONE
+shutdown command invoked
+fwtest_rc=124
+N=64 DIFF  4105 240 140
+N=256 DIFF  16391   4   0
+N=1024 DIFF  65545 200 240
+N=4096 DIFF 

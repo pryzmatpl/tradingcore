@@ -1,0 +1,10 @@
+{
+  "n_vectors": 50000,
+  "accepted": 22,
+  "rejected": 49978,
+  "digest_fnv1a_64_hex": "0x1569ba533bd3de65",
+  "vectors_file": "/tmp/opencode/risk_vecs_50k.txt",
+  "vectors_sha256": "44a9265a44d8bf438508b45556b2874d9812ac2a283c404212c3e35c097ae859",
+  "table_bin_sha256": "e12996040a816561c6fc825c128ffca4ab83c811470aee6857be1fd05417cdc4",
+  "table_bytes": 4800000
+}

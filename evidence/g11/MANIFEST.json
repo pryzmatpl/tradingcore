@@ -1,0 +1,391 @@
+{
+  "schema": "tradingcore.g11-evidence/v1",
+  "evidenceClass": "G11_RF2_PHYSICAL_PARTIAL_PLUS_OFFLINE",
+  "candidate": "rf2_shared48 seed 2",
+  "bitstreamSha256": "26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089",
+  "overallStatus": "PHYSICAL_PARTIAL",
+  "remainingBlocker": "BLOCKED_BY_HARDWARE",
+  "results": "results.json",
+  "notes": [
+    "G11-RF2 programmed the exact candidate and passed partial physical functional checks; the full 50k risk corpus, isolated 32/33 physical timing, extended safety matrix, ARM CPU and complete PS-to-PL performance remain NOT_MEASURED.",
+    "The board was left requiring a manual KEY1/5V power cycle after the validation-firmware load wedged the PS/debug state; no further hardware operations were issued.",
+    "Raw logs are copied from the private campaign evidence; host-specific paths in scripts were removed or mapped to this public tree.",
+    "The G11-RF2 report preserves the earlier blocked-campaign section as historical context; its missing raw blocker logs are not part of this public staged subset. The new-campaign section and its logs are included."
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sizeBytes": 2924,
+      "sha256": "b6e6f3a0e96e4b4c2195987771b979dda72eb1f01a8510a6e13a9e2971200250"
+    },
+    {
+      "path": "opt/G11-OPT-BENCHMARK-HISTORY.json",
+      "sizeBytes": 6310,
+      "sha256": "dd83d9c1de8fd6b73f4cea794abb8e02688977abbe6255c66bff32b0a543d7cb"
+    },
+    {
+      "path": "opt/G11-OPT-FINAL-REPORT.md",
+      "sizeBytes": 7574,
+      "sha256": "75539527acb21c118d271305e32e738fb19ecc96cca47671947231f757c32963"
+    },
+    {
+      "path": "opt/G11-OPT-TIMING.json",
+      "sizeBytes": 873,
+      "sha256": "fe90c942ac683bcfe3aa414b0c53e7fddfa8a2224278c9253bebdbe47a72a91a"
+    },
+    {
+      "path": "opt/G11-OPT-UTILIZATION.json",
+      "sizeBytes": 2854,
+      "sha256": "f30777adf52ffdbfce0ff012d1601ca7ffbaf0e62a938b5df273dd91a133dbc3"
+    },
+    {
+      "path": "opt6/G11-OPT6-CANDIDATES.json",
+      "sizeBytes": 5468,
+      "sha256": "9d63492b95480cb605ed9116eac213f20b258ffac39b2ebc8a3c0eec529a1266"
+    },
+    {
+      "path": "opt6/G11-OPT6-FINAL-REPORT.md",
+      "sizeBytes": 12629,
+      "sha256": "d5d63eb9c51ed0b102c915aab929de70fe5cea3228c0679b934563b1a23065e3"
+    },
+    {
+      "path": "opt6/RISK-FAST-OPTIMIZATION.md",
+      "sizeBytes": 10872,
+      "sha256": "3fb9dd690730df575509d262d98c4c8b267c0900c906c1e0c4dd45d57599f8bd"
+    },
+    {
+      "path": "opt6/raw/formal/core.log",
+      "sizeBytes": 8303,
+      "sha256": "6469602eea20d279c8024cb3e55b434f105377956699ac6967e9a72df6d3b81d"
+    },
+    {
+      "path": "opt6/raw/formal/dma.log",
+      "sizeBytes": 7022,
+      "sha256": "ed4427036f2a480ce0ddc132ebc4232621ef7739ec01fefa0d8cf7fe1666f122"
+    },
+    {
+      "path": "opt6/raw/sim/rf2s/RTL-SIM-SUMMARY.json",
+      "sizeBytes": 2004,
+      "sha256": "40188a58bafda9c96fbfb13702f2d04ebaf8b8801903a5bf986693516ab8ffd1"
+    },
+    {
+      "path": "opt6/raw/sim/rf2s/exposure_fast_3k.log",
+      "sizeBytes": 82,
+      "sha256": "39cab034fdc215ca7b82c3c3a993152b5f1eba2c6c17c848e4c4b88506809648"
+    },
+    {
+      "path": "opt6/raw/sim/rf2s/modeb_accept_stress.log",
+      "sizeBytes": 1005,
+      "sha256": "729e63ff0ed3b6a84c1bd0470ee8e63a51eb5f301e27e9509a598f884637c843"
+    },
+    {
+      "path": "opt6/raw/sim/rf2s/results.txt",
+      "sizeBytes": 265,
+      "sha256": "fd5983b280844fe3c9940b6411153f2ccbe4ccca00f2ec4ef0902a42c16c3113"
+    },
+    {
+      "path": "opt6/raw/sim/rf2s/risk_fast2_50k.log",
+      "sizeBytes": 90,
+      "sha256": "c3e8b20b3c94fedf850162bb4535fc019cb4c566abcd196e2facb471665be727"
+    },
+    {
+      "path": "results.json",
+      "sizeBytes": 7500,
+      "sha256": "8c3a3de47272034a29c764d65b224883b2bb3f1460e36687c06f240c5b7f5f0a"
+    },
+    {
+      "path": "rf2/G11-RF2-EXECUTION-REPORT.md",
+      "sizeBytes": 10625,
+      "sha256": "904e6b5ffc2a6e794c408190eff96e4097f32cea038caa3edc50ee570bf727c7"
+    },
+    {
+      "path": "rf2/G11-RF2-FINAL-REPORT.md",
+      "sizeBytes": 12004,
+      "sha256": "36b41b3ec689889cbbb40a61454398c08b8d770c146368385e3be6f4c2fc6c8c"
+    },
+    {
+      "path": "rf2/raw/board/direct-mixa-67-dma-1022Z.log",
+      "sizeBytes": 1731,
+      "sha256": "aaeaac75d82067aaac1360acfc727d995e27d90845ed51ca5f4295b2320012ed"
+    },
+    {
+      "path": "rf2/raw/board/dma-size-test-1018Z.log",
+      "sizeBytes": 1264,
+      "sha256": "58c6da5e0b7912b4a0c2d15a021dcab07d9344bcaf894ab6b443f43da183a0bc"
+    },
+    {
+      "path": "rf2/raw/board/fw-mixa-prefix-compare-1502Z.txt",
+      "sizeBytes": 1733,
+      "sha256": "e8a6fce75758feb50b1cf74accf5ba9a9b87ababedac14d53ceebb5496cc242d"
+    },
+    {
+      "path": "rf2/raw/board/fw-mixa-prefix-test-1024Z.log",
+      "sizeBytes": 1920,
+      "sha256": "beca6e6dcd8120b7f22e9453210272a7abbe469277db760f46a0175b9404a3dd"
+    },
+    {
+      "path": "rf2/raw/board/jtag-diagnostic-1007Z.log",
+      "sizeBytes": 2497,
+      "sha256": "8014f399caab82744f3670b51e85d6ab4ef53896fa65c8be7abfee91649da19e"
+    },
+    {
+      "path": "rf2/raw/board/post-crash-observations-1035Z.md",
+      "sizeBytes": 2545,
+      "sha256": "fc79ed1db898be0c9ca3039448dd975c82eb87629d50bc53f1a29ecc47b2dfd8"
+    },
+    {
+      "path": "rf2/raw/board/regdump-1016Z.log",
+      "sizeBytes": 1428,
+      "sha256": "5002e03e28b2f4a526d64e6ab7a3fc7c9385a5d25af6644765cef9cb978a27f7"
+    },
+    {
+      "path": "rf2/raw/firmware/cmd1-live-diagnostic-1020Z.log",
+      "sizeBytes": 1825,
+      "sha256": "79b302dacf348d4ef5895f83d76478ea99075f55332787a67d9da0638c19b1ea"
+    },
+    {
+      "path": "rf2/raw/firmware/cmd1-verify-1014Z.log",
+      "sizeBytes": 3104,
+      "sha256": "04c0e8723334aa758890630320ce86f41e1fce0221bcec867ab6750d3213a702"
+    },
+    {
+      "path": "rf2/raw/firmware/firmware-load-mailbox-1012Z.log",
+      "sizeBytes": 2531,
+      "sha256": "7fd6aac5a69ccaf46f3a1d6abe9209ea22af3f61619d4300bb5dfdf7db2f150b"
+    },
+    {
+      "path": "rf2/raw/firmware/tc11_fw.bin",
+      "sizeBytes": 23680,
+      "sha256": "68020c630495384f924a32a0b99c6dbad33979099b14d204102103f729efbbaa"
+    },
+    {
+      "path": "rf2/raw/metadata/candidate-verification-1008Z.log",
+      "sizeBytes": 3271,
+      "sha256": "6cc009d8c9856bf55372fe13bf05f38bff4ffb95490f1c2af6c54c9f958163cc"
+    },
+    {
+      "path": "rf2/raw/metadata/risk-50k-expected.json",
+      "sizeBytes": 368,
+      "sha256": "69741afd05f0694f7763d246e7181ff759441fe04d8cf4b181348d20d6acc349"
+    },
+    {
+      "path": "rf2/raw/programming/programming-1010Z.log",
+      "sizeBytes": 1605,
+      "sha256": "cd8dc1e00fe67847fa0a5b5f6f12eca806332696ccb2e3d062259221d552ba83"
+    },
+    {
+      "path": "rf2/raw/programming/remote-file-hashes-final.log",
+      "sizeBytes": 347,
+      "sha256": "b5e381d386697033197e9cb097ea0692e3b8fa18a0ace5586251c779a92fd2fd"
+    },
+    {
+      "path": "rf2/raw/programming/rf2_shared48_seed2_tc11.bit",
+      "sizeBytes": 2083887,
+      "sha256": "26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089"
+    },
+    {
+      "path": "rf2/raw/risk/fwval-50k-run-1030Z.log",
+      "sizeBytes": 2037,
+      "sha256": "d015d27115aa23baeedcf8c8a1c73217a2ff6a60b839ad5b70522ad837d7779c"
+    },
+    {
+      "path": "rf2/raw/scripts/cache.c",
+      "sizeBytes": 1482,
+      "sha256": "a4f52989ee42eeb379dafeb453f7ffd309662e3d825ada9b649d778be7db35af"
+    },
+    {
+      "path": "rf2/raw/scripts/cache.h",
+      "sizeBytes": 782,
+      "sha256": "de25c8e0dac9fd65721ede3e3273d968749de7f8861d827626a54baac8162eee"
+    },
+    {
+      "path": "rf2/raw/scripts/firmware_risk_validate.c",
+      "sizeBytes": 10316,
+      "sha256": "ea582a7dd1b477d512b4bb3f59f1ecc196a9830663a1622f6e24d2adad2c88be"
+    },
+    {
+      "path": "rf2/raw/scripts/fw_risk.bin",
+      "sizeBytes": 2172,
+      "sha256": "28242e457b0c4ad81a4efc845be0b72637a21cad2d0e2466c30536dbe51c7a14"
+    },
+    {
+      "path": "rf2/raw/scripts/generate_risk_table.py",
+      "sizeBytes": 1283,
+      "sha256": "58601979b97b00b6e496cf51cee7871d53b4226058caecdc54d21f70dbc6bab7"
+    },
+    {
+      "path": "rf2/raw/scripts/linker.ld",
+      "sizeBytes": 351,
+      "sha256": "7db700271fb834912c7d4cda5562592ca8e2a4863816ec0a141632c2a4b50c3e"
+    },
+    {
+      "path": "rf2/raw/scripts/start.S",
+      "sizeBytes": 516,
+      "sha256": "516c81a1646142029128525a5a3ed4d50d151bbc74d87c2070921006211ea069"
+    },
+    {
+      "path": "rf2/raw/shared/modeb-stress-1028Z.log",
+      "sizeBytes": 1693,
+      "sha256": "cdff420ae5d11ee47ce126a2f899601fb79d43007421b3232dcdf5c67c28424f"
+    },
+    {
+      "path": "rf2/raw/usb/usb-ownership-1006Z.log",
+      "sizeBytes": 2357,
+      "sha256": "b993c715af3f3296f5b9e8ba955e9974a28ff0c5eb74ec15b3c4faa07ed37565"
+    }
+  ],
+  "fileCount": 44,
+  "sourceFiles": [
+    {
+      "path": "g11/build.sh",
+      "sizeBytes": 4207,
+      "sha256": "99cf6dcb681f645b72854968bd05d26b3edda49690a39e6a8928c48cac2d0b11"
+    },
+    {
+      "path": "g11/constraints/tc11_ax7010.xdc",
+      "sizeBytes": 918,
+      "sha256": "60a8980130cf257175f3d9b67abdefde496c294d9ec89aa3eb6050307b37dbc1"
+    },
+    {
+      "path": "g11/firmware/build.sh",
+      "sizeBytes": 1008,
+      "sha256": "8204cc4c08981a62e06de2fdaf6c2d0b784a4a0bc413734c6f4dfaf787d8fe8d"
+    },
+    {
+      "path": "g11/firmware/cache.c",
+      "sizeBytes": 1482,
+      "sha256": "a4f52989ee42eeb379dafeb453f7ffd309662e3d825ada9b649d778be7db35af"
+    },
+    {
+      "path": "g11/firmware/cache.h",
+      "sizeBytes": 782,
+      "sha256": "de25c8e0dac9fd65721ede3e3273d968749de7f8861d827626a54baac8162eee"
+    },
+    {
+      "path": "g11/firmware/firmware.c",
+      "sizeBytes": 33933,
+      "sha256": "b9431a3f3ebe532648b21c1ab1918caa74815441c8933b4752abc7f5a2c2cba8"
+    },
+    {
+      "path": "g11/firmware/g11_math.c",
+      "sizeBytes": 5558,
+      "sha256": "d68a96005fa7e9f9e40543db7c4d488de52279222542be577537400a0fd3f7f8"
+    },
+    {
+      "path": "g11/firmware/g11_math.h",
+      "sizeBytes": 1469,
+      "sha256": "9c2365d43c006f2d8f48ae9601757c6af7edf4e6e03e43328cb003f4c4ffc64a"
+    },
+    {
+      "path": "g11/firmware/g11_ref.c",
+      "sizeBytes": 10373,
+      "sha256": "872706daa3483ba5b887a7a857f8c2ebb80f4ed367960518348197ca84573410"
+    },
+    {
+      "path": "g11/firmware/g11_ref.h",
+      "sizeBytes": 1516,
+      "sha256": "af3191ef427e9307892b84ee83e38ed3b5cf75d5f7ea9d6e0e6d7bdda81fc760"
+    },
+    {
+      "path": "g11/firmware/g11_ref_runner.c",
+      "sizeBytes": 2135,
+      "sha256": "13964b8c5dbac29dec020363574b5b792218d707778e056fdc45ab38b0f5e054"
+    },
+    {
+      "path": "g11/firmware/g11_regs.h",
+      "sizeBytes": 3379,
+      "sha256": "fb3a954388d95030eba2745b25f55ee2a09f0b712d7f2beb2b583d0a9db9e9e8"
+    },
+    {
+      "path": "g11/firmware/g11_workloads.h",
+      "sizeBytes": 5421,
+      "sha256": "7eb123ff9e71bdbb492d2d0fcc295428f6e972e26c4e70d55695708a7a2a5412"
+    },
+    {
+      "path": "g11/firmware/g11opt_cpu_bench.c",
+      "sizeBytes": 6431,
+      "sha256": "1cb06cb5650b5f6a4f328e689b2c4a8fe1e6c63b549884b5124befa3c2ecee28"
+    },
+    {
+      "path": "g11/firmware/linker.ld",
+      "sizeBytes": 351,
+      "sha256": "7db700271fb834912c7d4cda5562592ca8e2a4863816ec0a141632c2a4b50c3e"
+    },
+    {
+      "path": "g11/firmware/start.S",
+      "sizeBytes": 516,
+      "sha256": "516c81a1646142029128525a5a3ed4d50d151bbc74d87c2070921006211ea069"
+    },
+    {
+      "path": "g11/register-map.json",
+      "sizeBytes": 18757,
+      "sha256": "e108c1da26c9ef269c1273b0796dc7f670f79545bc9e2e7c08f515d97f28e725"
+    },
+    {
+      "path": "g11/rtl/tc11_core.sv",
+      "sizeBytes": 59069,
+      "sha256": "aa14129cc157aebd0ec9654bf672ed3c3df0af552b4b38167629279294fd8b9f"
+    },
+    {
+      "path": "g11/rtl/tc11_dma_axi3_master.sv",
+      "sizeBytes": 17420,
+      "sha256": "cae8fb2a03ee195d75bfcd7c0135f2c392d272302de82d36fbf16ff59363eb2b"
+    },
+    {
+      "path": "g11/rtl/tc11_exposure_fast.sv",
+      "sizeBytes": 2255,
+      "sha256": "b84cf25c7e1aac3273accf259498ff9650c2050a797861eb7a0045c0d4ee8c66"
+    },
+    {
+      "path": "g11/rtl/tc11_exposure_unit.sv",
+      "sizeBytes": 2404,
+      "sha256": "89bd6b95d8d4ddf8b65996c031bfe5c2456406f5e5fd45f4d674666d7c491940"
+    },
+    {
+      "path": "g11/rtl/tc11_fixed_mul_dsp.sv",
+      "sizeBytes": 2143,
+      "sha256": "6b7e6c37c359c42f5f1fc84147803aa89f82382d8ffeb662c6c1a5c5324cdcfe"
+    },
+    {
+      "path": "g11/rtl/tc11_microprice_fast.sv",
+      "sizeBytes": 4404,
+      "sha256": "5ae72fb36136be0864a73f6e12a290e6c788667c806625df765edac771d7a6d7"
+    },
+    {
+      "path": "g11/rtl/tc11_regs.svh",
+      "sizeBytes": 5180,
+      "sha256": "44c1211c6a79e8c5bba2398c63765db87dce4c3a908c06b5dcdf1854c98388c7"
+    },
+    {
+      "path": "g11/rtl/tc11_risk_gate_fast.sv",
+      "sizeBytes": 8449,
+      "sha256": "a73798e1a74f3ca93918f1ae638cfc00b9e20cb2795e85d6b5485396a20f87fc"
+    },
+    {
+      "path": "g11/rtl/tc11_risk_gate_fast2.sv",
+      "sizeBytes": 8630,
+      "sha256": "4fc402bf03775cbda0131a2225bffe2077e33a19983fa6b9a1c1114d35fcf1bd"
+    },
+    {
+      "path": "g11/rtl/tc11_top.sv",
+      "sizeBytes": 6572,
+      "sha256": "9f877bab89747508334e2d786f4e3284a4ae9d5dab4a4df293534336b9219c43"
+    },
+    {
+      "path": "g11/rtl/tc_sync_fifo.sv",
+      "sizeBytes": 1919,
+      "sha256": "5046ae37f390b8a1d5431535afb53dfb118d331b0b0fb812c51e457347fa624c"
+    },
+    {
+      "path": "g11/synth.ys",
+      "sizeBytes": 765,
+      "sha256": "e018f67ecd73138c2db3e4d0c3f2c771f27c10a6a245dd5000c7459a0961253f"
+    },
+    {
+      "path": "g11/tb/tb_tc11_core.sv",
+      "sizeBytes": 17202,
+      "sha256": "7bf5cabac16c7cba4ea2246a559fa4b2e4d35fbf7faff847a601ad950e5fb5db"
+    }
+  ],
+  "sourceFileCount": 30
+}

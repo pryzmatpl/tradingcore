@@ -1,0 +1,102 @@
+// TradingCore G11 AXI4-Lite register map (software view).
+#ifndef G11_REGS_H
+#define G11_REGS_H
+
+#define G11_AXI_BASE        0x40000000u
+#define G11_REG(off)        (*(volatile uint32_t *)(G11_AXI_BASE + (off)))
+
+#define G11_ID              0x000
+#define G11_VERSION         0x004
+#define G11_BUILD_ID        0x008
+#define G11_CAPABILITIES    0x00C
+#define G11_CTRL            0x010
+#define G11_STATUS          0x014
+#define G11_IRQ_STATUS      0x018
+#define G11_IRQ_MASK        0x01C
+#define G11_WATCHDOG_CTRL   0x020
+#define G11_WATCHDOG_TIMEOUT 0x024
+#define G11_EMERGENCY_STOP  0x028
+#define G11_EMERGENCY_CLEAR 0x02C
+#define G11_OFI_THRESHOLD_LO 0x030
+#define G11_OFI_THRESHOLD_HI 0x034
+#define G11_QUOTE_QTY_LO    0x038
+#define G11_QUOTE_QTY_HI    0x03C
+#define G11_MAX_ORDER_QTY_LO 0x040
+#define G11_MAX_ORDER_QTY_HI 0x044
+#define G11_MAX_ORDER_NOTIONAL_LO 0x048
+#define G11_MAX_ORDER_NOTIONAL_HI 0x04C
+#define G11_MAX_POSITION_LO 0x050
+#define G11_MAX_POSITION_HI 0x054
+#define G11_MAX_EXPOSURE_LO 0x058
+#define G11_MAX_EXPOSURE_HI 0x05C
+#define G11_PRICE_TICK_LO   0x060
+#define G11_PRICE_TICK_HI   0x064
+#define G11_QUANTITY_LOT_LO 0x068
+#define G11_QUANTITY_LOT_HI 0x06C
+#define G11_POSITION_LO     0x070
+#define G11_POSITION_HI     0x074
+#define G11_EXPOSURE_LO     0x078
+#define G11_EXPOSURE_HI     0x07C
+#define G11_INPUT_EVENTS    0x080
+#define G11_OFI_UPDATES     0x084
+#define G11_MICRO_DONE      0x088
+#define G11_FIXED_DONE      0x08C
+#define G11_RISK_CHECKS     0x090
+#define G11_ORDERS_ACCEPTED 0x094
+#define G11_ORDERS_REJECTED 0x098
+#define G11_FIFO_OVF        0x09C
+#define G11_ERROR_COUNT     0x0A0
+#define G11_WD_RESETS       0x0A4
+#define G11_IRQ_COUNT       0x0A8
+#define G11_OUT_BEATS       0x0AC
+#define G11_DMA_STATUS      0x0B0
+#define G11_LAST_MICRO_LO   0x0B4
+#define G11_LAST_MICRO_HI   0x0B8
+#define G11_LAST_OFI_LO     0x0BC
+#define G11_LAST_OFI_HI     0x0C0
+#define G11_LAST_REJECT     0x0C4
+#define G11_TIMESTAMP_LO    0x0C8
+#define G11_TIMESTAMP_HI    0x0CC
+#define G11_PTP_PPS_COUNT   0x0D0
+#define G11_PTP_STATUS      0x0D4
+#define G11_WD_COUNTER      0x0D8
+#define G11_DMA_SRC         0x100
+#define G11_DMA_DST         0x104
+#define G11_DMA_BEATS       0x108
+#define G11_DMA_CTRL        0x10C
+#define G11_DMA_JOB_STATUS  0x110
+#define G11_DMA_BEATS_READ  0x114
+#define G11_DMA_BEATS_WRITTEN 0x118
+#define G11_DMA_ERROR_COUNT 0x11C
+#define G11_DMA_JOB_SEQ     0x120
+#define G11_DMA_LAST_CYCLES 0x124
+#define G11_DMA_TOTAL_LO    0x128
+#define G11_DMA_TOTAL_HI    0x12C
+#define G11_PKTS_SUBMITTED  0x130
+#define G11_PKTS_COMPLETED  0x134
+#define G11_PKTS_ERROR      0x138
+#define G11_DECISIONS_REJECTED 0x13C
+#define G11_SEQ_MISMATCH    0x140
+#define G11_STALL_CYCLES    0x144
+#define G11_BACKPRESSURE    0x148
+#define G11_MAX_FIFO_IN     0x14C
+#define G11_MAX_FIFO_OUT    0x150
+#define G11_ENG0_COMPLETED  0x154
+#define G11_ENG1_COMPLETED  0x158
+#define G11_ENG2_COMPLETED  0x15C
+#define G11_ENG3_COMPLETED  0x160
+#define G11_ENG4_COMPLETED  0x164
+#define G11_SAFETY_CTRL     0x168
+#define G11_PACKET_ERROR_LAST 0x16C
+#define G11_DMA_ABORT_COUNT 0x170
+#define G11_RESET_COUNT     0x174
+
+#define G11_CTRL_RESET      0x0000001Fu
+#define G11_CTRL_EXEC_EN    0x00000020u
+#define G11_CTRL_ALL        0x0000003Fu
+#define G11_EMERGENCY_MAGIC 0xA5A50001u
+
+#define G11_ID_EXPECTED     0x54433131u
+#define G11_VERSION_EXPECTED 0x000B0000u
+
+#endif

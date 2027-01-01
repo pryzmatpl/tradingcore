@@ -1,0 +1,228 @@
+{
+  "schema": "tradingcore.g11-rf2-physical-results/v1",
+  "campaign_id": "20270101T1006Z",
+  "overall_status": "PHYSICAL_PARTIAL",
+  "remaining_blocker": "BLOCKED_BY_HARDWARE",
+  "remaining_blocker_detail": "Manual KEY1/5 V power cycle required after validation-firmware load wedged the PS/debug state (JTAG-DP STICKY ERROR, CPU examination timeout).",
+  "board": {
+    "name": "ALINX AX7010",
+    "device": "xc7z010clg400-1",
+    "pl_jtag_idcode": "0x13722093",
+    "arm_dap_idcode": "0x4ba00477",
+    "pl_clock_constraint_mhz": 50,
+    "actual_board_clock_mhz": null,
+    "actual_board_clock_status": "NOT_MEASURED"
+  },
+  "candidate": {
+    "name": "rf2_shared48",
+    "placement_seed": 2,
+    "risk_latency_cycles": 32,
+    "risk_ii_cycles": 33,
+    "shared_multiplier_dsp": 16,
+    "multiplier_sharing": "one 16-DSP 64x64 multiplier shared between risk gate and Mode B exposure unit; never concurrent",
+    "routed": {
+      "fmax_mhz": 50.8311,
+      "min_period_ns": 19.673,
+      "slack_ns": 0.327,
+      "lut_used": 16219,
+      "lut_available": 17600,
+      "ff_used": 6657,
+      "ff_available": 35200,
+      "carry4_used": 1038,
+      "carry4_available": 4400,
+      "dsp_used": 48,
+      "dsp_available": 80,
+      "bram_used": 0,
+      "bram_available": 120,
+      "ps7_used": 1,
+      "fmax_mhz_precise": 50.831089
+    },
+    "bitstream_sha256": "26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089",
+    "bitstream_size_bytes": 2083887,
+    "firmware_bin_sha256": "68020c630495384f924a32a0b99c6dbad33979099b14d204102103f729efbbaa"
+  },
+  "physical": {
+    "exclusive_usb_access": true,
+    "exact_candidate_verified_before_programming": true,
+    "programmed": true,
+    "openfpgaloader_exit_code": 0,
+    "config_status": {
+      "isc_done": 1,
+      "isc_ena": 0,
+      "init": 1,
+      "done": 1
+    },
+    "firmware_started": true,
+    "mailbox": {
+      "magic": "0x47313152",
+      "ready": 1,
+      "pl_id": "0x54433131",
+      "pl_version": "0x000b0000",
+      "capabilities": "0x000007ff"
+    },
+    "opt_mailbox": {
+      "magic": "0x4731314f",
+      "version": 1,
+      "ready": 1
+    },
+    "gp0_read_write": {
+      "pl_id_version_read": true,
+      "dma_src_written": "0x11223344",
+      "dma_src_read_back": "0x11223344",
+      "dma_src_restored": "0x05000000",
+      "ctrl_written": "0x0000003f",
+      "ctrl_read_back": "0x0000003f"
+    },
+    "firmware_cmd1": {
+      "overall_status": 1,
+      "cpu_selftest": 0,
+      "estop_ok": 1,
+      "dma_abort_ok": 1,
+      "reset_ok": 1,
+      "note": "Overall status=1: firmware-level Mode A/B digest path failed on first cold run; safety sub-tests reported pass. Direct PL/DMA tests below were run separately and matched the Python reference."
+    },
+    "tests": {
+      "mode_a_67": {
+        "packets": 67,
+        "beats": 536,
+        "cycles": 1720,
+        "output_sha256": "a4fe39cc49d40efcf69e4cfc8a74dea0314429c8a0e3aa289dc91be1120cbd9d",
+        "matches_python_reference": true
+      },
+      "mode_a_4096": {
+        "packets": 4096,
+        "beats": 32768,
+        "cycles": 99092,
+        "output_bytes": 262144,
+        "output_sha256": "2b99edebf87d3e0fc6ee0fede386a3f3f03c71e881b7e8c3255cd0818a15f3ad",
+        "prefixes_verified": [
+          64,
+          256,
+          1024,
+          4096
+        ],
+        "embedded_risk_packets": 1024,
+        "matches_python_reference": true
+      },
+      "mode_b_stress_60": {
+        "events": 60,
+        "accepted": 42,
+        "rejected": 6,
+        "decisions_rejected": 6,
+        "risk_checks": 48,
+        "completed": 60,
+        "error_count": 0,
+        "cycles": 9418,
+        "output_sha256": "a04ca8472e77af24cd7220e6fe41af89cc9af6ba1805f0671036d85dfd663cee",
+        "matches_python_reference": true
+      },
+      "dma_size_sweep": {
+        "beats": [
+          8,
+          128,
+          4096,
+          32768
+        ],
+        "cycles": [
+          62,
+          497,
+          37015,
+          151827
+        ],
+        "status": "0x00000002",
+        "read_written_match": true,
+        "error_count": 0
+      }
+    },
+    "pl_dma_measurements_nominal_50mhz": {
+      "boundary": "PL packet engine + AXI HP0 DMA with DDR buffers preloaded/read over JTAG; JTAG excluded from cycle count; actual on-board clock and PS software end-to-end NOT_MEASURED",
+      "mode_a_4096_cycles": 99092,
+      "mode_a_4096_cycles_per_packet": 24.19,
+      "mode_a_4096_ms": 1.982,
+      "mode_a_4096_packets_per_second": 2066766,
+      "mode_a_67_cycles": 1720,
+      "mode_b_stress_60_cycles": 9418,
+      "mode_b_stress_60_cycles_per_event": 156.97,
+      "mode_b_stress_60_us": 188.36,
+      "mode_b_stress_60_events_per_second": 318539
+    },
+    "not_measured": [
+      "full 50,000-vector risk corpus on hardware",
+      "isolated physical risk-gate 32-cycle latency and 33-cycle initiation interval",
+      "extended shared-multiplier/backpressure/reset-during-activity/disabled-engine safety matrix",
+      "10,000,000 physically verified risk operations",
+      "complete PS-to-PL software/cache/AXI/DDR end-to-end timing",
+      "ARM Cortex-A9 CPU benchmark",
+      "actual on-board PL clock frequency",
+      "power and thermal"
+    ]
+  },
+  "offline_verification": {
+    "risk_exact_vectors": "50000/50000",
+    "exposure_exact_vectors": "3000/3000",
+    "core_rtl_suite": "20/20",
+    "modeb_accept_stress_60": "PASS exact output vs Python reference",
+    "formal_dma_bmc_depth_30": "PASS bounded",
+    "formal_core_bmc_depth_25": "PASS bounded (cutpointed engines/exposure/DMA)",
+    "simulation_only": true
+  },
+  "optimization": {
+    "campaign": "G11-OPT / G11-OPT6",
+    "iterations": 6,
+    "retained_changes": 7,
+    "simulation_only": true,
+    "note": "Cycle improvements below are RTL simulation at 50 MHz, not physical measurements.",
+    "mode_a_mixed_4096_sim_cycles": {
+      "baseline": 200910,
+      "opt6": 72605,
+      "speedup": 2.77
+    },
+    "mode_b_1024_sim_cycles": {
+      "baseline": 212523,
+      "opt6": 80978,
+      "speedup": 2.62
+    },
+    "microprice_isolated_sim_cycles_per_packet": {
+      "baseline": 196.2,
+      "opt6": 70.1,
+      "speedup": 2.8
+    },
+    "risk_only_256_sim_cycles": {
+      "opt6": 17187,
+      "rf2": 8995
+    },
+    "risk_only_256_sim_cycles_per_packet": {
+      "opt6": 67.14,
+      "rf2": 35.14
+    },
+    "risk_only_sim_speedup": 1.91,
+    "edge_349_sim_cycles": {
+      "opt6": 13369,
+      "rf2": 9529
+    },
+    "edge_sim_speedup": 1.4,
+    "opt6_candidate": {
+      "name": "opt6",
+      "routed_fmax_mhz": 52.5679,
+      "min_period_ns": 19.023,
+      "slack_ns": 0.977,
+      "lut_used": 16982,
+      "lut_available": 17600,
+      "dsp_used": 48,
+      "bitstream_sha256": "caee1b135db8866336f22fdb8d536373e3db5c0760bbbed18f31d4880c83485a",
+      "physical_status": "ROUTED_NOT_PHYSICALLY_VALIDATED"
+    },
+    "rejected_candidates": {
+      "risk_fast_v1": "17,558/17,600 LUT with 64 DSP; rejected for area margin",
+      "risk_fast_v2_dedicated64": "64 DSP; nextpnr heap placer failed to expand 64 DSP region; no bitstream",
+      "rf2_shared48_seed3_failed": "48 DSP seed-3 reroute failed nextpnr region expansion; verified seed-2 retained"
+    }
+  },
+  "context_previous_g4": {
+    "physical_checks": "82/82",
+    "measured_fabric_clock_mhz": 50.0548,
+    "routed_fmax_mhz": 52.96,
+    "bitstream_sha256": "a49ec23b1d1714c97a10084d869e11015350a987718e14eac4b3a6dff3043b80",
+    "boundary": "kernel-scoped BSCANE2 JTAG top, four canonical kernels"
+  }
+}

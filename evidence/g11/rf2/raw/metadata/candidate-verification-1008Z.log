@@ -1,0 +1,84 @@
+=== CANDIDATE VERIFY Fri Jan  1 10:08:14 AM UTC 2027 ===
+26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089  g11/../evidence/g11/rf2/raw/programming/rf2_shared48_seed2_tc11.bit
+2083887 g11/../evidence/g11/rf2/raw/programming/rf2_shared48_seed2_tc11.bit
+=== SOURCE HASHES ===
+g11/rtl/tc11_risk_gate_fast2.sv: OK
+g11/rtl/tc11_exposure_fast.sv: OK
+g11/rtl/tc11_core.sv: OK
+g11/rtl/tc11_top.sv: OK
+g11/rtl/tc11_dma_axi3_master.sv: OK
+g11/rtl/tc11_fixed_mul_dsp.sv: OK
+g11/rtl/tc11_microprice_fast.sv: OK
+g11/rtl/tc_sync_fifo.sv: OK
+fpga/rtl/tc_ofi_ax7010_core.sv: OK
+g11/formal/g11_tc_core.sby (archival formal script): OK
+g11/formal/g11_tc_dma.sby (archival formal script): OK
+g11/firmware/firmware.c: OK
+g11/firmware/g11_workloads.h: OK
+g11/firmware/cache.c: OK
+g11/firmware/g11opt_cpu_bench.c: OK
+g11/scripts/g11-build.sh: OK
+g11/scripts/g11-rtl-sim.sh: OK
+g11/scripts/g11-formal.sh: OK
+g11/scripts/g11-synth.ys: OK
+g11/scripts/g11opt-physical.py: OK
+=== PROVENANCE ===
+{
+  "selected": "rf2_shared48",
+  "seed": 2,
+  "bitstream": {
+    "evidence_path": "g11/evidence/g11/rf2/raw/programming/rf2_shared48_seed2_tc11.bit",
+    "copy_path": "raw/programming/rf2_shared48_seed2_tc11.bit",
+    "sha256": "26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089",
+    "size_bytes": 2083887,
+    "expected_sha256": "26fc44c4d55ebaa9d39e680b6d8b76d00567c93e7d0591cf975c49e8790b5089",
+    "sha_matches": true
+  },
+  "routed": {
+    "fmax_mhz": 50.83108901977539,
+    "constraint_mhz": 50,
+    "min_period_ns": 19.673,
+    "slack_ns": 0.327,
+    "critical_path_delay_ns": 19.673,
+    "lut_used": 16219,
+    "lut_available": 17600,
+    "ff_used": 6657,
+    "ff_available": 35200,
+    "carry4_used": 1038,
+    "carry4_available": 4400,
+    "dsp_used": 48,
+    "dsp_available": 80,
+    "bram18_used": 0,
+    "bram18_available": 120,
+    "ps7_used": 1,
+    "critical_path_endpoints": [
+      "posedge u_core.clk",
+      "posedge u_core.clk"
+    ]
+  },
+  "top": {
+    "ps7_present": true,
+    "maxigp0rid_connected": true,
+    "gp0_axi_lite": true,
+    "hp0_axi3_dma": true,
+    "irq_f2p0": true
+  },
+  "firmware": {
+    "source": "g11/firmware/firmware.c",
+    "bin": "raw/firmware/tc11_fw.bin",
+    "elf": "raw/firmware/tc11_fw.elf",
+    "bin_sha256": "68020c630495384f924a32a0b99c6dbad33979099b14d204102103f729efbbaa",
+    "elf_sha256": "9a69ef771bb7685f5aed6ba9ad6a2caaf58068a513b698fba9ac646b4b0ab6f6",
+    "source_matches_opt6_evidence": true,
+    "note": "Same G11 register map and firmware source as opt6; no firmware/bitstream mismatch introduced by rf2 changes (internal multiplier sharing only)."
+  }
+}
+=== TOOL VERSIONS ===
+host=Linux prizm 7.3.9-arch1-1 #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:41 +0000 x86_64 GNU/Linux
+yosys=Yosys 0.71+220 (git sha1 0717fcbab, Release, Clang /usr/bin/clang++ 21.1.8) 
+nextpnr="nextpnr-xilinx" -- Next Generation Place and Route (Version 15176c33) 
+device=xc7z010clg400-1 top=tc11_top freq_mhz=50 seed=2 threads=8 placer=heap router=router2
+date_utc=2027-01-01T01:28:29Z
+=== FIRMWARE HASHES ===
+68020c630495384f924a32a0b99c6dbad33979099b14d204102103f729efbbaa  evidence/g11/rf2/raw/firmware/tc11_fw.bin
+9a69ef771bb7685f5aed6ba9ad6a2caaf58068a513b698fba9ac646b4b0ab6f6  evidence/g11/rf2/raw/firmware/tc11_fw.elf

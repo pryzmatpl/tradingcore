@@ -1,0 +1,41 @@
+=== DATE ===
+Fri Jan  1 10:06:39 UTC 2027
+=== HOST ===
+prizm
+ 10:06:39 up 1 day, 21:52,  5 users,  load average: 5.65, 5.09, 3.98
+=== LSUSB 0403 ===
+Bus 005 Device 004: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+=== LSUSB -T ===
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/14p, 480M
+    |__ Port 002: Dev 002, If 0, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 002: Dev 002, If 1, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 002: Dev 002, If 2, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 002: Dev 002, If 3, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 002: Dev 002, If 4, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 008: Dev 003, If 0, Class=Hub, Driver=hub/4p, 480M
+    |__ Port 009: Dev 004, If 0, Class=Wireless, Driver=btusb, 12M
+    |__ Port 009: Dev 004, If 1, Class=Wireless, Driver=btusb, 12M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/8p, 10000M
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 480M
+    |__ Port 001: Dev 002, If 0, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 001: Dev 002, If 1, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 001: Dev 002, If 2, Class=Audio, Driver=snd-usb-audio, 12M
+    |__ Port 001: Dev 002, If 3, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 004, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 004, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 004, If 2, Class=Human Interface Device, Driver=usbhid, 12M
+/:  Bus 004.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 5000M
+/:  Bus 005.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 480M
+    |__ Port 003: Dev 004, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 12M
+    |__ Port 004: Dev 003, If 2, Class=Human Interface Device, Driver=usbhid, 12M
+/:  Bus 006.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 5000M
+=== DEV PATH ===
+/dev/bus/usb/005/001 crw-rw-r-- root:root
+/dev/bus/usb/005/003 crw-rw-r-- root:root
+/dev/bus/usb/005/004 crw-rw-rw- root:root
+=== HOLDERS / PROCESSES ===
+---FUSER---
+---OFL_DOCKER---
+=== END ===

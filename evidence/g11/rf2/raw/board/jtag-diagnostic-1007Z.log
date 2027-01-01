@@ -1,0 +1,56 @@
+=== DATE ===
+Fri Jan  1 10:07:13 UTC 2027
+=== PRE-CHECK USB HOLDER ===
+/dev/bus/usb/005/001
+/dev/bus/usb/005/003
+/dev/bus/usb/005/004
+=== JTAG SCAN (timeout 10s) ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Warn : gdb services need one or more targets defined
+shutdown command invoked
+scan_rc=0
+=== AP0/AP1 MEMORY READ (timeout 15s) ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 500 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Warn : gdb services need one or more targets defined
+AP0=0x44770001
+DDR0=0xea0000b8
+m=
+LVL=0x0000000f
+m2=
+shutdown command invoked
+ap0_rc=0
+=== CPU HALT TEST (timeout 15s) ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Info : zynq.cpu0: hardware has 6 breakpoints, 4 watchpoints
+Info : [zynq.cpu0] Examination succeed
+Info : starting gdb server for zynq.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : zynq.cpu0: MPIDR level2 0, cluster 0, core 0, multi core, no SMT
+target halted in ARM state due to debug-request, current mode: Supervisor
+cpsr: 0x000001d3 pc: 0xc0153b8c
+MMU: enabled, D-Cache: enabled, I-Cache: enabled
+PC=pc (/32): 0xc0153b8c
+shutdown command invoked
+halt_rc=0
+=== END ===

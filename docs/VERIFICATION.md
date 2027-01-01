@@ -126,6 +126,44 @@ This is block-level pre-silicon closure on an **open PDK** — not a top-level
 routed die, padframe/IO ring/ESD/DFT/seal ring/package, foundry sign-off or
 silicon. No SKY130 target/config/run exists; the flow is IHP SG13G2 only.
 
+### 7. G11 PS-to-PL streaming and RF2 physical evidence
+
+G11 adds a PS7-to-PL streaming top (`tc11_top`/`tc11_core`) with AXI4-Lite
+control on MAXIGP0, an AXI3 HP0 DMA master, an 8 × 64-bit packet engine with
+Mode A/B flows, and safety gating. Its selected `rf2_shared48` seed-2 build is
+the exact **32-cycle latency / 33-cycle initiation-interval** risk gate sharing
+one 16-DSP 64×64 multiplier with Mode B exposure (48 DSP total), routed at
+**50.8311 MHz** (19.673 ns min period, +0.327 ns slack at 50 MHz) with
+16,219/17,600 LUT, 6,657 FF, 1,038 CARRY4, 0 BRAM.
+
+Offline evidence (explicitly simulation/formal, not physical):
+`evidence/g11/opt6/` holds 50,000/50,000 exact risk vectors, 3,000/3,000
+exposure vectors, the 20/20 core RTL suite, the 60-event shared-multiplier
+Mode B stress, and bounded formal BMC logs (DMA depth 30, core depth 25;
+cutpointed engines/exposure/DMA). `evidence/g11/opt/` holds the six-iteration
+optimization history and routed `opt6` metadata.
+
+Physical evidence (`evidence/g11/rf2/`, `evidence/g11/results.json`):
+**`PHYSICAL_PARTIAL`**. The exact RF2 image was programmed (`openFPGALoader`
+exit 0; `isc_done=1 isc_ena=0 init=1 done=1`), matching firmware started
+(mailbox ID `0x54433131`, version `0x000b0000`, capabilities `0x000007ff`),
+GP0 ID/version reads and register write/read passed, and the PL+DMA path
+matched the independent Python reference on Mode A 67 packets (1,720 cycles),
+Mode A 4,096 packets (99,092 cycles, 24.19 cycles/pkt, 1.982 ms, 2.067M
+packets/s at 50 MHz nominal; full 262,144-byte output exact), Mode B 60-event
+shared stress (42 accepted, 6 rejected, 48 risk checks, 0 errors, 9,418
+cycles, 188.36 µs), and DMA size sweep 8/128/4096/32768 beats.
+
+**Remaining boundaries are explicit:** full 50,000-vector physical corpus,
+isolated physical 32/33 timing, extended safety matrix, 10M physical
+operations, complete PS-to-PL end-to-end timing, ARM Cortex-A9 benchmark,
+actual board clock and power/thermal are **NOT MEASURED**. Firmware `cmd=1`
+reported overall status 1 (digest path) with safety sub-fields `estop_ok=1`,
+`dma_abort_ok=1`, `reset_ok=1`; a validation-firmware load wedged the PS/debug
+state (`JTAG-DP STICKY ERROR`, DSCR timeout), so the board needs a manual
+KEY1 / 5 V power cycle. `node tools/verify-g11-evidence.mjs` re-checks these
+markers and hashes.
+
 ## What the hardware found that the simulator did not
 
 1. **`tc_ofi` 128-bit arithmetic missed 50 MHz.** The canonical 128-bit
@@ -163,6 +201,10 @@ not:
 - **Formal scope is compositional and bounded where noted.** Control proofs
   are bounded BMC; arithmetic proofs are compositional full-width lemmas plus
   local transition proofs.
+- **G11 is `PHYSICAL_PARTIAL`.** Not a full physical pass; the full risk
+  corpus, isolated physical 32/33 timing, extended safety matrix, ARM CPU,
+  complete PS-to-PL performance, measured board clock and power/thermal remain
+  `NOT MEASURED`. Board needs a manual power cycle.
 - **Bitstream provenance.** The archived bitstream was built from the same
   optimized RTL logic before the target-specific module rename; the committed
   scripts and repo-layout synthesis script are reproducible from this

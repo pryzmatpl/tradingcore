@@ -1,0 +1,161 @@
+{
+  "schema": "tradingcore.g11opt-utilization/v1",
+  "device": "xc7z010clg400-1",
+  "top": "tc11_top",
+  "opt6_final": {
+    "BUFGCTRL": {
+      "used": 1,
+      "available": 32,
+      "percent": 3.12
+    },
+    "CARRY4": {
+      "used": 1107,
+      "available": 4400,
+      "percent": 25.16
+    },
+    "DSP48E1": {
+      "used": 48,
+      "available": 80,
+      "percent": 60.0
+    },
+    "IOB33_INBUF_EN": {
+      "used": 2,
+      "available": 100,
+      "percent": 2.0
+    },
+    "IOB33_OUTBUF": {
+      "used": 4,
+      "available": 100,
+      "percent": 4.0
+    },
+    "PAD": {
+      "used": 6,
+      "available": 100,
+      "percent": 6.0
+    },
+    "PS7": {
+      "used": 1,
+      "available": 1,
+      "percent": 100.0
+    },
+    "RAMB18E1": {
+      "used": 0,
+      "available": 120,
+      "percent": 0.0
+    },
+    "RAMB36E1": {
+      "used": 0,
+      "available": 60,
+      "percent": 0.0
+    },
+    "SELMUX2_1": {
+      "used": 51,
+      "available": 13600,
+      "percent": 0.38
+    },
+    "SLICE_FFX": {
+      "used": 7250,
+      "available": 35200,
+      "percent": 20.6
+    },
+    "SLICE_LUTX": {
+      "used": 16982,
+      "available": 17600,
+      "percent": 96.49
+    }
+  },
+  "opt1": {
+    "BUFGCTRL": {
+      "used": 1,
+      "available": 32,
+      "percent": 3.12
+    },
+    "CARRY4": {
+      "used": 977,
+      "available": 4400,
+      "percent": 22.2
+    },
+    "DSP48E1": {
+      "used": 0,
+      "available": 80,
+      "percent": 0.0
+    },
+    "IOB33_INBUF_EN": {
+      "used": 2,
+      "available": 100,
+      "percent": 2.0
+    },
+    "IOB33_OUTBUF": {
+      "used": 4,
+      "available": 100,
+      "percent": 4.0
+    },
+    "PAD": {
+      "used": 6,
+      "available": 100,
+      "percent": 6.0
+    },
+    "PS7": {
+      "used": 1,
+      "available": 1,
+      "percent": 100.0
+    },
+    "RAMB18E1": {
+      "used": 0,
+      "available": 120,
+      "percent": 0.0
+    },
+    "RAMB36E1": {
+      "used": 0,
+      "available": 60,
+      "percent": 0.0
+    },
+    "SLICE_FFX": {
+      "used": 8064,
+      "available": 35200,
+      "percent": 22.91
+    },
+    "SLICE_LUTX": {
+      "used": 17268,
+      "available": 17600,
+      "percent": 98.11
+    }
+  },
+  "baseline_g11": {
+    "SLICE_LUTX": {
+      "used": 17292,
+      "available": 17600,
+      "percent": 98.25
+    },
+    "SLICE_FFX": {
+      "used": 8052,
+      "available": 35200,
+      "percent": 22.87
+    },
+    "CARRY4": {
+      "used": 977,
+      "available": 4400,
+      "percent": 22.2
+    },
+    "DSP48E1": {
+      "used": 0,
+      "available": 80
+    },
+    "RAMB18E1": {
+      "used": 0,
+      "available": 120
+    }
+  },
+  "rejected_risk_fast_pack_only": {
+    "SLICE_LUTX": {
+      "used": 17558,
+      "available": 17600,
+      "percent": 99.77
+    },
+    "DSP48E1": {
+      "used": 64,
+      "available": 80
+    }
+  },
+  "power_thermal": "NOT_MEASURED"
+}

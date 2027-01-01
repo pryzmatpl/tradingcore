@@ -14,13 +14,14 @@
     "asic:sim": "bash asic/sim.sh",
     "asic:synth": "bash asic/synth.sh",
     "boundary": "node tools/verify-public-boundary.mjs",
-    "evidence": "node tools/verify-evidence.mjs",
+    "evidence": "node tools/verify-evidence.mjs && node tools/verify-g11-evidence.mjs",
     "fpga:build": "bash fpga/build.sh",
     "fpga:formal": "bash fpga/formal.sh",
     "fpga:math": "python3 fpga/math-proofs.py",
     "fpga:sim": "bash fpga/sim.sh",
     "test": "node --test test/evidence.node-test.mjs && tsx --test test/spec.test.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "evidence:g11": "node tools/verify-g11-evidence.mjs"
   },
   "devDependencies": {
     "tsx": "^4.20.0",

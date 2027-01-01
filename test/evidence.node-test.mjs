@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { scanPublicBoundary } from "../tools/verify-public-boundary.mjs";
 import { verifyEvidence } from "../tools/verify-evidence.mjs";
+import { verifyG11Evidence } from "../tools/verify-g11-evidence.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -16,6 +17,11 @@ test("TradingCore public boundary has no private material", () => {
 
 test("pinned AX7010 hardware/evidence chain verifies", () => {
   const result = verifyEvidence(ROOT);
+  assert.equal(result.ok, true, JSON.stringify(result.failures, null, 2));
+});
+
+test("G11 RF2 physical-partial evidence chain verifies", () => {
+  const result = verifyG11Evidence(ROOT);
   assert.equal(result.ok, true, JSON.stringify(result.failures, null, 2));
 });
 
@@ -47,7 +53,16 @@ test("FPGA and ASIC source/contract files exist", () => {
     "docs/VERIFICATION.md",
     "docs/ASIC.md",
     "docs/BLOG.md",
+    "docs/BLOG-G11.md",
     "docs/fpga-validation/README.md",
+    "g11/rtl/tc11_core.sv",
+    "g11/rtl/tc11_risk_gate_fast2.sv",
+    "g11/firmware/firmware.c",
+    "g11/register-map.json",
+    "g11/build.sh",
+    "evidence/g11/MANIFEST.json",
+    "evidence/g11/results.json",
+    "evidence/g11/rf2/G11-RF2-EXECUTION-REPORT.md",
   ]) {
     assert.ok(existsSync(path.join(ROOT, rel)), rel);
   }
@@ -76,4 +91,13 @@ test("docs state measured results and honest boundaries", () => {
   assert.match(blogDoc, /a49ec23b/);
   assert.match(blogDoc, /31,489/);
   assert.match(blogDoc, /How AI was used/);
+  const g11Blog = readFileSync(path.join(ROOT, "docs/BLOG-G11.md"), "utf8");
+  assert.match(g11Blog, /PHYSICAL_PARTIAL/);
+  assert.match(g11Blog, /50\.8311/);
+  assert.match(g11Blog, /NOT_MEASURED/);
+  assert.match(g11Blog, /26fc44c4/);
+  const g11Doc = readFileSync(path.join(ROOT, "g11/README.md"), "utf8");
+  assert.match(g11Doc, /32-cycle/);
+  assert.match(g11Doc, /PHYSICAL_PARTIAL/);
+  assert.match(g11Doc, /NOT_MEASURED/);
 });

@@ -1,0 +1,232 @@
+{
+  "schema": "tradingcore.g11opt-benchmark-history/v1",
+  "branch": "feat/tradingcore-g11-optimization",
+  "base_commit": "c1aed1c54a1ad339b483ee5b519c513a5e73bffd",
+  "implementation_commit": "7a2485a2b1",
+  "note": "All FPGA cycle/throughput numbers are RTL simulation-only at 50 MHz unless explicitly marked physical (G10 historical). No physical optimized G11 measurement exists; board blocked.",
+  "cpu_host_median_ops_s": {
+    "mixa": 5260508.2,
+    "modeb": 1920361.6,
+    "ofi": 82017206.8,
+    "fixed_mul": 75435031.4,
+    "microprice": 2569503.0,
+    "risk_gate": 51165757.3
+  },
+  "cpu_single_event_latency_ns": {
+    "modeb": {
+      "p50_ns": 361,
+      "samples": 200000,
+      "min_ns": 340,
+      "p90_ns": 371,
+      "p99_ns": 531,
+      "p999_ns": 661,
+      "max_ns": 97484
+    },
+    "ofi": {
+      "p50_ns": 30,
+      "samples": 200000,
+      "min_ns": 20,
+      "p90_ns": 40,
+      "p99_ns": 50,
+      "p999_ns": 70,
+      "max_ns": 31780
+    },
+    "fixed_mul": {
+      "p50_ns": 30,
+      "samples": 200000,
+      "min_ns": 20,
+      "p90_ns": 31,
+      "p99_ns": 40,
+      "p999_ns": 51,
+      "max_ns": 7935
+    },
+    "microprice": {
+      "p50_ns": 341,
+      "samples": 200000,
+      "min_ns": 320,
+      "p90_ns": 351,
+      "p99_ns": 361,
+      "p999_ns": 440,
+      "max_ns": 45186
+    },
+    "risk_gate": {
+      "p50_ns": 50,
+      "samples": 200000,
+      "min_ns": 40,
+      "p90_ns": 50,
+      "p99_ns": 51,
+      "p999_ns": 60,
+      "max_ns": 12223
+    }
+  },
+  "final_sim_ops_s": {
+    "mixa": 2820742.373114799,
+    "modeb": 632270.4932203809,
+    "ofi": 3817476.8863704144,
+    "fixed_mul": 3816338.7000596304,
+    "microprice": 712893.3444722919,
+    "risk_gate": 744748.938150928
+  },
+  "iterations": [
+    {
+      "iteration": "iter0",
+      "commit": "c1aed1c54a",
+      "name": "G11 immutable baseline",
+      "status": "PASS_RTL_SIMULATED; baseline physical partial (GP0 write pass, read hang missing RID)",
+      "sim_cycles": {
+        "fixed_only": 17194,
+        "micro_only": 50218,
+        "modeb_only": 55320,
+        "ofi_only": 5145,
+        "risk_only": 17194
+      },
+      "resources": {
+        "lut_used": 17292,
+        "lut_available": 17600,
+        "ff": 8052,
+        "carry4": 977,
+        "dsp": 0,
+        "bram": 0
+      },
+      "fmax_mhz": 55.3557,
+      "bitstream_sha256": "101d702315d62852a8e21d9703040681da8094bdc179024b1f0edb8d96d8d9f4",
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    },
+    {
+      "iteration": "iter1",
+      "commit": "7a2485a2b1",
+      "name": "GP0 RID fix (opt1)",
+      "status": "PASS_ROUTED; NOT_PHYSICALLY_VALIDATED",
+      "sim_cycles": {
+        "fixed_only": 17194,
+        "micro_only": 50218,
+        "modeb_only": 55320,
+        "ofi_only": 5145,
+        "risk_only": 17194
+      },
+      "resources": {
+        "lut_used": 17268,
+        "lut_available": 17600,
+        "ff": 8064,
+        "carry4": 977,
+        "dsp": 0,
+        "bram": 0
+      },
+      "fmax_mhz": 55.8972,
+      "bitstream_sha256": "d7defe63407fd8eccc6ce05e857a34779a556c1fc114c23decbabe7a3573602f",
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    },
+    {
+      "iteration": "iter2",
+      "commit": "7a2485a2b1",
+      "name": "DSP fixed_mul + 32-DSP fast microprice",
+      "status": "PASS_RTL_SIMULATED; build FAILED placement (48 DSP region)",
+      "sim_cycles": {
+        "mixa": 1412,
+        "mixa4096": 81992,
+        "modeb": 7924,
+        "modeb1024": 88190,
+        "edge": 14566,
+        "mixa_bp": 2693,
+        "ofi_only": 5145,
+        "fixed_only": 5146,
+        "micro_only": 17706,
+        "risk_only": 17194,
+        "modeb_only": 22808
+      },
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    },
+    {
+      "iteration": "iter3",
+      "commit": "7a2485a2b1",
+      "name": "risk fast + exposure fast + 16-DSP microprice",
+      "status": "PASS_RTL_SIMULATED; build FAILED 103% LUT",
+      "sim_cycles": {
+        "mixa": 1413,
+        "mixa4096": 81993,
+        "modeb": 7360,
+        "modeb1024": 89169,
+        "edge": 10768,
+        "mixa_bp": 2694,
+        "ofi_only": 5145,
+        "fixed_only": 5146,
+        "micro_only": 17962,
+        "risk_only": 9002,
+        "modeb_only": 23064
+      },
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    },
+    {
+      "iteration": "iter4",
+      "commit": "7a2485a2b1",
+      "name": "Mode B fetch/output overlap",
+      "status": "PASS_RTL_SIMULATED; combined into opt6 build",
+      "sim_cycles": {
+        "mixa": 1413,
+        "mixa4096": 81993,
+        "modeb": 6728,
+        "modeb1024": 80985,
+        "edge": 10768,
+        "mixa_bp": 2694
+      },
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    },
+    {
+      "iteration": "iter5",
+      "commit": "7a2485a2b1",
+      "name": "DMA write 1 beat/cycle streaming",
+      "status": "PASS_RTL_SIMULATED; combined into opt6 build",
+      "sim_cycles": {
+        "mixa": 1234,
+        "mixa4096": 72605,
+        "modeb": 6721,
+        "modeb1024": 80978,
+        "edge": 9529,
+        "mixa_bp": 2694,
+        "ofi_only": 3353,
+        "fixed_only": 3354,
+        "micro_only": 17955,
+        "risk_only": 8995,
+        "modeb_only": 21017
+      },
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    },
+    {
+      "iteration": "iter6",
+      "commit": "7a2485a2b1",
+      "name": "Final area-constrained opt6",
+      "status": "PASS_RTL_SIMULATED; PASS_FORMAL_BOUNDED; PASS_ROUTED; NOT_PHYSICALLY_VALIDATED",
+      "sim_cycles": {
+        "mixa": 1234,
+        "mixa4096": 72605,
+        "modeb": 6849,
+        "modeb1024": 80978,
+        "edge": 13369,
+        "mixa_bp": 2694,
+        "ofi_only": 3353,
+        "fixed_only": 3354,
+        "micro_only": 17955,
+        "risk_only": 17187,
+        "modeb_only": 21017
+      },
+      "single_event_pl_cycles": {
+        "ofi": 38,
+        "fixed": 39,
+        "micro": 105,
+        "risk": 102,
+        "modeb": 107
+      },
+      "resources": {
+        "lut_used": 16982,
+        "lut_available": 17600,
+        "ff": 7250,
+        "carry4": 1107,
+        "dsp": 48,
+        "bram": 0
+      },
+      "fmax_mhz": 52.5679,
+      "bitstream_sha256": "caee1b135db8866336f22fdb8d536373e3db5c0760bbbed18f31d4880c83485a",
+      "hardware_validation": "NOT_PHYSICALLY_VALIDATED"
+    }
+  ]
+}

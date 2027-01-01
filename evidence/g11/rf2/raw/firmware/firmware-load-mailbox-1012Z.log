@@ -1,0 +1,72 @@
+=== LOAD FW Fri Jan  1 10:09:29 UTC 2027 ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Info : zynq.cpu0: hardware has 6 breakpoints, 4 watchpoints
+Info : zynq.cpu0: MPIDR level2 0, cluster 0, core 0, multi core, no SMT
+Info : [zynq.cpu0] Examination succeed
+Info : zynq.cpu1: hardware has 6 breakpoints, 4 watchpoints
+Info : [zynq.cpu1] Examination succeed
+Info : starting gdb server for zynq.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : starting gdb server for zynq.cpu1 on 3334
+Info : Listening on port 3334 for gdb connections
+Info : zynq.cpu1: MPIDR level2 0, cluster 0, core 1, multi core, no SMT
+target halted in ARM state due to debug-request, current mode: Supervisor
+cpsr: 0x00000093 pc: 0xc0116228
+MMU: enabled, D-Cache: enabled, I-Cache: enabled
+shutdown command invoked
+load_fw_rc=0
+=== MAILBOX Fri Jan  1 10:09:32 UTC 2027 ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Warn : gdb services need one or more targets defined
+MB 0 0x47313152
+MB 1 0x00000001
+MB 2 0x00000000
+MB 3 0x00000000
+MB 4 0x00000000
+MB 5 0x00000000
+MB 6 0x54433131
+MB 7 0x000b0000
+MB 8 0x000007ff
+MB 9 0xf7ff7bfe
+MB 10 0xb52bfe7b
+MB 11 0xffd977f1
+MB 12 0xdbd7bbef
+MB 13 0xedf7dfff
+MB 14 0x7ffff3fe
+MB 15 0xcfdfdddc
+MB 16 0xf5efe7df
+MB 17 0xfffcebfe
+MB 18 0xeffebfbb
+MB 19 0xf7cef8bf
+MB 20 0xfdbce6f7
+MB 21 0xfee84fea
+MB 22 0xfabeedfe
+MB 23 0x7fa17dde
+MB 24 0xfd7fa9a7
+MB 25 0xb9ff47ff
+MB 26 0xeb7affc7
+MB 27 0xfffd03ff
+MB 28 0xffdbbacf
+MB 29 0xdcfdef7f
+MB 30 0xbfdfabfd
+MB 31 0xfeef7ecf
+OPT 0 0x4731314f
+OPT 1 0x00000001
+OPT 2 0x00000001
+OPT 3 0xa27fefcf
+shutdown command invoked
+mb_rc=0

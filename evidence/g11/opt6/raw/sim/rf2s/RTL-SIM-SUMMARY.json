@@ -1,0 +1,94 @@
+{
+  "schema": "tradingcore.g11-opt6-rtl-sim-summary/v1",
+  "evidence_class": "PASS_RTL_SIMULATED",
+  "note": "RTL simulation only at 50 MHz PL; not physical measurements.",
+  "output_digest_comparisons": {
+    "mixa": "PASS",
+    "modeb": "PASS",
+    "modeb_rej": "PASS",
+    "edge": "PASS",
+    "mixa_bp": "PASS",
+    "mixa4096": "PASS",
+    "modeb1024": "PASS",
+    "fault": "PASS",
+    "s2_norm": "PASS",
+    "s2_estop": "PASS",
+    "s2_estop2": "PASS",
+    "s2_clear": "PASS",
+    "s3_norm": "PASS",
+    "s3_estop": "PASS",
+    "s3_clear": "PASS",
+    "s4_norm": "PASS",
+    "s4_stale": "PASS",
+    "s4_wd": "PASS",
+    "s4_clear": "PASS",
+    "s5_disabled": "PASS"
+  },
+  "unit_vectors": {
+    "risk_fast2_50k": "PASS 50000/50000",
+    "exposure_fast_3k": "PASS 3000/3000"
+  },
+  "cycles": {
+    "mixa": {
+      "cycles": 1234
+    },
+    "mixa4096": {
+      "cycles": 72605
+    },
+    "modeb": {
+      "cycles": 6721
+    },
+    "modeb1024": {
+      "cycles": 80978
+    },
+    "edge": {
+      "cycles": 9529
+    },
+    "mixa_bp": {
+      "cycles": 2694
+    },
+    "ofi_only": {
+      "cycles_256": 3353,
+      "cycles_per_packet": 13.1
+    },
+    "fixed_only": {
+      "cycles_256": 3354,
+      "cycles_per_packet": 13.1
+    },
+    "micro_only": {
+      "cycles_256": 17955,
+      "cycles_per_packet": 70.14
+    },
+    "risk_only": {
+      "cycles_256": 8995,
+      "cycles_per_packet": 35.14
+    },
+    "modeb_only": {
+      "cycles_256": 21017,
+      "cycles_per_packet": 82.1
+    },
+    "single_ofi": {
+      "cycles": 38
+    },
+    "single_fixed": {
+      "cycles": 39
+    },
+    "single_micro": {
+      "cycles": 105
+    },
+    "single_risk": {
+      "cycles": 70
+    },
+    "single_modeb": {
+      "cycles": 107
+    }
+  },
+  "stress_mode_b_accept": {
+    "events": 60,
+    "accepted": 42,
+    "rejected": 6,
+    "decisions_rejected": 6,
+    "result": "PASS output hex matches Python reference; exercises shared risk/exposure multiplier back-to-back",
+    "log": "modeb_accept_stress.log"
+  }
+}

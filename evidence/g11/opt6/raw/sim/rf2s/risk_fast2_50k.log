@@ -1,0 +1,2 @@
+DONE n=50000 errors=0
+tb_risk_fast2_shared_50k.sv:39: $finish called at 35000080000 (1ps)

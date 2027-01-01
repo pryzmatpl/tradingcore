@@ -1,0 +1,21 @@
+=== DMATEST Fri Jan  1 10:12:18 UTC 2027 ===
+Open On-Chip Debugger 0.12.0+dev-01523-gb6ee13720-dirty (2026-12-08-10:55)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : clock speed 1000 kHz
+Info : JTAG tap: zynq_pl.bs tap/device found: 0x13722093 (mfg: 0x049 (Xilinx), part: 0x3722, ver: 0x1)
+Info : JTAG tap: zynq.cpu tap/device found: 0x4ba00477 (mfg: 0x23b (ARM Ltd), part: 0xba00, ver: 0x4)
+Warn : gdb services need one or more targets defined
+=== BEATS 8 ===
+RESULT beats=8 done=1 polls=0 status=0x00000002 read=0x00000008 written=0x00000008 cycles=0x0000003e errcnt=0x00000000
+=== BEATS 128 ===
+RESULT beats=128 done=1 polls=0 status=0x00000002 read=0x00000080 written=0x00000080 cycles=0x000001f1 errcnt=0x00000000
+=== BEATS 4096 ===
+RESULT beats=4096 done=1 polls=0 status=0x00000002 read=0x00001000 written=0x00001000 cycles=0x00009097 errcnt=0x00000000
+=== BEATS 32768 ===
+RESULT beats=32768 done=1 polls=0 status=0x00000002 read=0x00008000 written=0x00008000 cycles=0x00025113 errcnt=0x00000000
+FINAL STATUS=0x00000900 DMASTATUS=0x00080000 JOB=0x00000002
+shutdown command invoked
+dmatest_rc=0

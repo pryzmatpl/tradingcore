@@ -1,0 +1,2 @@
+DONE n=3000 errors=0
+tb_exp_fast_shared.sv:29: $finish called at 4020080000 (1ps)
